@@ -1,4 +1,6 @@
-
+<!DOCTYPE html>
+<html lang="uk">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Графік відключень - Запоріжжя</title>
@@ -263,7 +265,7 @@
             <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">🌓</button>
         </div>
 
-        <h1>Запоріжжя - Графік відключень</h1>
+        <h1 id="main-title">🐼 Запоріжжя - Графік відключень</h1>
         <h2 id="subtitle">Черга 1.1</h2>
 
         <div class="tabs">
@@ -294,6 +296,8 @@
     <script>
         const translations = {
             uk: {
+                title: "🐼 Запоріжжя - Графік відключень",
+                subtitle: "Черга 1.1",
                 today: "Сьогодні",
                 tomorrow: "Завтра",
                 on: "Є світло",
@@ -302,10 +306,12 @@
                 currentOff: "Зараз світла немає",
                 infoText: "Не знаєте свою чергу?",
                 infoLink: "Переглянути перелік адрес на сайті Запоріжжяобленерго",
-                coffee: "☕ На розвиток проекту",
+                coffee: "☕🐼 Купити каву розробнику",
                 slogan: "Світло переможе! Слава Україні!"
             },
             ru: {
+                title: "🐼 Запорожье - График отключений",
+                subtitle: "Очередь 1.1",
                 today: "Сегодня",
                 tomorrow: "Завтра",
                 on: "Есть свет",
@@ -314,10 +320,12 @@
                 currentOff: "Света сейчас нет",
                 infoText: "Не знаете свою очередь?",
                 infoLink: "Посмотреть перечень адресов на сайте Запорожьеоблэнерго",
-                coffee: "☕ На развитие проекта",
+                coffee: "☕🐼 Купить кофе разработчику",
                 slogan: "Свет победит! Слава Украине!"
             },
             en: {
+                title: "🐼 Zaporizhzhia - Outage Schedule",
+                subtitle: "Queue 1.1",
                 today: "Today",
                 tomorrow: "Tomorrow",
                 on: "Power is on",
@@ -326,10 +334,12 @@
                 currentOff: "Power is currently off",
                 infoText: "Don't know your queue?",
                 infoLink: "View address list on Zaporizhzhiaoblenergo website",
-                coffee: "☕ For project development",
+                coffee: "☕🐼 Buy developer a coffee",
                 slogan: "Light will win! Glory to Ukraine!"
             },
             de: {
+                title: "🐼 Saporischschja - Stromausfallplan",
+                subtitle: "Warteschlange 1.1",
                 today: "Heute",
                 tomorrow: "Morgen",
                 on: "Strom ist an",
@@ -338,10 +348,12 @@
                 currentOff: "Strom ist derzeit aus",
                 infoText: "Kennen Sie Ihre Warteschlange nicht?",
                 infoLink: "Adressliste auf der Website von Zaporizhzhiaoblenergo ansehen",
-                coffee: "☕ Zur Projektentwicklung",
+                coffee: "☕🐼 Dem Entwickler einen Kaffee kaufen",
                 slogan: "Das Licht wird siegen! Ruhm der Ukraine!"
             },
             fr: {
+                title: "🐼 Zaporijjia - Calendrier des coupures",
+                subtitle: "File 1.1",
                 today: "Aujourd'hui",
                 tomorrow: "Demain",
                 on: "L'électricité est rétablie",
@@ -350,10 +362,12 @@
                 currentOff: "Coupure de courant en cours",
                 infoText: "Vous ne connaissez pas votre tour ?",
                 infoLink: "Voir la liste des adresses sur le site web de Zaporizhzhiaoblenergo",
-                coffee: "☕ Offrir un café au développeur",
+                coffee: "☕🐼 Offrir un café au développeur",
                 slogan: "La lumière triomphera ! Gloire à l'Ukraine !"
             },
             es: {
+                title: "🐼 Zaporiyia - Horario de cortes",
+                subtitle: "Cola 1.1",
                 today: "Hoy",
                 tomorrow: "Mañana",
                 on: "Hay luz",
@@ -362,10 +376,12 @@
                 currentOff: "Actualmente no hay luz",
                 infoText: "¿No sabe su turno?",
                 infoLink: "Ver la lista de direcciones en el sitio web de Zaporizhzhiaoblenergo",
-                coffee: "☕ Comprar un café al desarrollador",
+                coffee: "☕🐼 Comprar un café al desarrollador",
                 slogan: "¡La luz ganará! ¡Gloria a Ucrania!"
             },
             it: {
+                title: "🐼 Zaporižžja - Orario delle interruzioni",
+                subtitle: "Coda 1.1",
                 today: "Oggi",
                 tomorrow: "Domani",
                 on: "La luce c'è",
@@ -374,10 +390,12 @@
                 currentOff: "Attualmente non c'è luce",
                 infoText: "Non conosci il tuo turno?",
                 infoLink: "Vedi l'elenco degli indirizzi sul sito web di Zaporizhzhiaoblenergo",
-                coffee: "☕ Offri un café al développeur",
-                slogan: "La luce vincerà ! Gloria all'Ucraina !"
+                coffee: "☕🐼 Offri un caffè allo sviluppatore",
+                slogan: "La luce vincerà! Gloria all'Ucraina!"
             },
             pl: {
+                title: "🐼 Zaporoże - Harmonogram wyłączeń",
+                subtitle: "Kolejka 1.1",
                 today: "Dzisiaj",
                 tomorrow: "Jutro",
                 on: "Jest prąd",
@@ -386,10 +404,12 @@
                 currentOff: "Prąd jest obecnie wyłączony",
                 infoText: "Nie znasz swojej kolejki?",
                 infoLink: "Zobacz listę adresów na stronie internetowej Zaporizhzhiaoblenergo",
-                coffee: "☕ Na rozwój projektu",
+                coffee: "☕🐼 Kup kawę programiście",
                 slogan: "Światło zwycięży! Chwała Ukrainie!"
             },
             nl: {
+                title: "🐼 Zaporizja - Stroomuitvalschema",
+                subtitle: "Wachtrij 1.1",
                 today: "Vandaag",
                 tomorrow: "Morgen",
                 on: "Stroom is aan",
@@ -398,7 +418,7 @@
                 currentOff: "Stroom is momenteel uit",
                 infoText: "Kent u uw wachtrij niet?",
                 infoLink: "Bekijk de adreslijst op de website van Zaporizhzhiaoblenergo",
-                coffee: "☕ Voor projectontwikkeling",
+                coffee: "☕🐼 Koop een koffie voor de ontwikkelaar",
                 slogan: "Het licht zal overwinnen! Glorie aan Oekraïne!"
             }
         };
@@ -433,6 +453,8 @@
 
         function updateContent() {
             const t = translations[currentLang];
+            document.getElementById('main-title').innerText = t.title;
+            document.getElementById('subtitle').innerText = t.subtitle;
             document.getElementById('tab-today').innerText = t.today;
             document.getElementById('tab-tomorrow').innerText = t.tomorrow;
             document.getElementById('info-text').innerText = t.infoText;
