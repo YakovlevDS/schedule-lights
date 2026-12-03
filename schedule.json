@@ -1,20 +1,74 @@
 {
-  "name": "Графік відключень Запоріжжя",
-  "short_name": "Графік ЗП",
-  "start_url": "index.html",
-  "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#38bdf8",
-  "icons": [
+  "1.1": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3035/3035133.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
+      "time": "00:00 - 24:00",
+      "status": "on"
+    }
+  ],
+  "1.2": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3035/3035133.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "time": "00:00 - 24:00",
+      "status": "on"
+    }
+  ],
+  "2.1": [
+    {
+      "time": "00:00 - 24:00",
+      "status": "on"
+    }
+  ],
+  "2.2": [
+    {
+      "time": "00:00 - 24:00",
+      "status": "on"
+    }
+  ],
+  "3.1": [
+    {
+      "time": "00:00 - 24:00",
+      "status": "on"
+    }
+  ],
+  "3.2": [
+    {
+      "time": "00:00 - 24:00",
+      "status": "on"
+    }
+  ],
+  "4.1": [
+    {
+      "time": "00:00 - 24:00",
+      "status": "on"
+    }
+  ],
+  "4.2": [
+    {
+      "time": "00:00 - 24:00",
+      "status": "on"
+    }
+  ],
+  "5.1": [
+    {
+      "time": "00:00 - 24:00",
+      "status": "on"
+    }
+  ],
+  "5.2": [
+    {
+      "time": "00:00 - 24:00",
+      "status": "on"
+    }
+  ],
+  "6.1": [
+    {
+      "time": "00:00 - 24:00",
+      "status": "on"
+    }
+  ],
+  "6.2": [
+    {
+      "time": "00:00 - 24:00",
+      "status": "on"
     }
   ]
 }
