@@ -5,40 +5,61 @@ from bs4 import BeautifulSoup
 
 def fetch_schedule():
     url = "https://www.zoe.com.ua/outage/"
-    headers = {'User-Agent': 'Mozilla/5.0'}
+    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
     try:
-        response = requests.get(url, headers=headers, timeout=10)
+        response = requests.get(url, headers=headers, timeout=15)
         if response.status_code == 200:
             soup = BeautifulSoup(response.text, 'html.parser')
-            content_div = soup.find('div', {'id': 'content'}) or soup.find('body')
-            text = content_div.get_text() if content_div else response.text
-            return parse_schedule_text(text)
+            text = soup.get_text()
+            return parse_schedule(text)
     except Exception as e:
-        print("Помилка завантаження сайту:", e)
+        print("Помилка при запиті:", e)
     return generate_default_schedule()
 
-def parse_schedule_text(text):
+def parse_schedule(text):
     schedule = {}
     queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]
     
-    # Шукаємо блоки черг, наприклад "1.1: 00:00-09:00, 13:00-16:00"
+    # Нормалізуємо пробіли та переноси рядків
+    clean_text = re.sub(r'\s+', ' ', text)
+    
     for q in queues:
-        pattern = re.escape(q) + r':?\s*([\d\s,:–-]+)'
-        match = re.search(pattern, text)
+        # Шукаємо назву черги та текст одразу після неї (до наступної черги або кінця)
+        pattern = re.escape(q) + r'\.?\s*(.*?)(?=\d\.\d|\Z)'
+        match = re.search(pattern, clean_text)
         if match:
-            intervals_str = match.group(1)
-            schedule[q] = parse_intervals(intervals_str)
+            raw_intervals = match.group(1)
+            schedule[q] = extract_intervals(raw_intervals)
         else:
             schedule[q] = [{"time": "00:00 - 24:00", "status": "on"}]
             
     return schedule
 
-def parse_intervals(intervals_str):
-    # Приклад логіки: якщо рядок містить години, розбиваємо на інтервали
-    # Для простоти надійної роботи повертаємо статус off, якщо є згадки відключень
-    if re.search(r'\d', intervals_str):
+def extract_intervals(text):
+    # Шукаємо часові проміжки у форматі ЧЧ:ЧМ - ЧЧ:ЧМ
+    time_pattern = re.compile(r'(\d{1,2}:\d{2})\s*[-–—]\s*(\d{1,2}:\d{2})')
+    times = time_pattern.findall(text)
+    
+    if not times:
+        # Якщо тексту про відключення немає, або зазначено "стабілізаційні відключення не плануються"
+        if re.search(r'не плануються|відсутні|без обмежень', text, re.IGNORECASE):
+            return [{"time": "00:00 - 24:00", "status": "on"}]
         return [{"time": "00:00 - 24:00", "status": "off"}]
-    return [{"time": "00:00 - 24:00", "status": "on"}]
+
+    intervals = []
+    last_end = "00:00"
+    
+    # Формуємо чергування увімкнено/вимкнено на основі знайдених годин
+    for start, end in times:
+        if start > last_end:
+            intervals.append({"time": f"{last_end} - {start}", "status": "on"})
+        intervals.append({"time": f"{start} - {end}", "status": "off"})
+        last_end = end
+        
+    if last_end < "24:00":
+        intervals.append({"time": f"{last_end} - 24:00", "status": "on"})
+        
+    return intervals
 
 def generate_default_schedule():
     queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]
@@ -47,4 +68,4 @@ def generate_default_schedule():
 if __name__ == '__main__':
     data = fetch_schedule()
     with open('schedule.json', 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+        json.dump(data, f, ensure_ascii=False, indent=2
