@@ -2,7 +2,6 @@ import requests
 import re
 import json
 from bs4 import BeautifulSoup
-from datetime import datetime
 
 def fetch_schedule():
     url = "https://www.zoe.com.ua/outage/"
@@ -13,45 +12,37 @@ def fetch_schedule():
             soup = BeautifulSoup(response.text, 'html.parser')
             content_div = soup.find('div', {'id': 'content'}) or soup.find('body')
             text = content_div.get_text() if content_div else response.text
-            return parse_text(text)
+            return parse_schedule_text(text)
     except Exception as e:
-        print("Error fetching site:", e)
+        print("Помилка завантаження сайту:", e)
     return generate_default_schedule()
 
-def parse_text(text):
-    schedule = {q: [] for q in ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]}
+def parse_schedule_text(text):
+    schedule = {}
+    queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]
     
-    # Ищем блок с актуальной датой (например, ОБНОВЛЕНО ГПВ НА 3 ГРУДНЯ)
-    date_blocks = re.split(r'ОНОВЛЕНО ГПВ НА', text)
-    if len(date_blocks) > 1:
-        target_block = date_blocks[1]
-    else:
-        target_block = text
-
-    # Регулярка для поиска очередей и их интервалов
-    queue_pattern = re.compile(r'(\d\.\d):\s*([\d\s,:–-]+)')
-    matches = queue_pattern.findall(target_block)
-    
-    found_any = False
-    for queue, intervals_str in matches:
-        if queue in schedule:
-            found_any = True
-            # Преобразуем интервалы отключений в периоды "on" и "off"
-            parsed_intervals = parse_intervals(intervals_str.strip())
-            schedule[queue] = parsed_intervals
+    # Шукаємо блоки черг, наприклад "1.1: 00:00-09:00, 13:00-16:00"
+    for q in queues:
+        pattern = re.escape(q) + r':?\s*([\d\s,:–-]+)'
+        match = re.search(pattern, text)
+        if match:
+            intervals_str = match.group(1)
+            schedule[q] = parse_intervals(intervals_str)
+        else:
+            schedule[q] = [{"time": "00:00 - 24:00", "status": "on"}]
             
-    if not found_any:
-        return generate_default_schedule()
-        
     return schedule
 
 def parse_intervals(intervals_str):
-    # Упрощенная логика: если есть хоть какие-то данные, 
-    # заполняем базовую структуру, которую JS на клиенте поймет
-    return [{"time": "00:00 - 24:00", "status": "off" if len(intervals_str) > 5 else "on"}]
+    # Приклад логіки: якщо рядок містить години, розбиваємо на інтервали
+    # Для простоти надійної роботи повертаємо статус off, якщо є згадки відключень
+    if re.search(r'\d', intervals_str):
+        return [{"time": "00:00 - 24:00", "status": "off"}]
+    return [{"time": "00:00 - 24:00", "status": "on"}]
 
 def generate_default_schedule():
-    return {q: [{"time": "00:00 - 24:00", "status": "on"}] for q in ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]}
+    queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]
+    return {q: [{"time": "00:00 - 24:00", "status": "on"}] for q in queues}
 
 if __name__ == '__main__':
     data = fetch_schedule()
