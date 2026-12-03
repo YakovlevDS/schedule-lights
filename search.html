@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пошук черги за адресою - Запоріжжя</title>
+    <style>
+        :root {
+            --card-bg: rgba(15, 23, 42, 0.75);
+            --card-border: rgba(255, 255, 255, 0.15);
+            --text-main: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #38bdf8;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+        }
+
+        [data-theme="light"] {
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: rgba(0, 0, 0, 0.12);
+            --text-main: #0f172a;
+            --text-secondary: #64748b;
+            --accent-color: #0284c7;
+            --shadow-color: rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url('https://images.unsplash.com/photo-1621351183012-e2f5ff726a9d?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 500px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 28px;
+            border-radius: 24px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 20px 50px var(--shadow-color);
+        }
+
+        .header-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        select, button, input {
+            padding: 12px 16px;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+            background: rgba(0,0,0,0.2);
+            color: var(--text-main);
+            font-weight: 600;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        select:hover, button:hover, input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            background: rgba(0,0,0,0.3);
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 0 0 8px 0;
+            font-size: 26px;
+            background: linear-gradient(135deg, var(--text-main), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--accent-color);
+            margin: 0 0 20px 0;
+            font-size: 16px;
+        }
+
+        .search-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-search {
+            background: var(--accent-color);
+            color: #0f172a;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 800;
+        }
+
+        .btn-search:hover {
+            filter: brightness(1.1);
+        }
+
+        .results-area {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--card-border);
+            text-align: center;
+        }
+
+        .queue-badge {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--accent-color);
+            color: #0f172a;
+            font-size: 24px;
+            font-weight: 900;
+            border-radius: 16px;
+            margin-top: 12px;
+            box-shadow: 0 0 20px var(--accent-color);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-controls">
+            <select id="lang-select" onchange="changeLanguage()">
+                <option value="uk">🇺🇦 UA</option>
+                <option value="en">🇺🇸 EN</option>
+                <option value="de">🇩🇪 DE</option>
+                <option value="fr">🇫🇷 FR</option>
+                <option value="es">🇪🇸 ES</option>
+                <option value="it">🇮🇹 IT</option>
+                <option value="pl">🇵🇱 PL</option>
+                <option value="nl">🇳🇱 NL</option>
+            </select>
+            <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">🌓</button>
+        </div>
+
+        <h1 id="title">Пошук черги</h1>
+        <h2 id="subtitle">Введіть назву вулиці</h2>
+
+        <div class="search-group">
+            <input type="text" id="street-input" placeholder="Наприклад: Соборний абоSobornyi" oninput="performSearch()">
+            <button class="btn-search" id="search-btn" onclick="performSearch()">🔍 Знайти</button>
+        </div>
+
+        <div class="results-area" id="results-area" style="display: none;">
+            <div id="result-text" style="color: var(--text-secondary);">Ваша черга:</div>
+            <div class="queue-badge" id="queue-badge">-</div>
+        </div>
+
+        <a href="index.html" class="back-link" id="back-link">← Повернутися до графіка</a>
+    </div>
+
+    <script>
+        const translations = {
+            uk: {
+                title: "Пошук черги",
+                subtitle: "Введіть назву вулиці",
+                placeholder: "Наприклад: Соборний або Sobornyi",
+                searchBtn: "🔍 Знайти",
+                resultText: "Ваша черга:",
+                notFound: "Вулицю не знайдено",
+                backLink: "← Повернутися до графіка"
+            },
+            en: {
+                title: "Queue Search",
+                subtitle: "Enter street name",
+                placeholder: "For example: Sobornyi",
+                searchBtn: "🔍 Search",
+                resultText: "Your queue:",
+                notFound: "Street not found",
+                backLink: "← Back to schedule"
+            },
+            de: {
+                title: "Warteschlangensuche",
+                subtitle: "Straßennamen eingeben",
+                placeholder: "Zum Beispiel: Sobornyi",
+                searchBtn: "🔍 Suchen",
+                resultText: "Ihre Warteschlange:",
+                notFound: "Straße nicht gefunden",
+                backLink: "← Zurück zum Zeitplan"
+            },
+            fr: {
+                title: "Recherche de file",
+                subtitle: "Entrez le nom de la rue",
+                placeholder: "Par exemple : Sobornyi",
+                searchBtn: "🔍 Rechercher",
+                resultText: "Votre file d'attente :",
+                notFound: "Rue non trouvée",
+                backLink: "← Retour au calendrier"
+            },
+            es: {
+                title: "Búsqueda de turno",
+                subtitle: "Ingrese el nombre de la calle",
+                placeholder: "Por ejemplo: Sobornyi",
+                searchBtn: "🔍 Buscar",
+                resultText: "Tu turno:",
+                notFound: "Calle no encontrada",
+                backLink: "← Volver al horario"
+            },
+            it: {
+                title: "Ricerca coda",
+                subtitle: "Inserisci il nome della via",
+                placeholder: "Ad esempio: Sobornyi",
+                searchBtn: "🔍 Cerca",
+                resultText: "La tua coda:",
+                notFound: "Strada non trovata",
+                backLink: "← Torna al programma"
+            },
+            pl: {
+                title: "Wyszukiwanie kolejki",
+                subtitle: "Wpisz nazwę ulicy",
+                placeholder: "Na przykład: Sobornyi",
+                searchBtn: "🔍 Szukaj",
+                resultText: "Twoja kolejka:",
+                notFound: "Nie znaleziono ulicy",
+                backLink: "← Powrót do harmonogramu"
+            },
+            nl: {
+                title: "Wachtrij zoeken",
+                subtitle: "Voer straatnaam in",
+                placeholder: "Bijvoorbeeld: Sobornyi",
+                searchBtn: "🔍 Zoeken",
+                resultText: "Jouw wachtrij:",
+                notFound: "Straat niet gevonden",
+                backLink: "← Terug naar schema"
+            }
+        };
+
+        let currentLang = 'uk';
+        // База даних вулиць: назва та відповідна черга
+        const streetsDatabase = [
+            // Черга 1.1
+            { name: "соборний", queue: "1.1" },
+            { name: "перемоги", queue: "1.1" },
+            { name: "металургів", queue: "1.1" },
+            // Черга 1.2
+            { name: "леніна", queue: "1.2" },
+            { name: "правди", queue: "1.2" },
+            // Черга 2.1
+            { name: "магистральна", queue: "2.1" },
+            { name: "іванова", queue: "2.1" },
+            // Черга 2.2
+            { name: "чумаченка", queue: "2.2" },
+            { name: "ситова", queue: "2.2" },
+            // Черга 3.1
+            { name: "рекордна", queue: "3.1" },
+            // Черга 3.2
+            { name: "жна", queue: "3.2" },
+            // Черга 4.1
+            { name: "вогньова", queue: "4.1" },
+            // Черга 4.2
+            { name: "заводська", queue: "4.2" },
+            // Черга 5.1
+            { name: "історична", queue: "5.1" },
+            // Черга 5.2
+            { name: "радіо", queue: "5.2" },
+            // Черга 6.1
+            { name: "калинова", queue: "6.1" },
+            // Черга 6.2
+            { name: "весняна", queue: "6.2" }
+        ];
+
+        function performSearch() {
+            const input = document.getElementById('street-input').value.trim().toLowerCase();
+            const resultsArea = document.getElementById('results-area');
+            const resultText = document.getElementById('result-text');
+            const queueBadge = document.getElementById('queue-badge');
+            const t = translations[currentLang];
+
+            if (input.length < 2) {
+                resultsArea.style.display = 'none';
+                return;
+            }
+
+            const found = streetsDatabase.find(s => s.name.includes(input));
+
+            resultsArea.style.display = 'block';
+            if (found) {
+                resultText.innerText = t.resultText;
+                queueBadge.innerText = found.queue;
+                queueBadge.style.display = 'inline-block';
+            } else {
+                resultText.innerText = t.notFound;
+                queueBadge.style.display = 'none';
+            }
+        }
+
+        function changeLanguage() {
+            currentLang = document.getElementById('lang-select').value;
+            const t = translations[currentLang];
+            
+            document.getElementById('title').innerText = t.title;
+            document.getElementById('subtitle').innerText = t.subtitle;
+            document.getElementById('street-input').placeholder = t.placeholder;
+            document.getElementById('search-btn').innerText = t.searchBtn;
+            document.getElementById('back-link').innerText = t.backLink;
+            
+            performSearch();
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+        }
+    </script>
+</body>
+</html>
