@@ -68,4 +68,4 @@ def generate_default_schedule():
 if __name__ == '__main__':
     data = fetch_schedule()
     with open('schedule.json', 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=2
+        json.dump(data, f, ensure_ascii=False, indent=2)
