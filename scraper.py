@@ -16,11 +16,17 @@ def fetch_schedule():
         response.encoding = 'utf-8'
         return parse_html(response.text)
     except Exception as e:
-        print(f"Ошибка при загрузке страницы: {e}")
-        return {
-            "today": generate_default_schedule(),
-            "tomorrow": generate_default_schedule()
-        }
+        print(f"Ошибка загрузки: {e}")
+        return generate_default_schedule_structure()
+
+def generate_default_schedule_structure():
+    queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]
+    def_q = [{"time": "00:00 - 24:00", "status": "on"}]
+    return {
+        "today": {q: def_q for q in queues},
+        "tomorrow": {q: def_q for q in queues},
+        "tomorrow_missing": True
+    }
 
 def parse_html(html_text):
     soup = BeautifulSoup(html_text, 'html.parser')
@@ -38,37 +44,51 @@ def parse_html(html_text):
                 break
 
     if not schedule_blocks:
-        schedule_blocks = [soup.get_text(separator=' ', strip=True)]
+        text_all = soup.get_text(separator=' ', strip=True)
+        schedule_blocks = [text_all] if ('1.1' in text_all) else []
 
-    # Определяем, какой блок относится к завтрашнему дню, а какой к сегодняшнему
+    if not schedule_blocks:
+        return generate_default_schedule_structure()
+
+    queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]
     tomorrow_day = str((datetime.now() + timedelta(days=1)).day)
+    
     today_text = schedule_blocks[0]
     tomorrow_text = ""
+    tomorrow_missing = True
 
     if len(schedule_blocks) >= 2:
-        # Если в первом блоке указана дата завтрашнего дня (вечером облэнерго выкладывает новый пост сверху)
         if re.search(rf'\b0?{tomorrow_day}\s+(?:грудня|січня|лютого|березня|квітня|травня|червня|липня|серпня|вересня|жовтня|листопада|\.\d{{2}})', schedule_blocks[0], re.I):
             tomorrow_text = schedule_blocks[0]
             today_text = schedule_blocks[1]
+            tomorrow_missing = False
         else:
             today_text = schedule_blocks[0]
             tomorrow_text = schedule_blocks[1]
+            tomorrow_missing = False
+    else:
+        if re.search(rf'\b0?{tomorrow_day}\s+(?:грудня|січня|лютого|березня|квітня|травня|червня|липня|серпня|вересня|жовтня|листопада|\.\d{{2}})', schedule_blocks[0], re.I):
+            tomorrow_text = schedule_blocks[0]
+            today_text = ""
+            tomorrow_missing = False
 
     return {
-        "today": extract_queues_from_text(today_text),
-        "tomorrow": extract_queues_from_text(tomorrow_text) if tomorrow_text else generate_default_schedule()
+        "today": extract_queues_from_text(today_text, queues),
+        "tomorrow": extract_queues_from_text(tomorrow_text, queues) if not tomorrow_missing else generate_default_queues(queues),
+        "tomorrow_missing": tomorrow_missing
     }
 
-def extract_queues_from_text(raw_text):
+def generate_default_queues(queues):
+    return {q: [{"time": "00:00 - 24:00", "status": "on"}] for q in queues}
+
+def extract_queues_from_text(raw_text, queues):
     if not raw_text:
-        return generate_default_schedule()
+        return generate_default_queues(queues)
 
     clean_text = re.sub(r'\s+', ' ', raw_text)
     clean_text = clean_text.replace('–', '-').replace('—', '-').replace('−', '-')
 
     schedule = {}
-    queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]
-
     for i, q in enumerate(queues):
         next_q = queues[i + 1] if i + 1 < len(queues) else r'(?:У разі|За розпорядженням|Актуальну|Слідкуйте|$)'
         pattern = rf'(?:Черга\s*)?{re.escape(q)}\s*[:\-–]?\s*(.*?)(?=(?:Черга\s*)?{next_q})'
@@ -108,10 +128,6 @@ def extract_intervals(text):
         intervals.append({"time": f"{last_end} - 24:00", "status": "on"})
 
     return intervals
-
-def generate_default_schedule():
-    queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]
-    return {q: [{"time": "00:00 - 24:00", "status": "on"}] for q in queues}
 
 if __name__ == '__main__':
     data = fetch_schedule()
