@@ -3,73 +3,73 @@
     "1.1": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "1.2": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "2.1": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "2.2": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "3.1": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "3.2": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "4.1": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "4.2": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "5.1": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "5.2": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "6.1": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "6.2": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ]
   },
@@ -77,75 +77,77 @@
     "1.1": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "1.2": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "2.1": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "2.2": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "3.1": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "3.2": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "4.1": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "4.2": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "5.1": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "5.2": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "6.1": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ],
     "6.2": [
       {
         "time": "00:00 - 24:00",
-        "status": "on"
+        "status": "unknown"
       }
     ]
   },
-  "tomorrow_missing": true
+  "tomorrow_missing": true,
+  "data_available": false,
+  "updated_at": "2026-12-03T16:54:21.122240Z"
 }
