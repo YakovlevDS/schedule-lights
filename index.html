@@ -12,6 +12,8 @@
             --text-main: #ffffff;
             --text-secondary: #f1f5f9;
             --accent-color: #38bdf8;
+            --slogan-color: #fde047;
+            --slogan-glow: rgba(250, 204, 21, 0.75);
             --status-on-bg: rgba(4, 120, 87, 0.85);
             --status-on-text: #ffffff;
             --status-on-border: #10b981;
@@ -30,6 +32,8 @@
             --text-main: #000000;
             --text-secondary: #1e293b;
             --accent-color: #0284c7;
+            --slogan-color: #b91c1c;
+            --slogan-glow: rgba(220, 38, 38, 0.45);
             --status-on-bg: rgba(21, 128, 61, 0.9);
             --status-on-text: #ffffff;
             --status-on-border: #166534;
@@ -50,7 +54,7 @@
             align-items: center;
             min-height: 100vh;
             background-color: var(--bg-color);
-            background-image: linear-gradient(rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.25)), url('bg.jpg');
+            background-image: linear-gradient(rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.25)), url('bg.webp');
             background-size: cover;
             background-position: center 20%;
             background-attachment: fixed;
@@ -58,7 +62,7 @@
         }
 
         [data-theme="light"] body {
-            background-image: linear-gradient(rgba(241, 245, 249, 0.2), rgba(241, 245, 249, 0.2)), url('bg.jpg');
+            background-image: linear-gradient(rgba(241, 245, 249, 0.2), rgba(241, 245, 249, 0.2)), url('bg.webp');
         }
 
         .container {
@@ -82,7 +86,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
+            margin-bottom: 16px;
             gap: 8px;
         }
 
@@ -103,6 +107,38 @@
         select option {
             background: #0f172a;
             color: #ffffff;
+        }
+
+        .slogan-box {
+            text-align: center;
+            margin: 0 0 18px 0;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--card-border);
+            color: var(--slogan-color);
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            animation: sloganPulse 2.6s ease-in-out infinite;
+        }
+
+        [data-theme="light"] .slogan-box {
+            background: rgba(255, 255, 255, 0.55);
+        }
+
+        @keyframes sloganPulse {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow: 0 0 6px var(--slogan-glow);
+                box-shadow: 0 0 0 rgba(250, 204, 21, 0);
+            }
+            50% {
+                transform: scale(1.02);
+                text-shadow: 0 0 16px var(--slogan-glow), 0 0 26px var(--slogan-glow);
+                box-shadow: 0 0 18px var(--slogan-glow);
+            }
         }
 
         h1 { text-align: center; margin: 0 0 8px 0; font-size: 28px; font-weight: 900; }
@@ -144,22 +180,3 @@
             padding: 16px; font-size: 18px; border-radius: 16px; font-weight: 900; cursor: pointer; text-shadow: none;
         }
         .btn-donate {
-            display: block; text-align: center; text-decoration: none;
-            background: var(--donate-bg); color: var(--donate-text);
-            padding: 16px; font-size: 18px; border-radius: 16px; font-weight: 900; text-shadow: none;
-        }
-        .street-lookup {
-            text-align: center; padding: 16px; background: rgba(0, 0, 0, 0.3);
-            border-radius: 16px; border: 2px solid var(--card-border);
-        }
-        [data-theme="light"] .street-lookup { background: rgba(255, 255, 255, 0.6); }
-        .street-lookup a { color: var(--accent-color); text-decoration: none; font-weight: 800; display: block; font-size: 16px; }
-    </style>
-</head>
-<body>
-    <div class="container" id="main-card">
-        <div class="header-controls">
-            <select id="lang-select" onchange="changeLanguage()">
-                <option value="uk">🇺🇦 UA</option>
-                <option value="en">🇬🇧 EN</option>
-                <option value="
