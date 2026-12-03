@@ -1,7 +1,6 @@
 import requests
-import re
 import json
-from bs4 import BeautifulSoup
+import re
 
 def fetch_schedule():
     url = "https://www.zoe.com.ua/outage/"
@@ -9,47 +8,43 @@ def fetch_schedule():
     try:
         response = requests.get(url, headers=headers, timeout=15)
         if response.status_code == 200:
-            soup = BeautifulSoup(response.text, 'html.parser')
-            text = soup.get_text()
-            return parse_schedule(text)
+            return parse_html(response.text)
     except Exception as e:
-        print("Помилка при запиті:", e)
+        print("Помилка завантаження:", e)
     return generate_default_schedule()
 
-def parse_schedule(text):
+def parse_html(html_text):
     schedule = {}
     queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]
     
-    # Нормалізуємо пробіли та переноси рядків
-    clean_text = re.sub(r'\s+', ' ', text)
+    # Очищаємо текст від зайвих пробілів для легшого пошуку
+    clean_text = ' '.join(html_text.split())
     
     for q in queues:
-        # Шукаємо назву черги та текст одразу після неї (до наступної черги або кінця)
-        pattern = re.escape(q) + r'\.?\s*(.*?)(?=\d\.\d|\Z)'
+        # Шукаємо блок, що відповідає черзі
+        pattern = re.escape(q) + r'[^.]*?\.(.*?)(?=\d\.\d|\Z)'
         match = re.search(pattern, clean_text)
         if match:
-            raw_intervals = match.group(1)
-            schedule[q] = extract_intervals(raw_intervals)
+            content = match.group(1)
+            schedule[q] = extract_intervals(content)
         else:
             schedule[q] = [{"time": "00:00 - 24:00", "status": "on"}]
             
     return schedule
 
 def extract_intervals(text):
-    # Шукаємо часові проміжки у форматі ЧЧ:ЧМ - ЧЧ:ЧМ
+    if re.search(r'не планується|відсутні|без обмежень', text, re.IGNORECASE):
+        return [{"time": "00:00 - 24:00", "status": "on"}]
+        
     time_pattern = re.compile(r'(\d{1,2}:\d{2})\s*[-–—]\s*(\d{1,2}:\d{2})')
     times = time_pattern.findall(text)
     
     if not times:
-        # Якщо тексту про відключення немає, або зазначено "стабілізаційні відключення не плануються"
-        if re.search(r'не плануються|відсутні|без обмежень', text, re.IGNORECASE):
-            return [{"time": "00:00 - 24:00", "status": "on"}]
         return [{"time": "00:00 - 24:00", "status": "off"}]
 
     intervals = []
     last_end = "00:00"
     
-    # Формуємо чергування увімкнено/вимкнено на основі знайдених годин
     for start, end in times:
         if start > last_end:
             intervals.append({"time": f"{last_end} - {start}", "status": "on"})
