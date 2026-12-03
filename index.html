@@ -180,3 +180,280 @@
             padding: 16px; font-size: 18px; border-radius: 16px; font-weight: 900; cursor: pointer; text-shadow: none;
         }
         .btn-donate {
+            display: block; text-align: center; text-decoration: none;
+            background: var(--donate-bg); color: var(--donate-text);
+            padding: 16px; font-size: 18px; border-radius: 16px; font-weight: 900; text-shadow: none;
+        }
+        .street-lookup {
+            text-align: center; padding: 16px; background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px; border: 2px solid var(--card-border);
+        }
+        [data-theme="light"] .street-lookup { background: rgba(255, 255, 255, 0.6); }
+        .street-lookup a { color: var(--accent-color); text-decoration: none; font-weight: 800; display: block; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="container" id="main-card">
+        <div class="header-controls">
+            <select id="lang-select" onchange="changeLanguage()">
+                <option value="uk">🇺🇦 UA</option>
+                <option value="en">🇬🇧 EN</option>
+                <option value="pl">🇵🇱 PL</option>
+                <option value="de">🇩🇪 DE</option>
+                <option value="fr">🇫🇷 FR</option>
+                <option value="es">🇪🇸 ES</option>
+                <option value="it">🇮🇹 IT</option>
+            </select>
+            <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">🌓</button>
+        </div>
+
+        <div class="slogan-box" id="slogan-box">РУССКІЙ ВОЄННИЙ КОРАБЛЬ, ІДІ… !</div>
+
+        <h1 id="main-title">Запоріжжя - Графік відключень</h1>
+        <h2 id="subtitle">Черга 1.1</h2>
+
+        <div class="queue-grid" id="queue-buttons"></div>
+        <div class="date-display" id="date-display">Завантаження...</div>
+        <div id="status-box" class="status-box">Визначення статусу...</div>
+        <ul class="schedule" id="schedule-list"></ul>
+
+        <div class="action-container">
+            <button class="btn-update" id="update-btn" onclick="fetchSchedule(true)">Оновити дані</button>
+            <a href="https://send.monobank.ua/" target="_blank" class="btn-donate" id="donate-btn">💛 Донат</a>
+            <div class="street-lookup">
+                <a href="https://script.google.com/macros/s/AKfycbwFgBo9W8JL_7FqghJ1hDiE-Fyxzs4GZJAq2xhTseOiv5ZnkusMKj0_g9R0DJKko19r/exec" target="_blank" id="lookup-link">🔍 Пошук черги за вулицею</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            uk: {
+                locale: 'uk-UA',
+                slogan: "РУССКІЙ ВОЄННИЙ КОРАБЛЬ, ІДІ… !",
+                mainTitle: "Запоріжжя - Графік відключень",
+                queuePrefix: "Черга",
+                on: "Є світло",
+                off: "Немає світла",
+                currentOn: "Зараз світло є",
+                currentOff: "Зараз світла немає",
+                updateBtn: "Оновити дані",
+                updating: "Оновлення...",
+                donateBtn: "💛 Донат",
+                lookupLink: "🔍 Пошук черги за вулицею"
+            },
+            en: {
+                locale: 'en-GB',
+                slogan: "RUSSIAN WARSHIP, GO F*CK YOURSELF!",
+                mainTitle: "Zaporizhzhia - Outage Schedule",
+                queuePrefix: "Queue",
+                on: "Power is on",
+                off: "Power is off",
+                currentOn: "Power is currently on",
+                currentOff: "Power is currently off",
+                updateBtn: "Update Data",
+                updating: "Updating...",
+                donateBtn: "💛 Donate",
+                lookupLink: "🔍 Street queue search"
+            },
+            pl: {
+                locale: 'pl-PL',
+                slogan: "RUSKI OKRĘCIE WOJENNY, SPIERDALAJ!",
+                mainTitle: "Zaporoże - Harmonogram wyłączeń",
+                queuePrefix: "Kolejka",
+                on: "Jest prąd",
+                off: "Brak prądu",
+                currentOn: "Teraz jest prąd",
+                currentOff: "Teraz nie ma prądu",
+                updateBtn: "Aktualizuj dane",
+                updating: "Aktualizacja...",
+                donateBtn: "💛 Dotacja",
+                lookupLink: "🔍 Wyszukiwanie kolejki po ulicy"
+            },
+            de: {
+                locale: 'de-DE',
+                slogan: "RUSSISCHES KRIEGSSCHIFF, F*CK DICH!",
+                mainTitle: "Saporischschja - Stromausfallplan",
+                queuePrefix: "Gruppe",
+                on: "Strom ist da",
+                off: "Kein Strom",
+                currentOn: "Aktuell gibt es Strom",
+                currentOff: "Aktuell kein Strom",
+                updateBtn: "Daten aktualisieren",
+                updating: "Aktualisierung...",
+                donateBtn: "💛 Spende",
+                lookupLink: "🔍 Straßensuche nach Gruppe"
+            },
+            fr: {
+                locale: 'fr-FR',
+                slogan: "NAVIRE DE GUERRE RUSSE, VA TE F*UTRE !",
+                mainTitle: "Zaporijjia - Calendrier des coupures",
+                queuePrefix: "File",
+                on: "Courant rétabli",
+                off: "Coupure de courant",
+                currentOn: "Il y a du courant",
+                currentOff: "Pas de courant actuellement",
+                updateBtn: "Mettre à jour",
+                updating: "Mise à jour...",
+                donateBtn: "💛 Don",
+                lookupLink: "🔍 Recherche par rue"
+            },
+            es: {
+                locale: 'es-ES',
+                slogan: "¡BUQUE DE GUERRA RUSO, VETE A LA M*ERDA!",
+                mainTitle: "Zaporiyia - Horario de cortes",
+                queuePrefix: "Cola",
+                on: "Hay luz",
+                off: "Sin luz",
+                currentOn: "Ahora hay luz",
+                currentOff: "Ahora no hay luz",
+                updateBtn: "Actualizar datos",
+                updating: "Actualizando...",
+                donateBtn: "💛 Donar",
+                lookupLink: "🔍 Buscar cola por calle"
+            },
+            it: {
+                locale: 'it-IT',
+                slogan: "NAVE DA GUERRA RUSSA, VAFF*NCULO!",
+                mainTitle: "Zaporižžja - Orario interruzioni",
+                queuePrefix: "Coda",
+                on: "C'è corrente",
+                off: "Manca corrente",
+                currentOn: "Ora c'è corrente",
+                currentOff: "Ora manca la corrente",
+                updateBtn: "Aggiorna dati",
+                updating: "Aggiornamento...",
+                donateBtn: "💛 Dona",
+                lookupLink: "🔍 Cerca coda per via"
+            }
+        };
+
+        let currentLang = localStorage.getItem('selected_lang') || 'uk';
+        if (!translations[currentLang]) currentLang = 'uk';
+        let currentQueue = localStorage.getItem('selected_queue') || '1.1';
+        let scheduleData = {};
+        const queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"];
+
+        document.getElementById('lang-select').value = currentLang;
+
+        function renderQueueButtons() {
+            const container = document.getElementById('queue-buttons');
+            container.innerHTML = '';
+            queues.forEach(q => {
+                const btn = document.createElement('button');
+                btn.className = `queue-btn ${q === currentQueue ? 'active' : ''}`;
+                btn.innerText = q;
+                btn.onclick = () => changeQueue(q);
+                container.appendChild(btn);
+            });
+        }
+
+        async function fetchSchedule(forced = false) {
+            const now = Date.now();
+            const lastFetch = localStorage.getItem('last_fetch_time');
+            const btn = document.getElementById('update-btn');
+
+            if (!forced && lastFetch && (now - lastFetch < 15 * 60 * 1000)) {
+                loadFromCache();
+                return;
+            }
+
+            btn.innerText = translations[currentLang].updating;
+            try {
+                const response = await fetch('schedule.json?t=' + Date.now());
+                if (response.ok) {
+                    scheduleData = await response.json();
+                    localStorage.setItem('sched_data', JSON.stringify(scheduleData));
+                    localStorage.setItem('last_fetch_time', Date.now());
+                } else {
+                    loadFromCache();
+                }
+            } catch (err) {
+                console.warn("Помилка завантаження schedule.json:", err);
+                loadFromCache();
+            }
+            btn.innerText = translations[currentLang].updateBtn;
+            updateContent();
+        }
+
+        function loadFromCache() {
+            const cached = localStorage.getItem('sched_data');
+            if (cached) {
+                scheduleData = JSON.parse(cached);
+            } else {
+                generateDefaultSchedule();
+            }
+            updateContent();
+        }
+
+        function generateDefaultSchedule() {
+            scheduleData = {};
+            queues.forEach(q => scheduleData[q] = [{ time: "00:00 - 24:00", status: "on" }]);
+        }
+
+        function updateContent() {
+            const t = translations[currentLang];
+            document.documentElement.lang = currentLang;
+            document.getElementById('slogan-box').innerText = t.slogan;
+            document.getElementById('main-title').innerText = t.mainTitle;
+            document.getElementById('update-btn').innerText = t.updateBtn;
+            document.getElementById('donate-btn').innerText = t.donateBtn;
+            document.getElementById('lookup-link').innerText = t.lookupLink;
+            document.getElementById('date-display').innerText = new Date().toLocaleDateString(t.locale, {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+            });
+            document.getElementById('subtitle').innerText = `${t.queuePrefix} ${currentQueue}`;
+
+            const listElement = document.getElementById('schedule-list');
+            listElement.innerHTML = '';
+            const now = new Date();
+            const currentTotalMinutes = now.getHours() * 60 + now.getMinutes();
+            let currentStatus = "on";
+            const activeSchedule = scheduleData[currentQueue] || [{ time: "00:00 - 24:00", status: "on" }];
+
+            activeSchedule.forEach(item => {
+                const li = document.createElement('li');
+                const [startStr, endStr] = item.time.split(' - ');
+                const [startHr, startMin] = startStr.split(':').map(Number);
+                const [endHr, endMin] = endStr.split(':').map(Number);
+                let startTotal = startHr * 60 + startMin;
+                let endTotal = endHr * 60 + endMin;
+                if (endTotal <= startTotal && endStr !== "00:00") endTotal += 24 * 60;
+                if (currentTotalMinutes >= startTotal && currentTotalMinutes < endTotal) {
+                    currentStatus = item.status;
+                }
+                li.innerHTML = `
+                    <span class="time-slot">${item.time}</span>
+                    <span class="status-slot ${item.status}">${item.status === 'on' ? t.on : t.off}</span>
+                `;
+                listElement.appendChild(li);
+            });
+
+            const statusBox = document.getElementById('status-box');
+            statusBox.innerText = currentStatus === 'on' ? t.currentOn : t.currentOff;
+            statusBox.className = `status-box ${currentStatus}`;
+            renderQueueButtons();
+        }
+
+        function changeLanguage() {
+            currentLang = document.getElementById('lang-select').value;
+            localStorage.setItem('selected_lang', currentLang);
+            updateContent();
+        }
+
+        function changeQueue(q) {
+            currentQueue = q;
+            localStorage.setItem('selected_queue', q);
+            updateContent();
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+        }
+
+        fetchSchedule(false);
+    </script>
+</body>
+</html>
