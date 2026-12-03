@@ -396,7 +396,7 @@
         <div class="slogan-container">
             <div class="slogan" id="slogan-text">Світло переможе! Слава Україні!</div>
             <div class="btn-group">
-                <a href="https://send.monobank.ua/jar/8VCdT8EKDc" target="_blank" class="support-btn" id="support-btn">🪙 Копійка на перемогу (Monobank)</a>
+                <a href="YOUR_MONOBANK_JAR_LINK_HERE" target="_blank" class="support-btn" id="support-btn">🪙 Копійка на перемогу (Monobank)</a>
                 <a href="YOUR_PAYPAL_LINK_HERE" target="_blank" class="paypal-btn" id="paypal-btn">🅿️ Support via PayPal</a>
                 <a href="mailto:your-email@example.com?subject=Пропозиція / Замовлення" class="feedback-btn" id="feedback-btn">✉️ Зворотній зв'язок / Замовлення</a>
             </div>
@@ -516,7 +516,7 @@
                 on: "Stroom is aan",
                 off: "Stroom is uit",
                 currentOn: "Stroom is momenteel aan",
-                currentOff: "Stroom is momenteel uit",
+                currentOff: "Stroom is momenteel aus",
                 slogan: "Het licht zal overwinnen! Glorie aan Oekraïne!",
                 updateBtn: "Gegevens bijwerken",
                 updating: "Bijwerken...",
@@ -781,7 +781,7 @@
             html.setAttribute('data-theme', newTheme);
         }
 
-        if ('serviceWorker' in navigator) {
+        if ('service-worker' in navigator) {
             navigator.serviceWorker.register('sw.js').catch(console.error);
         }
 
