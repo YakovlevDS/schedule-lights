@@ -1,6 +1,3 @@
-Ось повний оновлений код для вашого сайту. Тут збережено патріотичний фон, працююча кнопка Monobank та посилання для пошуку черги за адресою.
-
-```html
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -10,29 +7,29 @@
     <link rel="manifest" href="manifest.json">
     <style>
         :root {
-            --card-bg: rgba(15, 23, 42, 0.75);
-            --card-border: rgba(255, 255, 255, 0.15);
+            --card-bg: rgba(15, 23, 42, 0.85);
+            --card-border: rgba(255, 255, 255, 0.18);
             --text-main: #f8fafc;
-            --text-secondary: #94a3b8;
+            --text-secondary: #cbd5e1;
             --accent-color: #38bdf8;
             --status-on-bg: rgba(34, 197, 94, 0.25);
             --status-on-text: #4ade80;
             --status-off-bg: rgba(239, 68, 68, 0.25);
             --status-off-text: #f87171;
-            --shadow-color: rgba(0, 0, 0, 0.5);
+            --shadow-color: rgba(0, 0, 0, 0.55);
         }
 
         [data-theme="light"] {
-            --card-bg: rgba(255, 255, 255, 0.85);
-            --card-border: rgba(0, 0, 0, 0.12);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --card-border: rgba(0, 0, 0, 0.14);
             --text-main: #0f172a;
-            --text-secondary: #64748b;
+            --text-secondary: #475569;
             --accent-color: #0284c7;
-            --status-on-bg: rgba(187, 247, 208, 0.6);
+            --status-on-bg: rgba(187, 247, 208, 0.65);
             --status-on-text: #166534;
-            --status-off-bg: rgba(254, 226, 226, 0.6);
+            --status-off-bg: rgba(254, 226, 226, 0.65);
             --status-off-text: #991b1b;
-            --shadow-color: rgba(0, 0, 0, 0.2);
+            --shadow-color: rgba(0, 0, 0, 0.22);
         }
 
         body {
@@ -43,23 +40,26 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            background-color: #0f172a;
             background-image: url('https://images.unsplash.com/photo-1621351183012-e2f5ff726a9d?q=80&w=1920&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
+            color: var(--text-main);
             position: relative;
         }
 
         body::before {
             content: '';
-            position: absolute;
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 23, 42, 0.6);
+            background: rgba(15, 23, 42, 0.65);
             backdrop-filter: blur(4px);
             z-index: 1;
+            pointer-events: none;
         }
 
         .container {
@@ -92,7 +92,7 @@
             padding: 10px 16px;
             border-radius: 16px;
             border: 1px solid var(--card-border);
-            background: rgba(0,0,0,0.2);
+            background: rgba(0, 0, 0, 0.35);
             color: var(--text-main);
             font-weight: 600;
             cursor: pointer;
@@ -108,16 +108,14 @@
         .tilt-btn.active {
             border-color: var(--accent-color);
             color: var(--accent-color);
-            background: rgba(56, 189, 248, 0.1);
+            background: rgba(56, 189, 248, 0.15);
         }
 
         h1 {
             text-align: center;
             margin: 0 0 8px 0;
             font-size: 28px;
-            background: linear-gradient(135deg, var(--text-main), var(--text-secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--text-main);
             transform: translateZ(30px);
         }
 
@@ -140,7 +138,7 @@
         .queue-btn {
             padding: 12px 8px;
             text-align: center;
-            background: rgba(0,0,0,0.3);
+            background: rgba(0, 0, 0, 0.35);
             border: 1px solid var(--card-border);
             border-radius: 12px;
             color: var(--text-secondary);
@@ -161,7 +159,7 @@
         .container.tilt-active .btn-update,
         .container.tilt-active .support-btn {
             transform: translateZ(15px);
-            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
         }
 
         .container.tilt-active h1,
@@ -211,12 +209,12 @@
         }
 
         .schedule li {
-            padding: 16px 16px;
+            padding: 16px;
             border-bottom: 1px solid var(--card-border);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(0,0,0,0.2);
+            background: rgba(0, 0, 0, 0.25);
             margin-bottom: 8px;
             border-radius: 12px;
             transition: transform 0.2s ease;
@@ -278,7 +276,7 @@
         .street-lookup {
             text-align: center;
             padding: 16px;
-            background: rgba(0,0,0,0.2);
+            background: rgba(0, 0, 0, 0.25);
             border-radius: 16px;
             border: 1px solid var(--card-border);
             transform: translateZ(10px);
@@ -300,9 +298,7 @@
         .slogan {
             font-size: 20px;
             font-weight: 900;
-            background: linear-gradient(90deg, #4ade80, #38bdf8, #f87171, #facc15);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--accent-color);
             text-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
             animation: glow 3s ease-in-out infinite alternate;
             display: inline-block;
@@ -310,8 +306,8 @@
         }
 
         @keyframes glow {
-            from { transform: scale(1); filter: hue-rotate(0deg); }
-            to { transform: scale(1.02); filter: hue-rotate(15deg); }
+            from { transform: scale(1); }
+            to { transform: scale(1.02); }
         }
 
         .btn-group {
@@ -344,7 +340,6 @@
     </style>
 </head>
 <body>
-
     <div class="container tilt-active" id="main-card">
         <div class="header-controls">
             <select id="lang-select" onchange="changeLanguage()">
@@ -365,11 +360,8 @@
         <h2 id="subtitle">Черга 1.1</h2>
 
         <div class="queue-grid" id="queue-buttons"></div>
-        
         <div class="date-display" id="date-display">Завантаження...</div>
-        
         <div id="status-box" class="status-box">Визначення статусу...</div>
-
         <ul class="schedule" id="schedule-list"></ul>
 
         <div class="action-container">
@@ -389,125 +381,28 @@
 
     <script>
         const translations = {
-            uk: {
-                mainTitle: "Запоріжжя - Графік відключень",
-                queuePrefix: "Черга",
-                on: "Є світло",
-                off: "Немає світла",
-                currentOn: "Зараз світло є",
-                currentOff: "Зараз світла немає",
-                slogan: "Світло переможе! Слава Україні!",
-                updateBtn: "Оновити дані",
-                updating: "Оновлення...",
-                searchLink: "🔍 Знайти чергу за адресою вулиці",
-                supportBtn: "🪙 Копійка на перемогу (Monobank)"
-            },
-            en: {
-                mainTitle: "Zaporizhzhia - Outage Schedule",
-                queuePrefix: "Queue",
-                on: "Power is on",
-                off: "Power is off",
-                currentOn: "Power is currently on",
-                currentOff: "Power is currently off",
-                slogan: "Light will win! Glory to Ukraine!",
-                updateBtn: "Update Data",
-                updating: "Updating...",
-                searchLink: "🔍 Find queue by street address",
-                supportBtn: "🪙 Coin for victory (Monobank)"
-            },
-            de: {
-                mainTitle: "Saporischschja - Abschaltplan",
-                queuePrefix: "Warteschlange",
-                on: "Strom ist an",
-                off: "Strom ist aus",
-                currentOn: "Strom ist derzeit an",
-                currentOff: "Strom ist derzeit aus",
-                slogan: "Das Licht wird siegen! Ruhm der Ukraine!",
-                updateBtn: "Daten aktualisieren",
-                updating: "Aktualisierung...",
-                searchLink: "🔍 Warteschlange nach Straßenadresse finden",
-                supportBtn: "🪙 Münze für den Sieg (Monobank)"
-            },
-            fr: {
-                mainTitle: "Zaporijjia - Calendrier des coupures",
-                queuePrefix: "File d'attente",
-                on: "L'électricité est rétablie",
-                off: "Coupure de courant",
-                currentOn: "L'électricité est actuellement rétablie",
-                currentOff: "Coupure de courant en cours",
-                slogan: "La lumière triomphera ! Gloire à l'Ukraine !",
-                updateBtn: "Mettre à jour les données",
-                updating: "Mise à jour...",
-                searchLink: "🔍 Trouver la file d'attente par adresse",
-                supportBtn: "🪙 Pièce pour la victoire (Monobank)"
-            },
-            es: {
-                mainTitle: "Zaporiyia - Horario de cortes",
-                queuePrefix: "Turno",
-                on: "Hay luz",
-                off: "Sin luz",
-                currentOn: "Actualmente hay luz",
-                currentOff: "Actualmente no hay luz",
-                slogan: "¡La luz ganará! ¡Gloria a Ucrania!",
-                updateBtn: "Actualizar datos",
-                updating: "Actualizando...",
-                searchLink: "🔍 Buscar turno por dirección",
-                supportBtn: "🪙 Moneda para la victoria (Monobank)"
-            },
-            it: {
-                mainTitle: "Zaporižžja - Programma delle interruzioni",
-                queuePrefix: "Coda",
-                on: "La luce c'è",
-                off: "La luce non c'è",
-                currentOn: "Attualmente c'è luce",
-                currentOff: "Attualmente non c'è luce",
-                slogan: "La luce vincerà ! Gloria all'Ucraina !",
-                updateBtn: "Aggiorna dati",
-                updating: "Aggiornamento...",
-                searchLink: "🔍 Trova la coda per indirizzo",
-                supportBtn: "🪙 Moneta per la vittoria (Monobank)"
-            },
-            pl: {
-                mainTitle: "Zaporoże - Harmonogram wyłączeń",
-                queuePrefix: "Kolejka",
-                on: "Jest prąd",
-                off: "Brak prądu",
-                currentOn: "Prąd jest obecnie włączony",
-                currentOff: "Prąd jest obecnie wyłączony",
-                slogan: "Światło zwycięży! Chwała Ukrainie!",
-                updateBtn: "Aktualizuj dane",
-                updating: "Aktualizacja...",
-                searchLink: "🔍 Znajdź kolejkę według adresu",
-                supportBtn: "🪙 Moneta na zwycięstwo (Monobank)"
-            },
-            nl: {
-                mainTitle: "Zaporizja - Stroomonderbrekingsschema",
-                queuePrefix: "Wachtrij",
-                on: "Stroom is aan",
-                off: "Stroom is uit",
-                currentOn: "Stroom is momenteel aan",
-                currentOff: "Stroom is momenteel uit",
-                slogan: "Het licht zal overwinnen! Glorie aan Oekraïne!",
-                updateBtn: "Gegevens bijwerken",
-                updating: "Bijwerken...",
-                searchLink: "🔍 Wachtrij zoeken op adres",
-                supportBtn: "🪙 Munt voor die overwinning (Monobank)"
-            }
+            uk: { mainTitle: "Запоріжжя - Графік відключень", queuePrefix: "Черга", on: "Є світло", off: "Немає світла", currentOn: "Зараз світло є", currentOff: "Зараз світла немає", slogan: "Світло переможе! Слава Україні!", updateBtn: "Оновити дані", updating: "Оновлення...", searchLink: "🔍 Знайти чергу за адресою вулиці", supportBtn: "🪙 Копійка на перемогу (Monobank)" },
+            en: { mainTitle: "Zaporizhzhia - Outage Schedule", queuePrefix: "Queue", on: "Power is on", off: "Power is off", currentOn: "Power is currently on", currentOff: "Power is currently off", slogan: "Light will win! Glory to Ukraine!", updateBtn: "Update Data", updating: "Updating...", searchLink: "🔍 Find queue by street address", supportBtn: "🪙 Coin for victory (Monobank)" },
+            de: { mainTitle: "Saporischschja - Abschaltplan", queuePrefix: "Warteschlange", on: "Strom ist an", off: "Strom ist aus", currentOn: "Strom ist derzeit an", currentOff: "Strom ist derzeit aus", slogan: "Das Licht wird siegen! Ruhm der Ukraine!", updateBtn: "Daten aktualisieren", updating: "Aktualisierung...", searchLink: "🔍 Warteschlange nach Straßenadresse finden", supportBtn: "🪙 Münze für den Sieg (Monobank)" },
+            fr: { mainTitle: "Zaporijjia - Calendrier des coupures", queuePrefix: "File d'attente", on: "L'électricité est rétablie", off: "Coupure de courant", currentOn: "L'électricité est actuellement rétablie", currentOff: "Coupure de courant en cours", slogan: "La lumière triomphera ! Gloire à l'Ukraine !", updateBtn: "Mettre à jour les données", updating: "Mise à jour...", searchLink: "🔍 Trouver la file d'attente par adresse", supportBtn: "🪙 Pièce pour la victoire (Monobank)" },
+            es: { mainTitle: "Zaporiyia - Horario de cortes", queuePrefix: "Turno", on: "Hay luz", off: "Sin luz", currentOn: "Actualmente hay luz", currentOff: "Actualmente no hay luz", slogan: "¡La luz ganará! ¡Gloria a Ucrania!", updateBtn: "Actualizar datos", updating: "Actualizando...", searchLink: "🔍 Buscar turno por dirección", supportBtn: "🪙 Moneda para la victoria (Monobank)" },
+            it: { mainTitle: "Zaporižžja - Programma delle interruzioni", queuePrefix: "Coda", on: "La luce c'è", off: "La luce non c'è", currentOn: "Attualmente c'è luce", currentOff: "Attualmente non c'è luce", slogan: "La luce vincerà ! Gloria all'Ucraina !", updateBtn: "Aggiorna dati", updating: "Aggiornamento...", searchLink: "🔍 Trova la coda per indirizzo", supportBtn: "🪙 Moneta per la vittoria (Monobank)" },
+            pl: { mainTitle: "Zaporoże - Harmonogram wyłączeń", queuePrefix: "Kolejka", on: "Jest prąd", off: "Brak prądu", currentOn: "Prąd jest obecnie włączony", currentOff: "Prąd jest obecnie wyłączony", slogan: "Światło zwycięży! Chwała Ukrainie!", updateBtn: "Aktualizuj dane", updating: "Aktualizacja...", searchLink: "🔍 Znajdź kolejkę według adresu", supportBtn: "🪙 Moneta na zwycięstwo (Monobank)" },
+            nl: { mainTitle: "Zaporizja - Stroomonderbrekingsschema", queuePrefix: "Wachtrij", on: "Stroom is aan", off: "Stroom is uit", currentOn: "Stroom is momenteel aan", currentOff: "Stroom is momenteel uit", slogan: "Het licht zal overwinnen! Glorie aan Oekraïne!", updateBtn: "Gegevens bijwerken", updating: "Bijwerken...", searchLink: "🔍 Wachtrij zoeken op adres", supportBtn: "🪙 Munt voor die overwinning (Monobank)" }
         };
 
         let currentLang = 'uk';
         let currentQueue = '1.1';
         let scheduleData = {};
         let tiltEnabled = true;
-
         const queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"];
-        
+
         function renderQueueButtons() {
             const container = document.getElementById('queue-buttons');
             container.innerHTML = '';
             queues.forEach(q => {
                 const btn = document.createElement('button');
-                btn.className = `queue-btn ${q === currentQueue ? 'default' : ''}`;
+                btn.className = `queue-btn ${q === currentQueue ? 'active' : ''}`;
                 btn.innerText = q;
                 btn.onclick = () => changeQueue(q);
                 container.appendChild(btn);
@@ -518,16 +413,16 @@
         document.addEventListener('mousemove', (e) => {
             if (!tiltEnabled) return;
             const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width/2;
-            const y = e.clientY - rect.top - rect.height/2;
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
             card.style.transform = `perspective(1000px) rotateY(${x * 0.005}deg) rotateX(${y * -0.005}deg) translateY(-2px)`;
         });
 
         document.addEventListener('touchmove', (e) => {
             if (!tiltEnabled || !e.touches[0]) return;
             const rect = card.getBoundingClientRect();
-            const x = e.touches[0].clientX - rect.left - rect.width/2;
-            const y = e.touches[0].clientY - rect.top - rect.height/2;
+            const x = e.touches[0].clientX - rect.left - rect.width / 2;
+            const y = e.touches[0].clientY - rect.top - rect.height / 2;
             card.style.transform = `perspective(1000px) rotateY(${x * 0.005}deg) rotateX(${y * -0.005}deg) translateY(-2px)`;
         });
 
@@ -536,7 +431,7 @@
             resetTilt();
         });
 
-        document.addEventListener('touchend', () => {
+        card.addEventListener('touchend', () => {
             if (!tiltEnabled) return;
             resetTilt();
         });
@@ -568,7 +463,6 @@
             }
 
             btn.innerText = translations[currentLang].updating;
-            
             const targetUrl = 'https://www.zoe.com.ua/';
             const proxies = [
                 `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
@@ -592,6 +486,10 @@
                 }
             }
 
+            if (!success) {
+                console.warn("Не удалось загрузить данные через прокси. Используется кэш.");
+            }
+
             btn.innerText = translations[currentLang].updateBtn;
             localStorage.setItem('last_fetch_time', Date.now());
             loadFromCache();
@@ -599,11 +497,10 @@
 
         function parseHTMLAndSave(htmlString) {
             const parser = new DOMParser();
-            const doc = parser.parseFromString(htmlString, 'text-html');
+            const doc = parser.parseFromString(htmlString, 'text/html');
             const text = doc.body ? doc.body.innerText : "";
-            
             const newSchedule = {};
-            
+
             queues.forEach(q => {
                 const regex = new RegExp(`^${q}:\\s*([^\\n]+)`, 'm');
                 const match = text.match(regex);
@@ -621,31 +518,27 @@
         function parseIntervals(intervalsStr) {
             const halfHoursOff = new Set();
             const matches = intervalsStr.match(/(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})/g);
-            
             if (matches) {
                 matches.forEach(m => {
                     const parts = m.split('-').map(t => t.trim().split(':').map(Number));
                     let startTotal = parts[0][0] * 60 + parts[0][1];
                     let endTotal = parts[1][0] * 60 + parts[1][1];
                     if (endTotal <= startTotal) endTotal += 24 * 60;
-
-                    for(let min = startTotal; min < endTotal; min += 30) {
+                    for (let min = startTotal; min < endTotal; min += 30) {
                         halfHoursOff.add(min);
                     }
                 });
             }
 
             const activeSlots = [];
-            for(let hr = 0; hr < 24; hr++) {
+            for (let hr = 0; hr < 24; hr++) {
                 const slot00 = hr * 60;
                 const slot30 = hr * 60 + 30;
-                
                 const isOff00 = halfHoursOff.has(slot00);
                 const isOff30 = halfHoursOff.has(slot30);
-
                 if (isOff00 === isOff30) {
                     activeSlots.push({
-                        time: `${String(hr).padStart(2, '0')}:00 - ${String((hr+1)%24).padStart(2, '0')}:00`,
+                        time: `${String(hr).padStart(2, '0')}:00 - ${String((hr + 1) % 24).padStart(2, '0')}:00`,
                         status: isOff00 ? 'off' : 'on'
                     });
                 } else {
@@ -654,7 +547,7 @@
                         status: isOff00 ? 'off' : 'on'
                     });
                     activeSlots.push({
-                        time: `${String(hr).padStart(2, '0')}:30 - ${String((hr+1)%24).padStart(2, '0')}:00`,
+                        time: `${String(hr).padStart(2, '0')}:30 - ${String((hr + 1) % 24).padStart(2, '0')}:00`,
                         status: isOff30 ? 'off' : 'on'
                     });
                 }
@@ -665,7 +558,6 @@
                 let currentBlock = { ...activeSlots[0] };
                 for (let i = 1; i < activeSlots.length; i++) {
                     if (activeSlots[i].status === currentBlock.status) {
-                        const currentEnd = currentBlock.time.split(' - ')[1];
                         const nextEnd = activeSlots[i].time.split(' - ')[1];
                         currentBlock.time = `${currentBlock.time.split(' - ')[0]} - ${nextEnd}`;
                     } else {
@@ -675,7 +567,6 @@
                 }
                 mergedSlots.push(currentBlock);
             }
-
             return mergedSlots;
         }
 
@@ -710,11 +601,9 @@
 
             const listElement = document.getElementById('schedule-list');
             listElement.innerHTML = '';
-
             const now = new Date();
             const currentTotalMinutes = now.getHours() * 60 + now.getMinutes();
             let currentStatus = "on";
-
             const activeSchedule = scheduleData[currentQueue] || generateDefaultSchedule();
 
             activeSchedule.forEach(item => {
@@ -722,15 +611,12 @@
                 const [startStr, endStr] = item.time.split(' - ');
                 const [startHr, startMin] = startStr.split(':').map(Number);
                 const [endHr, endMin] = endStr.split(':').map(Number);
-
                 let startTotal = startHr * 60 + startMin;
                 let endTotal = endHr * 60 + endMin;
                 if (endTotal <= startTotal && endStr !== "00:00") endTotal += 24 * 60;
-
                 if (currentTotalMinutes >= startTotal && currentTotalMinutes < endTotal) {
                     currentStatus = item.status;
                 }
-                
                 li.innerHTML = `
                     <span class="time-slot">${item.time}</span>
                     <span class="status-slot ${item.status}">${item.status === 'on' ? t.on : t.off}</span>
@@ -741,7 +627,6 @@
             const statusBox = document.getElementById('status-box');
             statusBox.innerText = currentStatus === 'on' ? t.currentOn : t.currentOff;
             statusBox.className = `status-box ${currentStatus}`;
-            
             renderQueueButtons();
         }
 
@@ -770,4 +655,3 @@
     </script>
 </body>
 </html>
-```
