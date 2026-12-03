@@ -7,42 +7,44 @@
     <style>
         :root {
             --bg-color: #0f172a;
-            --card-bg: rgba(15, 23, 42, 0.42);
-            --card-border: rgba(255, 255, 255, 0.35);
+            --card-bg: rgba(15, 23, 42, 0.15);
+            --card-border: rgba(255, 255, 255, 0.2);
             --text-main: #ffffff;
             --text-secondary: #f1f5f9;
             --accent-color: #38bdf8;
             --slogan-color: #fde047;
-            --slogan-glow: rgba(250, 204, 21, 0.75);
-            --status-on-bg: rgba(4, 120, 87, 0.85);
+            --slogan-glow: rgba(250, 204, 21, 0.9);
+            --status-on-bg: rgba(4, 120, 87, 0.6);
             --status-on-text: #ffffff;
             --status-on-border: #10b981;
-            --status-off-bg: rgba(185, 28, 28, 0.85);
+            --status-off-bg: rgba(185, 28, 28, 0.6);
             --status-off-text: #ffffff;
             --status-off-border: #ef4444;
-            --donate-bg: rgba(234, 179, 8, 0.9);
-            --donate-text: #0f172a;
-            --shadow-color: rgba(0, 0, 0, 0.6);
+            --donate-bg: rgba(15, 23, 42, 0.8);
+            --donate-border: #eab308;
+            --donate-text: #fde047;
+            --shadow-color: rgba(0, 0, 0, 0.8);
         }
 
         [data-theme="light"] {
-            --bg-color: #f1f5f9;
-            --card-bg: rgba(255, 255, 255, 0.55);
-            --card-border: rgba(15, 23, 42, 0.3);
+            --bg-color: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.2);
+            --card-border: rgba(15, 23, 42, 0.15);
             --text-main: #000000;
-            --text-secondary: #1e293b;
+            --text-secondary: #334155;
             --accent-color: #0284c7;
-            --slogan-color: #b91c1c;
-            --slogan-glow: rgba(220, 38, 38, 0.45);
-            --status-on-bg: rgba(21, 128, 61, 0.9);
+            --slogan-color: #991b1b;
+            --slogan-glow: rgba(220, 38, 38, 0.6);
+            --status-on-bg: rgba(16, 185, 129, 0.7);
             --status-on-text: #ffffff;
-            --status-on-border: #166534;
-            --status-off-bg: rgba(220, 38, 38, 0.9);
+            --status-on-border: #059669;
+            --status-off-bg: rgba(244, 63, 94, 0.7);
             --status-off-text: #ffffff;
-            --status-off-border: #991b1b;
-            --donate-bg: rgba(245, 158, 11, 0.92);
-            --donate-text: #000000;
-            --shadow-color: rgba(0, 0, 0, 0.2);
+            --status-off-border: #e11d48;
+            --donate-bg: #ffffff;
+            --donate-border: #d97706;
+            --donate-text: #b45309;
+            --shadow-color: rgba(0, 0, 0, 0.1);
         }
 
         body {
@@ -54,7 +56,7 @@
             align-items: center;
             min-height: 100vh;
             background-color: var(--bg-color);
-            background-image: linear-gradient(rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.25)), url('bg.webp');
+            background-image: linear-gradient(rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.4)), url('bg.webp');
             background-size: cover;
             background-position: center 20%;
             background-attachment: fixed;
@@ -62,46 +64,52 @@
         }
 
         [data-theme="light"] body {
-            background-image: linear-gradient(rgba(241, 245, 249, 0.2), rgba(241, 245, 249, 0.2)), url('bg.webp');
+            background-image: linear-gradient(rgba(240, 244, 248, 0.3), rgba(240, 244, 248, 0.3)), url('bg.webp');
         }
 
         .container {
             width: 100%;
             max-width: 500px;
             background: var(--card-bg);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             padding: 28px;
-            border-radius: 24px;
-            border: 2px solid var(--card-border);
-            box-shadow: 0 20px 50px var(--shadow-color);
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+            border-radius: 30px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 30px 70px var(--shadow-color), inset 0 0 20px rgba(255,255,255,0.05);
+            transform: perspective(1000px) rotateX(5deg);
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: perspective(1000px) rotateX(0deg);
         }
 
         [data-theme="light"] .container {
-            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 40px var(--shadow-color);
         }
 
         .header-controls {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: 20px;
             gap: 8px;
         }
 
         select, button {
             padding: 10px 16px;
             border-radius: 16px;
-            border: 2px solid var(--card-border);
-            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--card-border);
+            background: rgba(0, 0, 0, 0.2);
             color: var(--text-main);
             font-weight: 700;
             cursor: pointer;
+            transition: all 0.3s ease;
         }
 
         [data-theme="light"] select, [data-theme="light"] button {
-            background: rgba(255, 255, 255, 0.65);
+            background: rgba(255, 255, 255, 0.5);
         }
 
         select option {
@@ -111,85 +119,112 @@
 
         .slogan-box {
             text-align: center;
-            margin: 0 0 18px 0;
-            padding: 12px 14px;
-            border-radius: 14px;
-            background: rgba(0, 0, 0, 0.35);
+            margin: 0 0 20px 0;
+            padding: 14px 16px;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.3);
             border: 1px solid var(--card-border);
             color: var(--slogan-color);
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 900;
-            letter-spacing: 0.6px;
+            letter-spacing: 1px;
             text-transform: uppercase;
-            animation: sloganPulse 2.6s ease-in-out infinite;
+            text-shadow: 0 0 10px var(--slogan-glow);
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.15);
+            animation: pulseGlow 3s infinite alternate;
         }
 
-        [data-theme="light"] .slogan-box {
-            background: rgba(255, 255, 255, 0.55);
+        @keyframes pulseGlow {
+            0% { transform: scale(1); box-shadow: 0 0 15px rgba(250, 204, 21, 0.1); }
+            100% { transform: scale(1.02); box-shadow: 0 0 25px var(--slogan-glow); }
         }
 
-        @keyframes sloganPulse {
-            0%, 100% {
-                transform: scale(1);
-                text-shadow: 0 0 6px var(--slogan-glow);
-                box-shadow: 0 0 0 rgba(250, 204, 21, 0);
-            }
-            50% {
-                transform: scale(1.02);
-                text-shadow: 0 0 16px var(--slogan-glow), 0 0 26px var(--slogan-glow);
-                box-shadow: 0 0 18px var(--slogan-glow);
-            }
+        h1 { text-align: center; margin: 0 0 6px 0; font-size: 28px; font-weight: 900; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        h2 { text-align: center; color: var(--accent-color); margin: 0 0 16px 0; font-size: 18px; font-weight: 800; }
+
+        .day-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .day-btn {
+            padding: 12px; border-radius: 16px; background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border); color: var(--text-main);
+            font-weight: 800; font-size: 15px; cursor: pointer; transition: all 0.3s ease;
+        }
+        [data-theme="light"] .day-btn { background: rgba(255, 255, 255, 0.5); }
+        .day-btn.active {
+            background: var(--accent-color); color: #0f172a; border-color: var(--accent-color);
+            box-shadow: 0 0 20px var(--accent-color); transform: translateY(-3px);
         }
 
-        h1 { text-align: center; margin: 0 0 8px 0; font-size: 28px; font-weight: 900; }
-        h2 { text-align: center; color: var(--accent-color); margin: 0 0 20px 0; font-size: 20px; font-weight: 800; }
-
-        .queue-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 24px; }
+        .queue-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
         .queue-btn {
-            padding: 12px 8px; text-align: center; background: rgba(0, 0, 0, 0.35);
-            border: 2px solid var(--card-border); border-radius: 12px;
-            color: var(--text-main); font-weight: 800; cursor: pointer;
+            padding: 14px 8px; text-align: center; background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border); border-radius: 14px;
+            color: var(--text-main); font-weight: 800; cursor: pointer; transition: all 0.3s ease;
         }
-        [data-theme="light"] .queue-btn { background: rgba(255, 255, 255, 0.65); }
-        .queue-btn.active { background: var(--accent-color); color: #0f172a; border-color: var(--accent-color); text-shadow: none; }
+        [data-theme="light"] .queue-btn { background: rgba(255, 255, 255, 0.5); }
+        .queue-btn.active {
+            background: var(--accent-color); color: #0f172a; border-color: var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-color); transform: translateY(-2px);
+        }
 
         .date-display { text-align: center; font-size: 16px; color: var(--text-secondary); margin-bottom: 12px; font-weight: 700; }
 
         .status-box {
-            text-align: center; font-size: 24px; font-weight: 900; margin-bottom: 24px;
-            padding: 22px; border-radius: 20px; border: 2px solid transparent; text-shadow: none;
+            text-align: center; font-size: 24px; font-weight: 900; margin-bottom: 20px;
+            padding: 24px; border-radius: 20px; border: 1px solid transparent;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: statusPulse 2s infinite alternate;
         }
-        .status-box.on { background-color: var(--status-on-bg); color: var(--status-on-text); border-color: var(--status-on-border); }
-        .status-box.off { background-color: var(--status-off-bg); color: var(--status-off-text); border-color: var(--status-off-border); }
+        @keyframes statusPulse {
+            0% { transform: scale(1); filter: brightness(1); }
+            100% { transform: scale(1.02); filter: brightness(1.1); }
+        }
+        .status-box.on { background: var(--status-on-bg); color: var(--status-on-text); border-color: var(--status-on-border); text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .status-box.off { background: var(--status-off-bg); color: var(--status-off-text); border-color: var(--status-off-border); text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .status-box.tomorrow-info { background: rgba(56, 189, 248, 0.3); color: var(--text-main); border-color: var(--accent-color); animation: none; font-size: 20px; }
 
         .schedule { list-style: none; padding: 0; margin: 0; }
         .schedule li {
-            padding: 18px 16px; display: flex; justify-content: space-between; align-items: center;
-            background: rgba(0, 0, 0, 0.28); margin-bottom: 10px; border-radius: 14px; border: 1px solid var(--card-border);
+            padding: 16px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0, 0, 0, 0.3); margin-bottom: 10px; border-radius: 16px; border: 1px solid var(--card-border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
-        [data-theme="light"] .schedule li { background: rgba(255, 255, 255, 0.45); }
+        [data-theme="light"] .schedule li { background: rgba(255, 255, 255, 0.4); }
 
         .time-slot { font-weight: 800; font-size: 16px; color: var(--text-main); }
-        .status-slot { font-weight: 900; padding: 8px 16px; border-radius: 12px; font-size: 14px; border: 2px solid transparent; text-shadow: none; }
+        .status-slot { font-weight: 900; padding: 8px 16px; border-radius: 12px; font-size: 14px; border: 1px solid transparent; }
         .status-slot.on { background: var(--status-on-bg); color: var(--status-on-text); border-color: var(--status-on-border); }
         .status-slot.off { background: var(--status-off-bg); color: var(--status-off-text); border-color: var(--status-off-border); }
 
-        .action-container { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+        .action-container { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
         .btn-update {
             background: var(--accent-color); color: #0f172a; border: none;
-            padding: 16px; font-size: 18px; border-radius: 16px; font-weight: 900; cursor: pointer; text-shadow: none;
+            padding: 16px; font-size: 18px; border-radius: 18px; font-weight: 900; cursor: pointer;
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4); transition: all 0.3s ease;
         }
+        .btn-update:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(56, 189, 248, 0.7); }
+
         .btn-donate {
             display: block; text-align: center; text-decoration: none;
             background: var(--donate-bg); color: var(--donate-text);
-            padding: 16px; font-size: 18px; border-radius: 16px; font-weight: 900; text-shadow: none;
+            padding: 18px; font-size: 18px; border-radius: 18px; font-weight: 900;
+            border: 2px solid var(--donate-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            transition: all 0.3s ease;
+            animation: goldPulse 2s infinite alternate;
         }
+        @keyframes goldPulse {
+            0% { border-color: var(--donate-border); box-shadow: 0 0 15px rgba(234, 179, 8, 0.3); }
+            50% { border-color: #ffffff; box-shadow: 0 0 30px rgba(234, 179, 8, 0.7); }
+            100% { border-color: var(--donate-border); box-shadow: 0 0 15px rgba(234, 179, 8, 0.3); }
+        }
+        .btn-donate:hover { transform: translateY(-3px); filter: brightness(1.2); }
+
         .street-lookup {
-            text-align: center; padding: 16px; background: rgba(0, 0, 0, 0.3);
-            border-radius: 16px; border: 2px solid var(--card-border);
+            text-align: center; padding: 14px; background: rgba(0, 0, 0, 0.3);
+            border-radius: 18px; border: 1px solid var(--card-border);
         }
-        [data-theme="light"] .street-lookup { background: rgba(255, 255, 255, 0.6); }
-        .street-lookup a { color: var(--accent-color); text-decoration: none; font-weight: 800; display: block; font-size: 16px; }
+        [data-theme="light"] .street-lookup { background: rgba(255, 255, 255, 0.5); }
+        .street-lookup a { color: var(--accent-color); text-decoration: none; font-weight: 800; display: block; font-size: 15px; }
     </style>
 </head>
 <body>
@@ -212,6 +247,11 @@
         <h1 id="main-title">Запоріжжя - Графік відключень</h1>
         <h2 id="subtitle">Черга 1.1</h2>
 
+        <div class="day-tabs">
+            <button class="day-btn active" id="tab-today" onclick="changeDay('today')">Сьогодні</button>
+            <button class="day-btn" id="tab-tomorrow" onclick="changeDay('tomorrow')">Завтра</button>
+        </div>
+
         <div class="queue-grid" id="queue-buttons"></div>
         <div class="date-display" id="date-display">Завантаження...</div>
         <div id="status-box" class="status-box">Визначення статусу...</div>
@@ -219,7 +259,7 @@
 
         <div class="action-container">
             <button class="btn-update" id="update-btn" onclick="fetchSchedule(true)">Оновити дані</button>
-            <a href="https://send.monobank.ua/" target="_blank" class="btn-donate" id="donate-btn">💛 Донат</a>
+            <a href="https://send.monobank.ua/jar/8VCdT8EKDc" target="_blank" class="btn-donate" id="donate-btn">💛 Копійка на Перемогу!</a>
             <div class="street-lookup">
                 <a href="https://script.google.com/macros/s/AKfycbwFgBo9W8JL_7FqghJ1hDiE-Fyxzs4GZJAq2xhTseOiv5ZnkusMKj0_g9R0DJKko19r/exec" target="_blank" id="lookup-link">🔍 Пошук черги за вулицею</a>
             </div>
@@ -233,13 +273,16 @@
                 slogan: "РУССКІЙ ВОЄННИЙ КОРАБЛЬ, ІДІ… !",
                 mainTitle: "Запоріжжя - Графік відключень",
                 queuePrefix: "Черга",
+                today: "Сьогодні",
+                tomorrow: "Завтра",
+                awaitingSchedule: "Очікується графік на завтра",
                 on: "Є світло",
                 off: "Немає світла",
                 currentOn: "Зараз світло є",
                 currentOff: "Зараз світла немає",
                 updateBtn: "Оновити дані",
                 updating: "Оновлення...",
-                donateBtn: "💛 Донат",
+                donateBtn: "💛 Копійка на Перемогу!",
                 lookupLink: "🔍 Пошук черги за вулицею"
             },
             en: {
@@ -247,13 +290,16 @@
                 slogan: "RUSSIAN WARSHIP, GO F*CK YOURSELF!",
                 mainTitle: "Zaporizhzhia - Outage Schedule",
                 queuePrefix: "Queue",
+                today: "Today",
+                tomorrow: "Tomorrow",
+                awaitingSchedule: "Schedule for tomorrow is expected",
                 on: "Power is on",
                 off: "Power is off",
                 currentOn: "Power is currently on",
                 currentOff: "Power is currently off",
                 updateBtn: "Update Data",
                 updating: "Updating...",
-                donateBtn: "💛 Donate",
+                donateBtn: "💛 A penny for Victory!",
                 lookupLink: "🔍 Street queue search"
             },
             pl: {
@@ -261,13 +307,16 @@
                 slogan: "RUSKI OKRĘCIE WOJENNY, SPIERDALAJ!",
                 mainTitle: "Zaporoże - Harmonogram wyłączeń",
                 queuePrefix: "Kolejka",
+                today: "Dzisiaj",
+                tomorrow: "Jutro",
+                awaitingSchedule: "Oczekuję na harmonogram na jutro",
                 on: "Jest prąd",
                 off: "Brak prądu",
                 currentOn: "Teraz jest prąd",
                 currentOff: "Teraz nie ma prądu",
                 updateBtn: "Aktualizuj dane",
                 updating: "Aktualizacja...",
-                donateBtn: "💛 Dotacja",
+                donateBtn: "💛 Grosz na Zwycięstwo!",
                 lookupLink: "🔍 Wyszukiwanie kolejki po ulicy"
             },
             de: {
@@ -275,13 +324,16 @@
                 slogan: "RUSSISCHES KRIEGSSCHIFF, F*CK DICH!",
                 mainTitle: "Saporischschja - Stromausfallplan",
                 queuePrefix: "Gruppe",
+                today: "Heute",
+                tomorrow: "Morgen",
+                awaitingSchedule: "Zeitplan für morgen wird erwartet",
                 on: "Strom ist da",
                 off: "Kein Strom",
                 currentOn: "Aktuell gibt es Strom",
                 currentOff: "Aktuell kein Strom",
                 updateBtn: "Daten aktualisieren",
                 updating: "Aktualisierung...",
-                donateBtn: "💛 Spende",
+                donateBtn: "💛 Ein Cent für den Sieg!",
                 lookupLink: "🔍 Straßensuche nach Gruppe"
             },
             fr: {
@@ -289,13 +341,16 @@
                 slogan: "NAVIRE DE GUERRE RUSSE, VA TE F*UTRE !",
                 mainTitle: "Zaporijjia - Calendrier des coupures",
                 queuePrefix: "File",
+                today: "Aujourd'hui",
+                tomorrow: "Demain",
+                awaitingSchedule: "Calendrier pour demain attendu",
                 on: "Courant rétabli",
                 off: "Coupure de courant",
                 currentOn: "Il y a du courant",
                 currentOff: "Pas de courant actuellement",
                 updateBtn: "Mettre à jour",
                 updating: "Mise à jour...",
-                donateBtn: "💛 Don",
+                donateBtn: "💛 Un centime pour la Victoire!",
                 lookupLink: "🔍 Recherche par rue"
             },
             es: {
@@ -303,13 +358,16 @@
                 slogan: "¡BUQUE DE GUERRA RUSO, VETE A LA M*ERDA!",
                 mainTitle: "Zaporiyia - Horario de cortes",
                 queuePrefix: "Cola",
+                today: "Hoy",
+                tomorrow: "Mañana",
+                awaitingSchedule: "Horario para mañana esperado",
                 on: "Hay luz",
                 off: "Sin luz",
                 currentOn: "Ahora hay luz",
                 currentOff: "Ahora no hay luz",
                 updateBtn: "Actualizar datos",
                 updating: "Actualizando...",
-                donateBtn: "💛 Donar",
+                donateBtn: "💛 ¡Un centavo para la Victoria!",
                 lookupLink: "🔍 Buscar cola por calle"
             },
             it: {
@@ -317,13 +375,16 @@
                 slogan: "NAVE DA GUERRA RUSSA, VAFF*NCULO!",
                 mainTitle: "Zaporižžja - Orario interruzioni",
                 queuePrefix: "Coda",
+                today: "Oggi",
+                tomorrow: "Domani",
+                awaitingSchedule: "Orario per domani previsto",
                 on: "C'è corrente",
                 off: "Manca corrente",
                 currentOn: "Ora c'è corrente",
                 currentOff: "Ora manca la corrente",
                 updateBtn: "Aggiorna dati",
                 updating: "Aggiornamento...",
-                donateBtn: "💛 Dona",
+                donateBtn: "💛 Un centesimo per la Vittoria!",
                 lookupLink: "🔍 Cerca coda per via"
             }
         };
@@ -331,7 +392,8 @@
         let currentLang = localStorage.getItem('selected_lang') || 'uk';
         if (!translations[currentLang]) currentLang = 'uk';
         let currentQueue = localStorage.getItem('selected_queue') || '1.1';
-        let scheduleData = {};
+        let currentDay = 'today';
+        let scheduleData = { today: {}, tomorrow: {}, tomorrow_missing: false };
         const queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"];
 
         document.getElementById('lang-select').value = currentLang;
@@ -363,7 +425,7 @@
                 const response = await fetch('schedule.json?t=' + Date.now());
                 if (response.ok) {
                     scheduleData = await response.json();
-                    localStorage.setItem('sched_data', JSON.stringify(scheduleData));
+                    localStorage.setItem('sched_data_v3', JSON.stringify(scheduleData));
                     localStorage.setItem('last_fetch_time', Date.now());
                 } else {
                     loadFromCache();
@@ -377,18 +439,18 @@
         }
 
         function loadFromCache() {
-            const cached = localStorage.getItem('sched_data');
+            const cached = localStorage.getItem('sched_data_v3');
             if (cached) {
-                scheduleData = JSON.parse(cached);
-            } else {
-                generateDefaultSchedule();
-            }
+                try { scheduleData = JSON.parse(cached); }
+                catch(e) { generateDefaultSchedule(); }
+            } else { generateDefaultSchedule(); }
             updateContent();
         }
 
         function generateDefaultSchedule() {
-            scheduleData = {};
-            queues.forEach(q => scheduleData[q] = [{ time: "00:00 - 24:00", status: "on" }]);
+            const def = {};
+            queues.forEach(q => def[q] = [{ time: "00:00 - 24:00", status: "on" }]);
+            scheduleData = { today: def, tomorrow: def, tomorrow_missing: false };
         }
 
         function updateContent() {
@@ -396,10 +458,19 @@
             document.documentElement.lang = currentLang;
             document.getElementById('slogan-box').innerText = t.slogan;
             document.getElementById('main-title').innerText = t.mainTitle;
+            document.getElementById('tab-today').innerText = t.today;
+            document.getElementById('tab-tomorrow').innerText = t.tomorrow;
             document.getElementById('update-btn').innerText = t.updateBtn;
             document.getElementById('donate-btn').innerText = t.donateBtn;
             document.getElementById('lookup-link').innerText = t.lookupLink;
-            document.getElementById('date-display').innerText = new Date().toLocaleDateString(t.locale, {
+
+            document.getElementById('tab-today').classList.toggle('active', currentDay === 'today');
+            document.getElementById('tab-tomorrow').classList.toggle('active', currentDay === 'tomorrow');
+
+            const targetDate = new Date();
+            if (currentDay === 'tomorrow') targetDate.setDate(targetDate.getDate() + 1);
+
+            document.getElementById('date-display').innerText = targetDate.toLocaleDateString(t.locale, {
                 weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
             });
             document.getElementById('subtitle').innerText = `${t.queuePrefix} ${currentQueue}`;
@@ -409,48 +480,60 @@
             const now = new Date();
             const currentTotalMinutes = now.getHours() * 60 + now.getMinutes();
             let currentStatus = "on";
-            const activeSchedule = scheduleData[currentQueue] || [{ time: "00:00 - 24:00", status: "on" }];
 
-            activeSchedule.forEach(item => {
+            if (currentDay === 'tomorrow' && scheduleData.tomorrow_missing) {
                 const li = document.createElement('li');
-                const [startStr, endStr] = item.time.split(' - ');
-                const [startHr, startMin] = startStr.split(':').map(Number);
-                const [endHr, endMin] = endStr.split(':').map(Number);
-                let startTotal = startHr * 60 + startMin;
-                let endTotal = endHr * 60 + endMin;
-                if (endTotal <= startTotal && endStr !== "00:00") endTotal += 24 * 60;
-                if (currentTotalMinutes >= startTotal && currentTotalMinutes < endTotal) {
-                    currentStatus = item.status;
-                }
-                li.innerHTML = `
-                    <span class="time-slot">${item.time}</span>
-                    <span class="status-slot ${item.status}">${item.status === 'on' ? t.on : t.off}</span>
-                `;
+                li.style.justifyContent = 'center';
+                li.innerHTML = `<span class="time-slot" style="color: var(--slogan-color);">${t.awaitingSchedule}</span>`;
                 listElement.appendChild(li);
-            });
+                
+                const statusBox = document.getElementById('status-box');
+                statusBox.innerText = t.awaitingSchedule;
+                statusBox.className = 'status-box tomorrow-info';
+            } else {
+                const dayBlock = scheduleData[currentDay] || {};
+                const activeSchedule = dayBlock[currentQueue] || [{ time: "00:00 - 24:00", status: "on" }];
 
-            const statusBox = document.getElementById('status-box');
-            statusBox.innerText = currentStatus === 'on' ? t.currentOn : t.currentOff;
-            statusBox.className = `status-box ${currentStatus}`;
+                activeSchedule.forEach(item => {
+                    const li = document.createElement('li');
+                    const [startStr, endStr] = item.time.split(' - ');
+                    const [startHr, startMin] = startStr.split(':').map(Number);
+                    const [endHr, endMin] = endStr.split(':').map(Number);
+                    let startTotal = startHr * 60 + startMin;
+                    let endTotal = endHr * 60 + endMin;
+                    
+                    if (endTotal <= startTotal && endStr !== "00:00") endTotal += 24 * 60;
+                    
+                    if (currentDay === 'today' && currentTotalMinutes >= startTotal && currentTotalMinutes < endTotal) {
+                        currentStatus = item.status;
+                    }
+                    
+                    li.innerHTML = `
+                        <span class="time-slot">${item.time}</span>
+                        <span class="status-slot ${item.status}">${item.status === 'on' ? t.on : t.off}</span>
+                    `;
+                    listElement.appendChild(li);
+                });
+
+                const statusBox = document.getElementById('status-box');
+                if (currentDay === 'tomorrow') {
+                    statusBox.innerText = translations[currentLang].tomorrow;
+                    statusBox.className = 'status-box tomorrow-info';
+                } else {
+                    statusBox.innerText = currentStatus === 'on' ? t.currentOn : t.currentOff;
+                    statusBox.className = `status-box ${currentStatus}`;
+                }
+            }
             renderQueueButtons();
         }
 
-        function changeLanguage() {
-            currentLang = document.getElementById('lang-select').value;
-            localStorage.setItem('selected_lang', currentLang);
-            updateContent();
-        }
-
-        function changeQueue(q) {
-            currentQueue = q;
-            localStorage.setItem('selected_queue', q);
-            updateContent();
-        }
-
+        function changeDay(day) { currentDay = day; updateContent(); }
+        function changeLanguage() { currentLang = document.getElementById('lang-select').value; localStorage.setItem('selected_lang', currentLang); updateContent(); }
+        function changeQueue(q) { currentQueue = q; localStorage.setItem('selected_queue', q); updateContent(); }
         function toggleTheme() {
             const html = document.documentElement;
-            const newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', newTheme);
+            const currentTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', currentTheme);
         }
 
         fetchSchedule(false);
