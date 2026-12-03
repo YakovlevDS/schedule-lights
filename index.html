@@ -151,7 +151,36 @@
         }
 
         h1 { text-align: center; margin: 0 0 6px 0; font-size: 26px; font-weight: 900; }
-        h2 { text-align: center; color: var(--accent-color); margin: 0 0 20px 0; font-size: 18px; font-weight: 800; }
+        h2 { text-align: center; color: var(--accent-color); margin: 0 0 16px 0; font-size: 18px; font-weight: 800; }
+
+        .day-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .day-btn {
+            padding: 12px;
+            border-radius: 14px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        [data-theme="light"] .day-btn { background: rgba(255, 255, 255, 0.45); }
+
+        .day-btn.active {
+            background: var(--accent-color);
+            color: #0f172a;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 18px var(--accent-color);
+            transform: translateY(-2px);
+        }
 
         .queue-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
         .queue-btn {
@@ -181,6 +210,7 @@
         }
         .status-box.on { background: var(--status-on-bg); color: var(--status-on-text); border-color: var(--status-on-border); text-shadow: 0 2px 4px rgba(0,0,0,0.4); }
         .status-box.off { background: var(--status-off-bg); color: var(--status-off-text); border-color: var(--status-off-border); text-shadow: 0 2px 4px rgba(0,0,0,0.4); }
+        .status-box.tomorrow-info { background: rgba(56, 189, 248, 0.25); color: var(--text-main); border-color: var(--accent-color); animation: none; font-size: 20px; }
 
         .schedule { list-style: none; padding: 0; margin: 0; }
         .schedule li {
@@ -235,7 +265,7 @@
                 <option value="en">🇬🇧 EN</option>
                 <option value="pl">🇵🇱 PL</option>
                 <option value="de">🇩🇪 DE</option>
-                <option value="fr">FR</option>
+                <option value="fr">🇫🇷 FR</option>
                 <option value="es">🇪🇸 ES</option>
                 <option value="it">🇮🇹 IT</option>
             </select>
@@ -246,6 +276,11 @@
 
         <h1 id="main-title">Запоріжжя - Графік відключень</h1>
         <h2 id="subtitle">Черга 1.1</h2>
+
+        <div class="day-tabs">
+            <button class="day-btn active" id="tab-today" onclick="changeDay('today')">Сьогодні</button>
+            <button class="day-btn" id="tab-tomorrow" onclick="changeDay('tomorrow')">Завтра</button>
+        </div>
 
         <div class="queue-grid" id="queue-buttons"></div>
         <div class="date-display" id="date-display">Завантаження...</div>
@@ -268,6 +303,9 @@
                 slogan: "РУССКІЙ ВОЄННИЙ КОРАБЛЬ, ІДІ… !",
                 mainTitle: "Запоріжжя - Графік відключень",
                 queuePrefix: "Черга",
+                today: "Сьогодні",
+                tomorrow: "Завтра",
+                tomorrowForecast: "Попередній графік на завтра",
                 on: "Є світло",
                 off: "Немає світла",
                 currentOn: "Зараз світло є",
@@ -282,6 +320,9 @@
                 slogan: "RUSSIAN WARSHIP, GO F*CK YOURSELF!",
                 mainTitle: "Zaporizhzhia - Outage Schedule",
                 queuePrefix: "Queue",
+                today: "Today",
+                tomorrow: "Tomorrow",
+                tomorrowForecast: "Schedule for tomorrow",
                 on: "Power is on",
                 off: "Power is off",
                 currentOn: "Power is currently on",
@@ -296,6 +337,9 @@
                 slogan: "RUSKI OKRĘCIE WOJENNY, SPIERDALAJ!",
                 mainTitle: "Zaporoże - Harmonogram wyłączeń",
                 queuePrefix: "Kolejka",
+                today: "Dzisiaj",
+                tomorrow: "Jutro",
+                tomorrowForecast: "Harmonogram na jutro",
                 on: "Jest prąd",
                 off: "Brak prądu",
                 currentOn: "Teraz jest prąd",
@@ -310,6 +354,9 @@
                 slogan: "RUSSISCHES KRIEGSSCHIFF, F*CK DICH!",
                 mainTitle: "Saporischschja - Stromausfallplan",
                 queuePrefix: "Gruppe",
+                today: "Heute",
+                tomorrow: "Morgen",
+                tomorrowForecast: "Zeitplan für morgen",
                 on: "Strom ist da",
                 off: "Kein Strom",
                 currentOn: "Aktuell gibt es Strom",
@@ -324,6 +371,9 @@
                 slogan: "NAVIRE DE GUERRE RUSSE, VA TE F*UTRE !",
                 mainTitle: "Zaporijjia - Calendrier des coupures",
                 queuePrefix: "File",
+                today: "Aujourd'hui",
+                tomorrow: "Demain",
+                tomorrowForecast: "Calendrier pour demain",
                 on: "Courant rétabli",
                 off: "Coupure de courant",
                 currentOn: "Il y a du courant",
@@ -338,6 +388,9 @@
                 slogan: "¡BUQUE DE GUERRA RUSO, VETE A LA M*ERDA!",
                 mainTitle: "Zaporiyia - Horario de cortes",
                 queuePrefix: "Cola",
+                today: "Hoy",
+                tomorrow: "Mañana",
+                tomorrowForecast: "Horario para mañana",
                 on: "Hay luz",
                 off: "Sin luz",
                 currentOn: "Ahora hay luz",
@@ -352,6 +405,9 @@
                 slogan: "NAVE DA GUERRA RUSSA, VAFF*NCULO!",
                 mainTitle: "Zaporižžja - Orario interruzioni",
                 queuePrefix: "Coda",
+                today: "Oggi",
+                tomorrow: "Domani",
+                tomorrowForecast: "Orario per domani",
                 on: "C'è corrente",
                 off: "Manca corrente",
                 currentOn: "Ora c'è corrente",
@@ -366,7 +422,8 @@
         let currentLang = localStorage.getItem('selected_lang') || 'uk';
         if (!translations[currentLang]) currentLang = 'uk';
         let currentQueue = localStorage.getItem('selected_queue') || '1.1';
-        let scheduleData = {};
+        let currentDay = 'today';
+        let scheduleData = { today: {}, tomorrow: {} };
         const queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"];
 
         document.getElementById('lang-select').value = currentLang;
@@ -397,8 +454,14 @@
             try {
                 const response = await fetch('schedule.json?t=' + Date.now());
                 if (response.ok) {
-                    scheduleData = await response.json();
-                    localStorage.setItem('sched_data', JSON.stringify(scheduleData));
+                    const raw = await response.json();
+                    // Поддержка как нового формата {today, tomorrow}, так и старого
+                    if (raw.today) {
+                        scheduleData = raw;
+                    } else {
+                        scheduleData = { today: raw, tomorrow: {} };
+                    }
+                    localStorage.setItem('sched_data_v2', JSON.stringify(scheduleData));
                     localStorage.setItem('last_fetch_time', Date.now());
                 } else {
                     loadFromCache();
@@ -412,7 +475,7 @@
         }
 
         function loadFromCache() {
-            const cached = localStorage.getItem('sched_data');
+            const cached = localStorage.getItem('sched_data_v2');
             if (cached) {
                 try {
                     scheduleData = JSON.parse(cached);
@@ -426,8 +489,9 @@
         }
 
         function generateDefaultSchedule() {
-            scheduleData = {};
-            queues.forEach(q => scheduleData[q] = [{ time: "00:00 - 24:00", status: "on" }]);
+            const def = {};
+            queues.forEach(q => def[q] = [{ time: "00:00 - 24:00", status: "on" }]);
+            scheduleData = { today: def, tomorrow: JSON.parse(JSON.stringify(def)) };
         }
 
         function updateContent() {
@@ -435,10 +499,21 @@
             document.documentElement.lang = currentLang;
             document.getElementById('slogan-box').innerText = t.slogan;
             document.getElementById('main-title').innerText = t.mainTitle;
+            document.getElementById('tab-today').innerText = t.today;
+            document.getElementById('tab-tomorrow').innerText = t.tomorrow;
             document.getElementById('update-btn').innerText = t.updateBtn;
             document.getElementById('donate-btn').innerText = t.donateBtn;
             document.getElementById('lookup-link').innerText = t.lookupLink;
-            document.getElementById('date-display').innerText = new Date().toLocaleDateString(t.locale, {
+
+            document.getElementById('tab-today').classList.toggle('active', currentDay === 'today');
+            document.getElementById('tab-tomorrow').classList.toggle('active', currentDay === 'tomorrow');
+
+            const targetDate = new Date();
+            if (currentDay === 'tomorrow') {
+                targetDate.setDate(targetDate.getDate() + 1);
+            }
+
+            document.getElementById('date-display').innerText = targetDate.toLocaleDateString(t.locale, {
                 weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
             });
             document.getElementById('subtitle').innerText = `${t.queuePrefix} ${currentQueue}`;
@@ -448,7 +523,9 @@
             const now = new Date();
             const currentTotalMinutes = now.getHours() * 60 + now.getMinutes();
             let currentStatus = "on";
-            const activeSchedule = scheduleData[currentQueue] || [{ time: "00:00 - 24:00", status: "on" }];
+
+            const dayBlock = scheduleData[currentDay] || {};
+            const activeSchedule = dayBlock[currentQueue] || [{ time: "00:00 - 24:00", status: "on" }];
 
             activeSchedule.forEach(item => {
                 const li = document.createElement('li');
@@ -460,7 +537,7 @@
                 
                 if (endTotal <= startTotal && endStr !== "00:00") endTotal += 24 * 60;
                 
-                if (currentTotalMinutes >= startTotal && currentTotalMinutes < endTotal) {
+                if (currentDay === 'today' && currentTotalMinutes >= startTotal && currentTotalMinutes < endTotal) {
                     currentStatus = item.status;
                 }
                 
@@ -472,9 +549,19 @@
             });
 
             const statusBox = document.getElementById('status-box');
-            statusBox.innerText = currentStatus === 'on' ? t.currentOn : t.currentOff;
-            statusBox.className = `status-box ${currentStatus}`;
+            if (currentDay === 'tomorrow') {
+                statusBox.innerText = t.tomorrowForecast;
+                statusBox.className = 'status-box tomorrow-info';
+            } else {
+                statusBox.innerText = currentStatus === 'on' ? t.currentOn : t.currentOff;
+                statusBox.className = `status-box ${currentStatus}`;
+            }
             renderQueueButtons();
+        }
+
+        function changeDay(day) {
+            currentDay = day;
+            updateContent();
         }
 
         function changeLanguage() {
