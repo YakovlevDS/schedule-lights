@@ -7,38 +7,38 @@
     <style>
         :root {
             --bg-color: #0f172a;
-            --card-bg: rgba(15, 23, 42, 0.84);
-            --card-border: rgba(255, 255, 255, 0.25);
+            --card-bg: rgba(15, 23, 42, 0.42);
+            --card-border: rgba(255, 255, 255, 0.35);
             --text-main: #ffffff;
-            --text-secondary: #e2e8f0;
+            --text-secondary: #f1f5f9;
             --accent-color: #38bdf8;
-            --status-on-bg: #047857;
+            --status-on-bg: rgba(4, 120, 87, 0.85);
             --status-on-text: #ffffff;
             --status-on-border: #10b981;
-            --status-off-bg: #b91c1c;
+            --status-off-bg: rgba(185, 28, 28, 0.85);
             --status-off-text: #ffffff;
             --status-off-border: #ef4444;
-            --donate-bg: #eab308;
+            --donate-bg: rgba(234, 179, 8, 0.9);
             --donate-text: #0f172a;
-            --shadow-color: rgba(0, 0, 0, 0.75);
+            --shadow-color: rgba(0, 0, 0, 0.6);
         }
 
         [data-theme="light"] {
             --bg-color: #f1f5f9;
-            --card-bg: rgba(255, 255, 255, 0.92);
-            --card-border: rgba(15, 23, 42, 0.25);
+            --card-bg: rgba(255, 255, 255, 0.55);
+            --card-border: rgba(15, 23, 42, 0.3);
             --text-main: #000000;
-            --text-secondary: #334155;
+            --text-secondary: #1e293b;
             --accent-color: #0284c7;
-            --status-on-bg: #15803d;
+            --status-on-bg: rgba(21, 128, 61, 0.9);
             --status-on-text: #ffffff;
             --status-on-border: #166534;
-            --status-off-bg: #dc2626;
+            --status-off-bg: rgba(220, 38, 38, 0.9);
             --status-off-text: #ffffff;
             --status-off-border: #991b1b;
-            --donate-bg: #f59e0b;
+            --donate-bg: rgba(245, 158, 11, 0.92);
             --donate-text: #000000;
-            --shadow-color: rgba(0, 0, 0, 0.15);
+            --shadow-color: rgba(0, 0, 0, 0.2);
         }
 
         body {
@@ -50,7 +50,7 @@
             align-items: center;
             min-height: 100vh;
             background-color: var(--bg-color);
-            background-image: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)), url('bg.webp');
+            background-image: linear-gradient(rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.25)), url('bg.jpg');
             background-size: cover;
             background-position: center 20%;
             background-attachment: fixed;
@@ -58,18 +58,24 @@
         }
 
         [data-theme="light"] body {
-            background-image: linear-gradient(rgba(241, 245, 249, 0.45), rgba(241, 245, 249, 0.45)), url('bg.webp');
+            background-image: linear-gradient(rgba(241, 245, 249, 0.2), rgba(241, 245, 249, 0.2)), url('bg.jpg');
         }
 
         .container {
             width: 100%;
             max-width: 500px;
             background: var(--card-bg);
-            backdrop-filter: blur(12px);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             padding: 28px;
             border-radius: 24px;
             border: 2px solid var(--card-border);
             box-shadow: 0 20px 50px var(--shadow-color);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+        }
+
+        [data-theme="light"] .container {
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
         }
 
         .header-controls {
@@ -84,14 +90,14 @@
             padding: 10px 16px;
             border-radius: 16px;
             border: 2px solid var(--card-border);
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(0, 0, 0, 0.35);
             color: var(--text-main);
             font-weight: 700;
             cursor: pointer;
         }
 
         [data-theme="light"] select, [data-theme="light"] button {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.65);
         }
 
         select option {
@@ -104,18 +110,18 @@
 
         .queue-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 24px; }
         .queue-btn {
-            padding: 12px 8px; text-align: center; background: rgba(0, 0, 0, 0.4);
+            padding: 12px 8px; text-align: center; background: rgba(0, 0, 0, 0.35);
             border: 2px solid var(--card-border); border-radius: 12px;
             color: var(--text-main); font-weight: 800; cursor: pointer;
         }
-        [data-theme="light"] .queue-btn { background: rgba(255, 255, 255, 0.9); }
-        .queue-btn.active { background: var(--accent-color); color: #0f172a; border-color: var(--accent-color); }
+        [data-theme="light"] .queue-btn { background: rgba(255, 255, 255, 0.65); }
+        .queue-btn.active { background: var(--accent-color); color: #0f172a; border-color: var(--accent-color); text-shadow: none; }
 
-        .date-display { text-align: center; font-size: 16px; color: var(--text-secondary); margin-bottom: 12px; font-weight: 600; }
+        .date-display { text-align: center; font-size: 16px; color: var(--text-secondary); margin-bottom: 12px; font-weight: 700; }
 
         .status-box {
             text-align: center; font-size: 24px; font-weight: 900; margin-bottom: 24px;
-            padding: 22px; border-radius: 20px; border: 2px solid transparent;
+            padding: 22px; border-radius: 20px; border: 2px solid transparent; text-shadow: none;
         }
         .status-box.on { background-color: var(--status-on-bg); color: var(--status-on-text); border-color: var(--status-on-border); }
         .status-box.off { background-color: var(--status-off-bg); color: var(--status-off-text); border-color: var(--status-off-border); }
@@ -123,30 +129,30 @@
         .schedule { list-style: none; padding: 0; margin: 0; }
         .schedule li {
             padding: 18px 16px; display: flex; justify-content: space-between; align-items: center;
-            background: rgba(0, 0, 0, 0.3); margin-bottom: 10px; border-radius: 14px; border: 1px solid var(--card-border);
+            background: rgba(0, 0, 0, 0.28); margin-bottom: 10px; border-radius: 14px; border: 1px solid var(--card-border);
         }
-        [data-theme="light"] .schedule li { background: rgba(0, 0, 0, 0.05); }
+        [data-theme="light"] .schedule li { background: rgba(255, 255, 255, 0.45); }
 
         .time-slot { font-weight: 800; font-size: 16px; color: var(--text-main); }
-        .status-slot { font-weight: 900; padding: 8px 16px; border-radius: 12px; font-size: 14px; border: 2px solid transparent; }
+        .status-slot { font-weight: 900; padding: 8px 16px; border-radius: 12px; font-size: 14px; border: 2px solid transparent; text-shadow: none; }
         .status-slot.on { background: var(--status-on-bg); color: var(--status-on-text); border-color: var(--status-on-border); }
         .status-slot.off { background: var(--status-off-bg); color: var(--status-off-text); border-color: var(--status-off-border); }
 
         .action-container { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
         .btn-update {
             background: var(--accent-color); color: #0f172a; border: none;
-            padding: 16px; font-size: 18px; border-radius: 16px; font-weight: 900; cursor: pointer;
+            padding: 16px; font-size: 18px; border-radius: 16px; font-weight: 900; cursor: pointer; text-shadow: none;
         }
         .btn-donate {
             display: block; text-align: center; text-decoration: none;
             background: var(--donate-bg); color: var(--donate-text);
-            padding: 16px; font-size: 18px; border-radius: 16px; font-weight: 900;
+            padding: 16px; font-size: 18px; border-radius: 16px; font-weight: 900; text-shadow: none;
         }
         .street-lookup {
             text-align: center; padding: 16px; background: rgba(0, 0, 0, 0.3);
             border-radius: 16px; border: 2px solid var(--card-border);
         }
-        [data-theme="light"] .street-lookup { background: rgba(255, 255, 255, 0.9); }
+        [data-theme="light"] .street-lookup { background: rgba(255, 255, 255, 0.6); }
         .street-lookup a { color: var(--accent-color); text-decoration: none; font-weight: 800; display: block; font-size: 16px; }
     </style>
 </head>
@@ -156,40 +162,4 @@
             <select id="lang-select" onchange="changeLanguage()">
                 <option value="uk">🇺🇦 UA</option>
                 <option value="en">🇬🇧 EN</option>
-                <option value="pl">🇵🇱 PL</option>
-                <option value="de">🇩🇪 DE</option>
-                <option value="fr">🇫🇷 FR</option>
-                <option value="es">🇪🇸 ES</option>
-                <option value="it">🇮🇹 IT</option>
-            </select>
-            <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">🌓</button>
-        </div>
-
-        <h1 id="main-title">Запоріжжя - Графік відключень</h1>
-        <h2 id="subtitle">Черга 1.1</h2>
-
-        <div class="queue-grid" id="queue-buttons"></div>
-        <div class="date-display" id="date-display">Завантаження...</div>
-        <div id="status-box" class="status-box">Визначення статусу...</div>
-        <ul class="schedule" id="schedule-list"></ul>
-
-        <div class="action-container">
-            <button class="btn-update" id="update-btn" onclick="fetchSchedule(true)">Оновити дані</button>
-            <a href="https://send.monobank.ua/" target="_blank" class="btn-donate" id="donate-btn">💛 Підтримати проєкт (Донат)</a>
-            <div class="street-lookup">
-                <a href="https://svitlo.live/" target="_blank" id="lookup-link">🌐 Svitlo.live - Перевірити чергу за адресою</a>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const translations = {
-            uk: {
-                locale: 'uk-UA',
-                mainTitle: "Запоріжжя - Графік відключень",
-                queuePrefix: "Черга",
-                on: "Є світло",
-                off: "Немає світла",
-                currentOn: "Зараз світло є",
-                currentOff: "Зараз світла немає",
-                updateBtn: "Онови
+                <option value="
