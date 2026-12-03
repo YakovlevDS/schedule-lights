@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -156,9 +157,7 @@
 
         .container.tilt-active .queue-btn,
         .container.tilt-active .btn-update,
-        .container.tilt-active .support-btn,
-        .container.tilt-active .paypal-btn,
-        .container.tilt-active .feedback-btn {
+        .container.tilt-active .support-btn {
             transform: translateZ(15px);
             box-shadow: 0 8px 16px rgba(0,0,0,0.3);
         }
@@ -322,7 +321,7 @@
             transform-style: preserve-3d;
         }
 
-        .support-btn, .paypal-btn, .feedback-btn {
+        .support-btn {
             padding: 12px 20px;
             border-radius: 16px;
             font-weight: 800;
@@ -331,27 +330,12 @@
             display: inline-block;
             font-size: 14px;
             text-align: center;
-        }
-
-        .support-btn {
             background: #f59e0b;
             color: #0c0802;
             box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
         }
 
-        .paypal-btn {
-            background: #0070ba;
-            color: #ffffff;
-            box-shadow: 0 4px 15px rgba(0, 112, 186, 0.3);
-        }
-
-        .feedback-btn {
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--text-main);
-            border: 1px solid var(--accent-color);
-        }
-
-        .support-btn:hover, .paypal-btn:hover, .feedback-btn:hover {
+        .support-btn:hover {
             transform: translateZ(20px) scale(1.03);
             filter: brightness(1.1);
         }
@@ -396,9 +380,7 @@
         <div class="slogan-container">
             <div class="slogan" id="slogan-text">Світло переможе! Слава Україні!</div>
             <div class="btn-group">
-                <a href="YOUR_MONOBANK_JAR_LINK_HERE" target="_blank" class="support-btn" id="support-btn">🪙 Копійка на перемогу (Monobank)</a>
-                <a href="YOUR_PAYPAL_LINK_HERE" target="_blank" class="paypal-btn" id="paypal-btn">🅿️ Support via PayPal</a>
-                <a href="mailto:your-email@example.com?subject=Пропозиція / Замовлення" class="feedback-btn" id="feedback-btn">✉️ Зворотній зв'язок / Замовлення</a>
+                <a href="https://send.monobank.ua/jar/8VCdT8EKDc" target="_blank" class="support-btn" id="support-btn">🪙 Копійка на перемогу (Monobank)</a>
             </div>
         </div>
     </div>
@@ -416,9 +398,7 @@
                 updateBtn: "Оновити дані",
                 updating: "Оновлення...",
                 searchLink: "🔍 Знайти чергу за адресою вулиці",
-                supportBtn: "🪙 Копійка на перемогу (Monobank)",
-                paypalBtn: "🅿️ Support via PayPal",
-                feedbackBtn: "✉️ Зворотній зв'язок / Замовлення"
+                supportBtn: "🪙 Копійка на перемогу (Monobank)"
             },
             en: {
                 mainTitle: "Zaporizhzhia - Outage Schedule",
@@ -431,9 +411,7 @@
                 updateBtn: "Update Data",
                 updating: "Updating...",
                 searchLink: "🔍 Find queue by street address",
-                supportBtn: "🪙 Coin for victory (Monobank)",
-                paypalBtn: "🅿️ Support via PayPal",
-                feedbackBtn: "✉️ Feedback / Order"
+                supportBtn: "🪙 Coin for victory (Monobank)"
             },
             de: {
                 mainTitle: "Saporischschja - Abschaltplan",
@@ -446,9 +424,7 @@
                 updateBtn: "Daten aktualisieren",
                 updating: "Aktualisierung...",
                 searchLink: "🔍 Warteschlange nach Straßenadresse finden",
-                supportBtn: "🪙 Münze für den Sieg (Monobank)",
-                paypalBtn: "🅿️ Support via PayPal",
-                feedbackBtn: "✉️ Feedback / Bestellung"
+                supportBtn: "🪙 Münze für den Sieg (Monobank)"
             },
             fr: {
                 mainTitle: "Zaporijjia - Calendrier des coupures",
@@ -461,9 +437,7 @@
                 updateBtn: "Mettre à jour les données",
                 updating: "Mise à jour...",
                 searchLink: "🔍 Trouver la file d'attente par adresse",
-                supportBtn: "🪙 Pièce pour la victoire (Monobank)",
-                paypalBtn: "🅿️ Support via PayPal",
-                feedbackBtn: "✉️ Retour d'information / Commande"
+                supportBtn: "🪙 Pièce pour la victoire (Monobank)"
             },
             es: {
                 mainTitle: "Zaporiyia - Horario de cortes",
@@ -476,9 +450,7 @@
                 updateBtn: "Actualizar datos",
                 updating: "Actualizando...",
                 searchLink: "🔍 Buscar turno por dirección",
-                supportBtn: "🪙 Moneda para la victoria (Monobank)",
-                paypalBtn: "🅿️ Support via PayPal",
-                feedbackBtn: "✉️ Comentarios / Pedido"
+                supportBtn: "🪙 Moneda para la victoria (Monobank)"
             },
             it: {
                 mainTitle: "Zaporižžja - Programma delle interruzioni",
@@ -491,9 +463,7 @@
                 updateBtn: "Aggiorna dati",
                 updating: "Aggiornamento...",
                 searchLink: "🔍 Trova la coda per indirizzo",
-                supportBtn: "🪙 Moneta per la vittoria (Monobank)",
-                paypalBtn: "🅿️ Support via PayPal",
-                feedbackBtn: "✉️ Feedback / Ordine"
+                supportBtn: "🪙 Moneta per la vittoria (Monobank)"
             },
             pl: {
                 mainTitle: "Zaporoże - Harmonogram wyłączeń",
@@ -506,9 +476,7 @@
                 updateBtn: "Aktualizuj dane",
                 updating: "Aktualizacja...",
                 searchLink: "🔍 Znajdź kolejkę według adresu",
-                supportBtn: "🪙 Moneta na zwycięstwo (Monobank)",
-                paypalBtn: "🅿️ Support via PayPal",
-                feedbackBtn: "✉️ Opinie / Zamówienie"
+                supportBtn: "🪙 Moneta na zwycięstwo (Monobank)"
             },
             nl: {
                 mainTitle: "Zaporizja - Stroomonderbrekingsschema",
@@ -516,14 +484,12 @@
                 on: "Stroom is aan",
                 off: "Stroom is uit",
                 currentOn: "Stroom is momenteel aan",
-                currentOff: "Stroom is momenteel aus",
+                currentOff: "Stroom is momenteel uit",
                 slogan: "Het licht zal overwinnen! Glorie aan Oekraïne!",
                 updateBtn: "Gegevens bijwerken",
                 updating: "Bijwerken...",
                 searchLink: "🔍 Wachtrij zoeken op adres",
-                supportBtn: "🪙 Munt voor de overwinning (Monobank)",
-                paypalBtn: "🅿️ Support via PayPal",
-                feedbackBtn: "✉️ Feedback / Bestelling"
+                supportBtn: "🪙 Munt voor die overwinning (Monobank)"
             }
         };
 
@@ -539,7 +505,7 @@
             container.innerHTML = '';
             queues.forEach(q => {
                 const btn = document.createElement('button');
-                btn.className = `queue-btn ${q === currentQueue ? 'active' : ''}`;
+                btn.className = `queue-btn ${q === currentQueue ? 'default' : ''}`;
                 btn.innerText = q;
                 btn.onclick = () => changeQueue(q);
                 container.appendChild(btn);
@@ -600,15 +566,30 @@
             }
 
             btn.innerText = translations[currentLang].updating;
-            try {
-                const response = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent('https://www.zoe.com.ua/'));
-                if (response.ok) {
-                    const data = await response.json();
-                    parseHTMLAndSave(data.contents);
+            
+            const targetUrl = 'https://www.zoe.com.ua/';
+            const proxies = [
+                `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+                `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`
+            ];
+
+            let success = false;
+            for (const proxyUrl of proxies) {
+                try {
+                    const response = await fetch(proxyUrl);
+                    if (response.ok) {
+                        const htmlText = await response.text();
+                        if (htmlText && htmlText.length > 500) {
+                            parseHTMLAndSave(htmlText);
+                            success = true;
+                            break;
+                        }
+                    }
+                } catch (err) {
+                    console.warn(`Прокси ${proxyUrl} не сработал...`);
                 }
-            } catch (err) {
-                console.warn("Using fallback schedule due to fetch error.");
             }
+
             btn.innerText = translations[currentLang].updateBtn;
             localStorage.setItem('last_fetch_time', Date.now());
             loadFromCache();
@@ -724,8 +705,6 @@
             document.getElementById('update-btn').innerText = t.updateBtn;
             document.getElementById('search-link').innerText = t.searchLink;
             document.getElementById('support-btn').innerText = t.supportBtn;
-            document.getElementById('paypal-btn').innerText = t.paypalBtn;
-            document.getElementById('feedback-btn').innerText = t.feedbackBtn;
 
             const listElement = document.getElementById('schedule-list');
             listElement.innerHTML = '';
@@ -781,7 +760,7 @@
             html.setAttribute('data-theme', newTheme);
         }
 
-        if ('service-worker' in navigator) {
+        if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js').catch(console.error);
         }
 
