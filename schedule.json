@@ -1,22 +1,20 @@
 {
-    "today": [
-        {
-            "time": "00:00 - 04:00",
-            "status": "off"
-        },
-        {
-            "time": "04:00 - 08:00",
-            "status": "on"
-        }
-    ],
-    "tomorrow": [
-        {
-            "time": "00:00 - 04:00",
-            "status": "on"
-        },
-        {
-            "time": "04:00 - 08:00",
-            "status": "off"
-        }
-    ]
+  "name": "Графік відключень Запоріжжя",
+  "short_name": "Графік ЗП",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#38bdf8",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3035/3035133.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3035/3035133.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
