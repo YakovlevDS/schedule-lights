@@ -146,5 +146,6 @@
         "status": "on"
       }
     ]
-  }
+  },
+  "tomorrow_missing": true
 }
