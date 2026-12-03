@@ -4,114 +4,163 @@ import json
 import re
 from datetime import datetime, timedelta
 
-def fetch_schedule():
-    url = "https://www.zoe.com.ua/outage/"
-    headers = {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Accept-Language': 'uk-UA,uk;q=0.9,ru;q=0.8'
+QUEUES = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2",
+          "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]
+
+MONTHS_UK = [
+    "січня", "лютого", "березня", "квітня", "травня", "червня",
+    "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"
+]
+
+URL = "https://www.zoe.com.ua/outage/"
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                  "AppleWebKit/537.36 (KHTML, like Gecko) "
+                  "Chrome/120.0.0.0 Safari/537.36",
+    "Accept-Language": "uk-UA,uk;q=0.9,ru;q=0.8",
+}
+
+
+def unknown_schedule():
+    """Графік, коли дані недоступні — НЕ вважаємо, що світло є."""
+    return {q: [{"time": "00:00 - 24:00", "status": "unknown"}] for q in QUEUES}
+
+
+def unknown_structure(missing_tomorrow=True):
+    return {
+        "today": unknown_schedule(),
+        "tomorrow": unknown_schedule(),
+        "tomorrow_missing": missing_tomorrow,
+        "data_available": False,
+        "updated_at": datetime.utcnow().isoformat() + "Z",
     }
+
+
+def fetch_schedule():
     try:
-        response = requests.get(url, headers=headers, timeout=20)
+        response = requests.get(URL, headers=HEADERS, timeout=20)
         response.raise_for_status()
-        response.encoding = 'utf-8'
+        response.encoding = "utf-8"
         return parse_html(response.text)
     except Exception as e:
-        print(f"Ошибка загрузки: {e}")
-        return generate_default_schedule_structure()
+        print(f"Помилка загрузки: {e}")
+        return unknown_structure()
 
-def generate_default_schedule_structure():
-    queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]
-    def_q = [{"time": "00:00 - 24:00", "status": "on"}]
-    return {
-        "today": {q: def_q for q in queues},
-        "tomorrow": {q: def_q for q in queues},
-        "tomorrow_missing": True
-    }
 
 def parse_html(html_text):
-    soup = BeautifulSoup(html_text, 'html.parser')
-    for tag in soup(['script', 'style', 'header', 'footer', 'nav']):
+    soup = BeautifulSoup(html_text, "html.parser")
+    for tag in soup(["script", "style", "header", "footer", "nav"]):
         tag.decompose()
 
-    articles = soup.find_all(['article', 'div'], class_=re.compile(r'post|entry-content|news|content', re.I))
-    
-    schedule_blocks = []
+    # Спочатку шукаємо статті/блоки контенту
+    articles = soup.find_all(
+        ["article", "div"],
+        class_=re.compile(r"post|entry-content|news|content", re.I),
+    )
+
+    blocks = []
     for block in articles:
-        text = block.get_text(separator=' ', strip=True)
-        if '1.1' in text and '2.1' in text and text not in schedule_blocks:
-            schedule_blocks.append(text)
-            if len(schedule_blocks) >= 2:
+        text = block.get_text(separator=" ", strip=True)
+        if "1.1" in text and "2.1" in text and text not in blocks:
+            blocks.append(text)
+            if len(blocks) >= 2:
                 break
 
-    if not schedule_blocks:
-        text_all = soup.get_text(separator=' ', strip=True)
-        schedule_blocks = [text_all] if ('1.1' in text_all) else []
+    if not blocks:
+        text_all = soup.get_text(separator=" ", strip=True)
+        if "1.1" in text_all:
+            blocks = [text_all]
 
-    if not schedule_blocks:
-        return generate_default_schedule_structure()
+    if not blocks:
+        return unknown_structure()
 
-    queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]
-    tomorrow_day = str((datetime.now() + timedelta(days=1)).day)
-    
-    today_text = schedule_blocks[0]
+    tomorrow_day = (datetime.now() + timedelta(days=1)).day
+    tomorrow_pattern = re.compile(
+        rf"\b0?{tomorrow_day}\s+(?:{'|'.join(MONTHS_UK)}|\.\d{{2}})",
+        re.IGNORECASE,
+    )
+
+    today_text = ""
     tomorrow_text = ""
     tomorrow_missing = True
 
-    if len(schedule_blocks) >= 2:
-        if re.search(rf'\b0?{tomorrow_day}\s+(?:грудня|січня|лютого|березня|квітня|травня|червня|липня|серпня|вересня|жовтня|листопада|\.\d{{2}})', schedule_blocks[0], re.I):
-            tomorrow_text = schedule_blocks[0]
-            today_text = schedule_blocks[1]
+    if len(blocks) >= 2:
+        # Якщо перший блок — про завтра, міняємо місцями
+        if tomorrow_pattern.search(blocks[0]):
+            tomorrow_text, today_text = blocks[0], blocks[1]
+        else:
+            today_text, tomorrow_text = blocks[0], blocks[1]
+        tomorrow_missing = False
+    else:
+        if tomorrow_pattern.search(blocks[0]):
+            tomorrow_text = blocks[0]
             tomorrow_missing = False
         else:
-            today_text = schedule_blocks[0]
-            tomorrow_text = schedule_blocks[1]
-            tomorrow_missing = False
-    else:
-        if re.search(rf'\b0?{tomorrow_day}\s+(?:грудня|січня|лютого|березня|квітня|травня|червня|липня|серпня|вересня|жовтня|листопада|\.\d{{2}})', schedule_blocks[0], re.I):
-            tomorrow_text = schedule_blocks[0]
-            today_text = ""
-            tomorrow_missing = False
+            today_text = blocks[0]
 
     return {
-        "today": extract_queues_from_text(today_text, queues),
-        "tomorrow": extract_queues_from_text(tomorrow_text, queues) if not tomorrow_missing else generate_default_queues(queues),
-        "tomorrow_missing": tomorrow_missing
+        "today": extract_queues_from_text(today_text) if today_text else unknown_schedule(),
+        "tomorrow": extract_queues_from_text(tomorrow_text) if tomorrow_text else unknown_schedule(),
+        "tomorrow_missing": tomorrow_missing,
+        "data_available": bool(today_text or tomorrow_text),
+        "updated_at": datetime.utcnow().isoformat() + "Z",
     }
 
-def generate_default_queues(queues):
-    return {q: [{"time": "00:00 - 24:00", "status": "on"}] for q in queues}
 
-def extract_queues_from_text(raw_text, queues):
+def extract_queues_from_text(raw_text):
     if not raw_text:
-        return generate_default_queues(queues)
+        return unknown_schedule()
 
-    clean_text = re.sub(r'\s+', ' ', raw_text)
-    clean_text = clean_text.replace('–', '-').replace('—', '-').replace('−', '-')
+    text = re.sub(r"\s+", " ", raw_text)
+    # Уніфікуємо тире
+    for dash in ["–", "—", "−", "‒", "―"]:
+        text = text.replace(dash, "-")
 
-    schedule = {}
-    for i, q in enumerate(queues):
-        next_q = queues[i + 1] if i + 1 < len(queues) else r'(?:У разі|За розпорядженням|Актуальну|Слідкуйте|$)'
-        pattern = rf'(?:Черга\s*)?{re.escape(q)}\s*[:\-–]?\s*(.*?)(?=(?:Черга\s*)?{next_q})'
-        match = re.search(pattern, clean_text, re.IGNORECASE)
-        
-        if match:
-            schedule[q] = extract_intervals(match.group(1))
-        else:
-            schedule[q] = [{"time": "00:00 - 24:00", "status": "on"}]
+    # Знаходимо позиції всіх черг у тексті
+    positions = []
+    for q in QUEUES:
+        m = re.search(rf"(?<!\d){re.escape(q)}(?!\d)", text)
+        if m:
+            positions.append((m.start(), q))
+
+    positions.sort()
+
+    schedule = {q: unknown_schedule()[q] for q in QUEUES}
+
+    for i, (start, q) in enumerate(positions):
+        end = positions[i + 1][0] if i + 1 < len(positions) else len(text)
+        chunk = text[start:end]
+        # Прибираємо саму назву черги на початку
+        chunk = re.sub(rf"^\s*{re.escape(q)}\s*[:\-]?\s*", "", chunk)
+        schedule[q] = extract_intervals(chunk)
 
     return schedule
 
+
 def extract_intervals(text):
-    if re.search(r'не планується|відсутні|без обмежень|не застосовуються', text, re.IGNORECASE):
+    if not text:
+        return [{"time": "00:00 - 24:00", "status": "unknown"}]
+
+    lower = text.lower()
+
+    # Явно сказано, що відключень не буде
+    if re.search(r"не планується|відсутні|без обмежень|не застосовуються", lower):
         return [{"time": "00:00 - 24:00", "status": "on"}]
 
-    time_pattern = re.compile(r'(?:з\s*)?(\d{1,2}:\d{2})\s*(?:-|до)\s*(\d{1,2}:\d{2})', re.IGNORECASE)
+    # Явно сказано, що буде відключення весь день
+    if re.search(r"цілодобово|весь день|24 години", lower):
+        return [{"time": "00:00 - 24:00", "status": "off"}]
+
+    time_pattern = re.compile(
+        r"(\d{1,2}:\d{2})\s*(?:-|до)\s*(\d{1,2}:\d{2})",
+        re.IGNORECASE,
+    )
     raw_times = time_pattern.findall(text)
 
     if not raw_times:
-        return [{"time": "00:00 - 24:00", "status": "on"}]
+        return [{"time": "00:00 - 24:00", "status": "unknown"}]
 
-    times = [(start.zfill(5), end.zfill(5)) for start, end in raw_times]
+    times = [(s.zfill(5), e.zfill(5)) for s, e in raw_times]
     times.sort(key=lambda x: x[0])
 
     intervals = []
@@ -129,7 +178,9 @@ def extract_intervals(text):
 
     return intervals
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     data = fetch_schedule()
-    with open('schedule.json', 'w', encoding='utf-8') as f:
+    with open("schedule.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+    print("schedule.json оновлено")
