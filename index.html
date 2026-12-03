@@ -1,148 +1,166 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Графік відключень - Запоріжжя</title>
+    <link rel="manifest" href="manifest.json">
     <style>
         :root {
-            --bg-color: #f0f2f5;
-            --container-bg: #ffffff;
-            --text-color: #333333;
-            --text-secondary: #666666;
-            --primary-color: #007bff;
-            --tab-bg-active: #007bff;
-            --tab-text-active: #ffffff;
-            --tab-bg-inactive: #e9ecef;
-            --tab-text-inactive: #495057;
-            --status-on-bg: #d4edda;
-            --status-on-color: #155724;
-            --status-off-bg: #f8d7da;
-            --status-off-color: #721c24;
-            --border-color: #dddddd;
-            --transition-speed: 0.3s;
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #38bdf8;
+            --status-on-bg: rgba(34, 197, 94, 0.2);
+            --status-on-text: #4ade80;
+            --status-off-bg: rgba(239, 68, 68, 0.2);
+            --status-off-text: #f87171;
+            --shadow-color: rgba(0, 0, 0, 0.3);
         }
 
-        [data-theme="dark"] {
-            --bg-color: #121212;
-            --container-bg: #1e1e1e;
-            --text-color: #f5f5f5;
-            --text-secondary: #aaaaaa;
-            --border-color: #333333;
-            --tab-bg-inactive: #333333;
-            --tab-text-inactive: #cccccc;
+        [data-theme="light"] {
+            --bg-color: #f1f5f9;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --card-border: rgba(0, 0, 0, 0.08);
+            --text-main: #0f172a;
+            --text-secondary: #64748b;
+            --accent-color: #0284c7;
+            --status-on-bg: rgba(187, 247, 208, 0.5);
+            --status-on-text: #166534;
+            --status-off-bg: rgba(254, 226, 226, 0.5);
+            --status-off-text: #991b1b;
+            --shadow-color: rgba(0, 0, 0, 0.05);
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
             background-color: var(--bg-color);
-            color: var(--text-color);
+            color: var(--text-main);
             margin: 0;
             padding: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            transition: background-color var(--transition-speed), color var(--transition-speed);
+            transition: background-color 0.4s ease;
         }
 
         .container {
             width: 100%;
             max-width: 500px;
-            background-color: var(--container-bg);
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            transition: background-color var(--transition-speed);
-            box-sizing: border-box;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 28px;
+            border-radius: 24px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 20px 40px var(--shadow-color);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: transform 0.2s ease, background-color 0.4s ease, border-color 0.4s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px) rotateX(1deg);
         }
 
         .header-controls {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
-        select, .theme-toggle {
-            padding: 8px 12px;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            background-color: var(--container-bg);
-            color: var(--text-color);
+        select, button {
+            padding: 10px 16px;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+            background: var(--bg-color);
+            color: var(--text-main);
+            font-weight: 600;
             cursor: pointer;
-            transition: all var(--transition-speed);
-            font-size: 14px;
+            transition: all 0.3s ease;
         }
 
-        .theme-toggle:hover {
-            background-color: rgba(0, 0, 0, 0.05);
+        select:hover, button:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-color);
         }
 
         h1 {
             text-align: center;
-            margin-bottom: 5px;
-            font-size: 24px;
+            margin: 0 0 8px 0;
+            font-size: 28px;
+            background: linear-gradient(135deg, var(--text-main), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         h2 {
             text-align: center;
-            color: var(--text-secondary);
-            margin-bottom: 20px;
-            font-size: 16px;
+            color: var(--accent-color);
+            margin: 0 0 20px 0;
+            font-size: 18px;
         }
 
-        .tabs {
-            display: flex;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
+        .queue-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 24px;
         }
 
-        .tab-btn {
-            flex: 1;
-            padding: 10px;
+        .queue-btn {
+            padding: 12px 8px;
             text-align: center;
-            cursor: pointer;
-            background-color: var(--tab-bg-inactive);
-            color: var(--tab-text-inactive);
-            transition: all var(--transition-speed);
-            font-weight: 600;
+            background: var(--bg-color);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-weight: 700;
             font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
 
-        .tab-btn.active {
-            background-color: var(--tab-bg-active);
-            color: var(--tab-text-active);
+        .queue-btn.active {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-color);
         }
 
         .date-display {
             text-align: center;
             font-size: 16px;
             color: var(--text-secondary);
-            margin-bottom: 15px;
-            font-weight: 600;
+            margin-bottom: 12px;
+            font-weight: 500;
         }
 
         .status-box {
             text-align: center;
-            font-size: 18px;
-            font-weight: bold;
-            margin-bottom: 20px;
-            padding: 15px;
-            border-radius: 8px;
-            transition: all var(--transition-speed);
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            padding: 20px;
+            border-radius: 20px;
+            transition: all 0.4s ease;
         }
 
         .status-box.on {
             background-color: var(--status-on-bg);
-            color: var(--status-on-color);
+            color: var(--status-on-text);
+            box-shadow: 0 0 20px var(--status-on-bg);
         }
 
         .status-box.off {
             background-color: var(--status-off-bg);
-            color: var(--status-off-color);
+            color: var(--status-off-text);
+            box-shadow: 0 0 20px var(--status-off-bg);
         }
 
         .schedule {
@@ -152,12 +170,11 @@
         }
 
         .schedule li {
-            padding: 12px 10px;
-            border-bottom: 1px solid var(--border-color);
+            padding: 16px 12px;
+            border-bottom: 1px solid var(--card-border);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: border-color var(--transition-speed);
         }
 
         .schedule li:last-child {
@@ -169,335 +186,266 @@
         }
 
         .status-slot {
-            font-weight: bold;
-            font-size: 14px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12px;
         }
 
         .status-slot.on {
-            color: #28a745;
+            background: var(--status-on-bg);
+            color: var(--status-on-text);
         }
 
         .status-slot.off {
-            color: #dc3545;
+            background: var(--status-off-bg);
+            color: var(--status-off-text);
         }
 
-        .info-section {
-            margin-top: 25px;
-            padding-top: 15px;
-            border-top: 1px solid var(--border-color);
+        .action-container {
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-update {
+            background: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            border-radius: 16px;
+            font-weight: 700;
+        }
+
+        .street-lookup {
             text-align: center;
-            font-size: 14px;
-            color: var(--text-secondary);
+            padding: 16px;
+            background: var(--bg-color);
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
         }
 
-        .info-section a {
-            color: var(--primary-color);
+        .street-lookup a {
+            color: var(--accent-color);
             text-decoration: none;
-            font-weight: bold;
-        }
-
-        .info-section a:hover {
-            text-decoration: underline;
+            font-weight: 600;
+            display: block;
         }
 
         .slogan {
             text-align: center;
-            font-size: 18px;
-            font-weight: bold;
-            color: #d9534f;
-            margin-top: 15px;
-            margin-bottom: 15px;
-        }
-
-        .coffee-section {
-            margin-top: 20px;
-            text-align: center;
-        }
-
-        .coffee-btn {
-            display: inline-block;
-            background-color: #ffc107;
-            color: #333;
-            padding: 10px 20px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 15px;
-            transition: background-color 0.3s;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .coffee-btn:hover {
-            background-color: #e0a800;
-        }
-
-        @media (max-width: 480px) {
-            body {
-                padding: 10px;
-            }
-            .container {
-                padding: 15px;
-            }
-            h1 {
-                font-size: 20px;
-            }
-            .status-box {
-                font-size: 16px;
-            }
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-top: 24px;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
+    <div class="container" id="main-card">
         <div class="header-controls">
             <select id="lang-select" onchange="changeLanguage()">
                 <option value="uk">🇺🇦 UA</option>
-                <option value="ru">🇷🇺 RU</option>
                 <option value="en">🇺🇸 EN</option>
-                <option value="de">🇩🇪 DE</option>
-                <option value="fr">🇫🇷 FR</option>
-                <option value="es">🇪🇸 ES</option>
-                <option value="it">🇮🇹 IT</option>
-                <option value="pl">🇵🇱 PL</option>
-                <option value="nl">🇳🇱 NL</option>
             </select>
             <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">🌓</button>
         </div>
 
-        <h1 id="main-title">🐼 Запоріжжя - Графік відключень</h1>
+        <h1>Запоріжжя - Графік відключень</h1>
         <h2 id="subtitle">Черга 1.1</h2>
 
-        <div class="tabs">
-            <div class="tab-btn active" id="tab-today" onclick="switchTab('today')">Сьогодні</div>
-            <div class="tab-btn" id="tab-tomorrow" onclick="switchTab('tomorrow')">Завтра</div>
+        <div class="queue-grid" id="queue-buttons">
+            <!-- Кнопки генеруються JS -->
         </div>
         
-        <div class="date-display" id="date-display">Завантаження дати...</div>
+        <div class="date-display" id="date-display">Завантаження...</div>
         
-        <div id="status-box" class="status-box">Завантаження статусу...</div>
+        <div id="status-box" class="status-box">Визначення статусу...</div>
 
-        <ul class="schedule" id="schedule-list">
-            <!-- Список буде заповнено через JS -->
-        </ul>
+        <ul class="schedule" id="schedule-list"></ul>
+
+        <div class="action-container">
+            <button class="btn-update" id="update-btn" onclick="fetchSchedule(true)">Оновити дані</button>
+            <div class="street-lookup">
+                <a href="https://script.google.com/macros/s/AKfycbwFgBo9W8JL_7FqghJ1hDiE-Fyxzs4GZJAq2xhTseOiv5ZnkusMKj0_g9R0DJKko19r/exec" target="_blank">🔍 Знайти чергу за адресою вулиці</a>
+            </div>
+        </div>
 
         <div class="slogan" id="slogan-text">Світло переможе! Слава Україні!</div>
-
-        <div class="info-section">
-            <p id="info-text">Не знаєте свою чергу?</p>
-            <a href="https://www.zoe.com.ua/%D0%BF%D0%B5%D1%80%D0%B5%D0%BB%D1%96%D0%BA-%D0%B0%D0%B4%D1%80%D0%B5%D1%81-%D0%B4%D0%BB%D1%8F-%D0%BA%D0%BE%D0%B6%D0%BD%D0%BE%D1%97-%D0%B7-%D1%87%D0%B5%D1%80%D0%B3-%D0%B7-%D0%BF%D1%96%D0%B4%D1%8F%D1%87/" target="_blank" id="info-link">Переглянути перелік адрес на сайті Запоріжжяобленерго</a>
-        </div>
-
-        <div class="coffee-section">
-            <a href="https://send.monobank.ua/jar/8VCdT8EKDc" target="_blank" class="coffee-btn" id="coffee-link">☕🐼 Купити каву розробнику</a>
-        </div>
     </div>
 
     <script>
         const translations = {
             uk: {
-                title: "🐼 Запоріжжя - Графік відключень",
-                subtitle: "Черга 1.1",
-                today: "Сьогодні",
-                tomorrow: "Завтра",
                 on: "Є світло",
                 off: "Немає світла",
                 currentOn: "Зараз світло є",
                 currentOff: "Зараз світла немає",
-                infoText: "Не знаєте свою чергу?",
-                infoLink: "Переглянути перелік адрес на сайті Запоріжжяобленерго",
-                coffee: "☕🐼 Купити каву розробнику",
-                slogan: "Світло переможе! Слава Україні!"
-            },
-            ru: {
-                title: "🐼 Запорожье - График отключений",
-                subtitle: "Очередь 1.1",
-                today: "Сегодня",
-                tomorrow: "Завтра",
-                on: "Есть свет",
-                off: "Нет света",
-                currentOn: "Сейчас свет есть",
-                currentOff: "Света сейчас нет",
-                infoText: "Не знаете свою очередь?",
-                infoLink: "Посмотреть перечень адресов на сайте Запорожьеоблэнерго",
-                coffee: "☕🐼 Купить кофе разработчику",
-                slogan: "Свет победит! Слава Украине!"
+                slogan: "Світло переможе! Слава Україні!",
+                updateBtn: "Оновити дані",
+                updating: "Оновлення..."
             },
             en: {
-                title: "🐼 Zaporizhzhia - Outage Schedule",
-                subtitle: "Queue 1.1",
-                today: "Today",
-                tomorrow: "Tomorrow",
                 on: "Power is on",
                 off: "Power is off",
                 currentOn: "Power is currently on",
                 currentOff: "Power is currently off",
-                infoText: "Don't know your queue?",
-                infoLink: "View address list on Zaporizhzhiaoblenergo website",
-                coffee: "☕🐼 Buy developer a coffee",
-                slogan: "Light will win! Glory to Ukraine!"
-            },
-            de: {
-                title: "🐼 Saporischschja - Stromausfallplan",
-                subtitle: "Warteschlange 1.1",
-                today: "Heute",
-                tomorrow: "Morgen",
-                on: "Strom ist an",
-                off: "Strom ist aus",
-                currentOn: "Strom ist derzeit an",
-                currentOff: "Strom ist derzeit aus",
-                infoText: "Kennen Sie Ihre Warteschlange nicht?",
-                infoLink: "Adressliste auf der Website von Zaporizhzhiaoblenergo ansehen",
-                coffee: "☕🐼 Dem Entwickler einen Kaffee kaufen",
-                slogan: "Das Licht wird siegen! Ruhm der Ukraine!"
-            },
-            fr: {
-                title: "🐼 Zaporijjia - Calendrier des coupures",
-                subtitle: "File 1.1",
-                today: "Aujourd'hui",
-                tomorrow: "Demain",
-                on: "L'électricité est rétablie",
-                off: "Coupure de courant",
-                currentOn: "L'électricité est actuellement rétablie",
-                currentOff: "Coupure de courant en cours",
-                infoText: "Vous ne connaissez pas votre tour ?",
-                infoLink: "Voir la liste des adresses sur le site web de Zaporizhzhiaoblenergo",
-                coffee: "☕🐼 Offrir un café au développeur",
-                slogan: "La lumière triomphera ! Gloire à l'Ukraine !"
-            },
-            es: {
-                title: "🐼 Zaporiyia - Horario de cortes",
-                subtitle: "Cola 1.1",
-                today: "Hoy",
-                tomorrow: "Mañana",
-                on: "Hay luz",
-                off: "Sin luz",
-                currentOn: "Actualmente hay luz",
-                currentOff: "Actualmente no hay luz",
-                infoText: "¿No sabe su turno?",
-                infoLink: "Ver la lista de direcciones en el sitio web de Zaporizhzhiaoblenergo",
-                coffee: "☕🐼 Comprar un café al desarrollador",
-                slogan: "¡La luz ganará! ¡Gloria a Ucrania!"
-            },
-            it: {
-                title: "🐼 Zaporižžja - Orario delle interruzioni",
-                subtitle: "Coda 1.1",
-                today: "Oggi",
-                tomorrow: "Domani",
-                on: "La luce c'è",
-                off: "La luce non c'è",
-                currentOn: "Attualmente c'è luce",
-                currentOff: "Attualmente non c'è luce",
-                infoText: "Non conosci il tuo turno?",
-                infoLink: "Vedi l'elenco degli indirizzi sul sito web di Zaporizhzhiaoblenergo",
-                coffee: "☕🐼 Offri un caffè allo sviluppatore",
-                slogan: "La luce vincerà! Gloria all'Ucraina!"
-            },
-            pl: {
-                title: "🐼 Zaporoże - Harmonogram wyłączeń",
-                subtitle: "Kolejka 1.1",
-                today: "Dzisiaj",
-                tomorrow: "Jutro",
-                on: "Jest prąd",
-                off: "Brak prądu",
-                currentOn: "Prąd jest obecnie włączony",
-                currentOff: "Prąd jest obecnie wyłączony",
-                infoText: "Nie znasz swojej kolejki?",
-                infoLink: "Zobacz listę adresów na stronie internetowej Zaporizhzhiaoblenergo",
-                coffee: "☕🐼 Kup kawę programiście",
-                slogan: "Światło zwycięży! Chwała Ukrainie!"
-            },
-            nl: {
-                title: "🐼 Zaporizja - Stroomuitvalschema",
-                subtitle: "Wachtrij 1.1",
-                today: "Vandaag",
-                tomorrow: "Morgen",
-                on: "Stroom is aan",
-                off: "Stroom is uit",
-                currentOn: "Stroom is momenteel aan",
-                currentOff: "Stroom is momenteel uit",
-                infoText: "Kent u uw wachtrij niet?",
-                infoLink: "Bekijk de adreslijst op de website van Zaporizhzhiaoblenergo",
-                coffee: "☕🐼 Koop een koffie voor de ontwikkelaar",
-                slogan: "Het licht zal overwinnen! Glorie aan Oekraïne!"
+                slogan: "Light will win! Glory to Ukraine!",
+                updateBtn: "Update Data",
+                updating: "Updating..."
             }
         };
 
-        const scheduleToday = [
-            { time: "00:00 - 04:00", status: "off" },
-            { time: "04:00 - 08:00", status: "on" },
-            { time: "08:00 - 12:00", status: "off" },
-            { time: "12:00 - 16:00", status: "on" },
-            { time: "16:00 - 20:00", status: "off" },
-            { time: "20:00 - 00:00", status: "on" }
-        ];
-
-        const scheduleTomorrow = [
-            { time: "00:00 - 04:00", status: "on" },
-            { time: "04:00 - 08:00", status: "off" },
-            { time: "08:00 - 12:00", status: "on" },
-            { time: "12:00 - 16:00", status: "off" },
-            { time: "16:00 - 20:00", status: "on" },
-            { time: "20:00 - 00:00", status: "off" }
-        ];
-
         let currentLang = 'uk';
-        let currentTab = 'today';
+        let currentQueue = '1.1';
+        let scheduleData = {
+            "1.1": [{time: "00:00 - 02:00", status: "off"}, {time: "11:30 - 16:30", status: "off"}, {time: "20:30 - 24:00", status: "off"}]
+        };
 
-        function getFormattedDate(daysToAdd = 0) {
-            const date = new Date();
-            date.setDate(date.getDate() + daysToAdd);
+        const queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"];
+        
+        function renderQueueButtons() {
+            const container = document.getElementById('queue-buttons');
+            container.innerHTML = '';
+            queues.forEach(q => {
+                const btn = document.createElement('button');
+                btn.className = `queue-btn ${q === currentQueue ? 'active' : ''}`;
+                btn.innerText = q;
+                btn.onclick = () => changeQueue(q);
+                container.appendChild(btn);
+            });
+        }
+
+        const card = document.getElementById('main-card');
+        document.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width/2;
+            const y = e.clientY - rect.top - rect.height/2;
+            card.style.transform = `perspective(1000px) rotateY(${x * -0.05}deg) rotateX(${y * 0.05}deg) translateY(-5px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+        });
+
+        async function fetchSchedule(forced = false) {
+            const now = Date.now();
+            const lastFetch = localStorage.getItem('last_fetch_time');
+            const btn = document.getElementById('update-btn');
+
+            if (!forced && lastFetch && (now - lastFetch < 30 * 60 * 1000)) {
+                loadFromCache();
+                return;
+            }
+
+            btn.innerText = translations[currentLang].updating;
+            try {
+                const response = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent('https://www.zoe.com.ua/'));
+                if (response.ok) {
+                    const data = await response.json();
+                    parseHTMLAndSave(data.contents);
+                }
+            } catch (err) {
+                console.warn("Using fallback schedule due to fetch error.");
+            }
+            btn.innerText = translations[currentLang].updateBtn;
+            localStorage.setItem('last_fetch_time', Date.now());
+            loadFromCache();
+        }
+
+        function parseHTMLAndSave(htmlString) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlString, 'text-html');
+            const text = doc.body ? doc.body.innerText : "";
+            
+            const newSchedule = {};
+            
+            queues.forEach(q => {
+                const regex = new RegExp(`^${q}:\\s*([^\\n]+)`, 'm');
+                const match = text.match(regex);
+                if (match) {
+                    newSchedule[q] = parseIntervals(match[1]);
+                }
+            });
+
+            if (Object.keys(newSchedule).length > 0) {
+                scheduleData = newSchedule;
+                localStorage.setItem('sched_data', JSON.stringify(scheduleData));
+            }
+        }
+
+        function parseIntervals(intervalsStr) {
+            const slots = intervalsStr.split(',').map(s => s.trim());
+            const activeSlots = [];
+            const hoursOff = new Set();
+            
+            slots.forEach(slot => {
+                const parts = slot.split(' - ').map(t => parseInt(t.split(':')[0]));
+                let start = parts[0];
+                let end = parts[1] === 0 ? 24 : parts[1];
+                for(let i = start; i < end; i++) hoursOff.add(i);
+            });
+
+            for(let i = 0; i < 24; i++) {
+                const timeStr = `${String(i).padStart(2, '0')}:00 - ${String((i+1)%24).padStart(2, '0')}:00`;
+                activeSlots.push({
+                    time: timeStr,
+                    status: hoursOff.has(i) ? 'off' : 'on'
+                });
+            }
+            return activeSlots;
+        }
+
+        function loadFromCache() {
+            const cached = localStorage.getItem('sched_data');
+            if (cached) scheduleData = JSON.parse(cached);
+            updateContent();
+        }
+
+        function getFormattedDate() {
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            return date.toLocaleDateString(currentLang, options);
+            return new Date().toLocaleDateString(currentLang, options);
         }
 
         function updateContent() {
             const t = translations[currentLang];
-            document.getElementById('main-title').innerText = t.title;
-            document.getElementById('subtitle').innerText = t.subtitle;
-            document.getElementById('tab-today').innerText = t.today;
-            document.getElementById('tab-tomorrow').innerText = t.tomorrow;
-            document.getElementById('info-text').innerText = t.infoText;
-            document.getElementById('info-link').innerText = t.infoLink;
-            document.getElementById('coffee-link').innerText = t.coffee;
+            document.getElementById('date-display').innerText = getFormattedDate();
             document.getElementById('slogan-text').innerText = t.slogan;
-
-            const dateDisplay = document.getElementById('date-display');
-            dateDisplay.innerText = currentTab === 'today' ? getFormattedDate(0) : getFormattedDate(1);
+            document.getElementById('subtitle').innerText = `Черга ${currentQueue}`;
 
             const listElement = document.getElementById('schedule-list');
             listElement.innerHTML = '';
 
-            const activeSchedule = currentTab === 'today' ? scheduleToday : scheduleTomorrow;
             const currentHour = new Date().getHours();
             let currentStatus = "on";
 
+            const activeSchedule = scheduleData[currentQueue] || [
+                { time: "00:00 - 11:30", status: "on" },
+                { time: "11:30 - 16:30", status: "off" },
+                { time: "16:30 - 24:00", status: "on" }
+            ];
+
             activeSchedule.forEach(item => {
                 const li = document.createElement('li');
-                const statusText = item.status === 'on' ? t.on : t.off;
+                const [start, end] = item.time.split(' - ').map(t => parseInt(t.split(':')[0]));
+                const isCurrent = currentHour >= start && currentHour < (end === 0 ? 24 : end);
+                if (isCurrent) currentStatus = item.status;
                 
                 li.innerHTML = `
                     <span class="time-slot">${item.time}</span>
-                    <span class="status-slot ${item.status}">${statusText}</span>
+                    <span class="status-slot ${item.status}">${item.status === 'on' ? t.on : t.off}</span>
                 `;
                 listElement.appendChild(li);
-
-                if (currentTab === 'today') {
-                    const [start, end] = item.time.split(' - ').map(t => parseInt(t.split(':')[0]));
-                    if (currentHour >= start && currentHour < end) {
-                        currentStatus = item.status;
-                    }
-                }
             });
 
             const statusBox = document.getElementById('status-box');
-            if (currentTab === 'today') {
-                statusBox.style.display = 'block';
-                statusBox.innerText = currentStatus === 'on' ? t.currentOn : t.currentOff;
-                statusBox.className = `status-box ${currentStatus}`;
-            } else {
-                statusBox.style.display = 'none';
-            }
+            statusBox.innerText = currentStatus === 'on' ? t.currentOn : t.currentOff;
+            statusBox.className = `status-box ${currentStatus}`;
+            
+            renderQueueButtons();
         }
 
         function changeLanguage() {
@@ -505,10 +453,8 @@
             updateContent();
         }
 
-        function switchTab(tabName) {
-            currentTab = tabName;
-            document.getElementById('tab-today').classList.toggle('active', tabName === 'today');
-            document.getElementById('tab-tomorrow').classList.toggle('active', tabName === 'tomorrow');
+        function changeQueue(q) {
+            currentQueue = q;
             updateContent();
         }
 
@@ -519,7 +465,11 @@
             html.setAttribute('data-theme', newTheme);
         }
 
-        updateContent();
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(console.error);
+        }
+
+        fetchSchedule(false);
     </script>
 </body>
 </html>
