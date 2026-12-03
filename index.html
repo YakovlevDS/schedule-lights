@@ -59,11 +59,7 @@
             box-shadow: 0 20px 40px var(--shadow-color);
             transform-style: preserve-3d;
             perspective: 1000px;
-            transition: transform 0.2s ease, background-color 0.4s ease, border-color 0.4s ease;
-        }
-
-        .container:hover {
-            transform: translateY(-5px) rotateX(1deg);
+            transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.4s ease, border-color 0.4s ease;
         }
 
         .header-controls {
@@ -71,6 +67,7 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 24px;
+            gap: 8px;
         }
 
         select, button {
@@ -87,6 +84,12 @@
         select:hover, button:hover {
             border-color: var(--accent-color);
             box-shadow: 0 0 15px var(--accent-color);
+        }
+
+        .tilt-btn.active {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: rgba(56, 189, 248, 0.1);
         }
 
         h1 {
@@ -169,36 +172,42 @@
         }
 
         .schedule li {
-            padding: 16px 12px;
+            padding: 16px 16px;
             border-bottom: 1px solid var(--card-border);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            background: rgba(0,0,0,0.1);
+            margin-bottom: 8px;
+            border-radius: 12px;
         }
 
         .schedule li:last-child {
-            border-bottom: none;
+            margin-bottom: 0;
         }
 
         .time-slot {
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 15px;
         }
 
         .status-slot {
             font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 13px;
         }
 
         .status-slot.on {
             background: var(--status-on-bg);
             color: var(--status-on-text);
+            border: 1px solid var(--status-on-text);
         }
 
         .status-slot.off {
             background: var(--status-off-bg);
             color: var(--status-off-text);
+            border: 1px solid var(--status-off-text);
         }
 
         .action-container {
@@ -210,12 +219,19 @@
 
         .btn-update {
             background: var(--accent-color);
-            color: #ffffff;
+            color: #0f172a;
             border: none;
             padding: 14px;
             font-size: 16px;
             border-radius: 16px;
-            font-weight: 700;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-update:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 20px var(--accent-color);
         }
 
         .street-lookup {
@@ -244,30 +260,47 @@
             background: linear-gradient(90deg, #4ade80, #38bdf8, #f87171, #facc15);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
             animation: glow 3s ease-in-out infinite alternate;
             display: inline-block;
         }
 
         @keyframes glow {
             from { transform: scale(1); filter: hue-rotate(0deg); }
-            to { transform: scale(1.05); filter: hue-rotate(30deg); }
+            to { transform: scale(1.02); filter: hue-rotate(15deg); }
         }
 
-        .coffee-btn {
-            display: inline-block;
+        .btn-group {
+            display: flex;
+            gap: 12px;
             margin-top: 16px;
-            padding: 12px 24px;
-            background: #f59e0b;
-            color: #000;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .support-btn, .feedback-btn {
+            padding: 12px 20px;
             border-radius: 16px;
             font-weight: 800;
             text-decoration: none;
-            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
             transition: transform 0.2s ease;
+            display: inline-block;
+            font-size: 14px;
         }
 
-        .coffee-btn:hover {
+        .support-btn {
+            background: #f59e0b;
+            color: #000;
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+        }
+
+        .feedback-btn {
+            background: var(--card-border);
+            color: var(--text-main);
+            border: 1px solid var(--accent-color);
+        }
+
+        .support-btn:hover, .feedback-btn:hover {
             transform: scale(1.05);
         }
     </style>
@@ -280,6 +313,7 @@
                 <option value="uk">🇺🇦 UA</option>
                 <option value="en">🇺🇸 EN</option>
             </select>
+            <button class="tilt-btn active" id="tilt-btn" onclick="toggleTilt()">🌀 3D</button>
             <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">🌓</button>
         </div>
 
@@ -303,8 +337,9 @@
 
         <div class="slogan-container">
             <div class="slogan" id="slogan-text">Світло переможе! Слава Україні!</div>
-            <div>
-                <a href="YOUR_MONOBANK_JAR_LINK_HERE" target="_blank" class="coffee-btn" id="coffee-btn">☕ Кава для розробника</a>
+            <div class="btn-group">
+                <a href="YOUR_MONOBANK_JAR_LINK_HERE" target="_blank" class="support-btn" id="support-btn">🪙 Копійка на перемогу (Monobank)</a>
+                <a href="mailto:your-email@example.com?subject=Пропозиція / Замовлення" class="feedback-btn" id="feedback-btn">✉️ Зворотній зв'язок / Замовлення</a>
             </div>
         </div>
     </div>
@@ -322,7 +357,8 @@
                 updateBtn: "Оновити дані",
                 updating: "Оновлення...",
                 searchLink: "🔍 Знайти чергу за адресою вулиці",
-                coffeeBtn: "☕ Кава для розробника"
+                supportBtn: "🪙 Копійка на перемогу (Monobank)",
+                feedbackBtn: "✉️ Зворотній зв'язок / Замовлення"
             },
             en: {
                 mainTitle: "Zaporizhzhia - Outage Schedule",
@@ -335,13 +371,15 @@
                 updateBtn: "Update Data",
                 updating: "Updating...",
                 searchLink: "🔍 Find queue by street address",
-                coffeeBtn: "☕ Coffee for the developer"
+                supportBtn: "🪙 Coin for victory (Monobank)",
+                feedbackBtn: "✉️ Feedback / Order"
             }
         };
 
         let currentLang = 'uk';
         let currentQueue = '1.1';
         let scheduleData = {};
+        let tiltEnabled = true;
 
         const queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"];
         
@@ -359,15 +397,45 @@
 
         const card = document.getElementById('main-card');
         document.addEventListener('mousemove', (e) => {
+            if (!tiltEnabled) return;
             const rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left - rect.width/2;
             const y = e.clientY - rect.top - rect.height/2;
-            card.style.transform = `perspective(1000px) rotateY(${x * -0.05}deg) rotateX(${y * 0.05}deg) translateY(-5px)`;
+            card.style.transform = `perspective(1000px) rotateY(${x * 0.005}deg) rotateX(${y * -0.005}deg) translateY(-2px)`;
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            if (!tiltEnabled || !e.touches[0]) return;
+            const rect = card.getBoundingClientRect();
+            const x = e.touches[0].clientX - rect.left - rect.width/2;
+            const y = e.touches[0].clientY - rect.top - rect.height/2;
+            card.style.transform = `perspective(1000px) rotateY(${x * 0.005}deg) rotateX(${y * -0.005}deg) translateY(-2px)`;
         });
 
         card.addEventListener('mouseleave', () => {
-            card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+            if (!tiltEnabled) return;
+            resetTilt();
         });
+
+        document.addEventListener('touchend', () => {
+            if (!tiltEnabled) return;
+            resetTilt();
+        });
+
+        function resetTilt() {
+            card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+        }
+
+        function toggleTilt() {
+            tiltEnabled = !tiltEnabled;
+            const btn = document.getElementById('tilt-btn');
+            btn.classList.toggle('active', tiltEnabled);
+            if (!tiltEnabled) {
+                card.style.transform = 'none';
+            } else {
+                resetTilt();
+            }
+        }
 
         async function fetchSchedule(forced = false) {
             const now = Date.now();
@@ -416,34 +484,68 @@
         }
 
         function parseIntervals(intervalsStr) {
-            const hoursOff = new Set();
+            const halfHoursOff = new Set();
             const matches = intervalsStr.match(/(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})/g);
             
             if (matches) {
                 matches.forEach(m => {
-                    const parts = m.split('-').map(t => parseInt(t.trim().split(':')[0]));
-                    let start = parts[0];
-                    let end = parts[1] === 0 ? 24 : parts[1];
-                    for(let i = start; i < end; i++) hoursOff.add(i);
+                    const parts = m.split('-').map(t => t.trim().split(':').map(Number));
+                    let startTotal = parts[0][0] * 60 + parts[0][1];
+                    let endTotal = parts[1][0] * 60 + parts[1][1];
+                    if (endTotal <= startTotal) endTotal += 24 * 60;
+
+                    for(let min = startTotal; min < endTotal; min += 30) {
+                        halfHoursOff.add(min);
+                    }
                 });
             }
 
             const activeSlots = [];
-            for(let i = 0; i < 24; i++) {
-                const timeStr = `${String(i).padStart(2, '0')}:00 - ${String((i+1)%24).padStart(2, '0')}:00`;
-                activeSlots.push({
-                    time: timeStr,
-                    status: hoursOff.has(i) ? 'off' : 'on'
-                });
+            for(let hr = 0; hr < 24; hr++) {
+                const slot00 = hr * 60;
+                const slot30 = hr * 60 + 30;
+                
+                const isOff00 = halfHoursOff.has(slot00);
+                const isOff30 = halfHoursOff.has(slot30);
+
+                if (isOff00 === isOff30) {
+                    activeSlots.push({
+                        time: `${String(hr).padStart(2, '0')}:00 - ${String((hr+1)%24).padStart(2, '0')}:00`,
+                        status: isOff00 ? 'off' : 'on'
+                    });
+                } else {
+                    activeSlots.push({
+                        time: `${String(hr).padStart(2, '0')}:00 - ${String(hr).padStart(2, '0')}:30`,
+                        status: isOff00 ? 'off' : 'on'
+                    });
+                    activeSlots.push({
+                        time: `${String(hr).padStart(2, '0')}:30 - ${String((hr+1)%24).padStart(2, '0')}:00`,
+                        status: isOff30 ? 'off' : 'on'
+                    });
+                }
             }
-            return activeSlots;
+
+            const mergedSlots = [];
+            if (activeSlots.length > 0) {
+                let currentBlock = { ...activeSlots[0] };
+                for (let i = 1; i < activeSlots.length; i++) {
+                    if (activeSlots[i].status === currentBlock.status) {
+                        const currentEnd = currentBlock.time.split(' - ')[1];
+                        const nextEnd = activeSlots[i].time.split(' - ')[1];
+                        currentBlock.time = `${currentBlock.time.split(' - ')[0]} - ${nextEnd}`;
+                    } else {
+                        mergedSlots.push(currentBlock);
+                        currentBlock = { ...activeSlots[i] };
+                    }
+                }
+                mergedSlots.push(currentBlock);
+            }
+
+            return mergedSlots;
         }
 
         function generateDefaultSchedule() {
-            return Array.from({length: 24}, (_, i) => ({
-                time: `${String(i).padStart(2, '0')}:00 - ${String((i+1)%24).padStart(2, '0')}:00`,
-                status: "on"
-            }));
+            return [{ time: "00:00 - 24:00", status: "on" }];
         }
 
         function loadFromCache() {
@@ -469,21 +571,31 @@
             document.getElementById('subtitle').innerText = `${t.queuePrefix} ${currentQueue}`;
             document.getElementById('update-btn').innerText = t.updateBtn;
             document.getElementById('search-link').innerText = t.searchLink;
-            document.getElementById('coffee-btn').innerText = t.coffeeBtn;
+            document.getElementById('support-btn').innerText = t.supportBtn;
+            document.getElementById('feedback-btn').innerText = t.feedbackBtn;
 
             const listElement = document.getElementById('schedule-list');
             listElement.innerHTML = '';
 
-            const currentHour = new Date().getHours();
+            const now = new Date();
+            const currentTotalMinutes = now.getHours() * 60 + now.getMinutes();
             let currentStatus = "on";
 
             const activeSchedule = scheduleData[currentQueue] || generateDefaultSchedule();
 
             activeSchedule.forEach(item => {
                 const li = document.createElement('li');
-                const [start, end] = item.time.split(' - ').map(t => parseInt(t.split(':')[0]));
-                const isCurrent = currentHour >= start && currentHour < (end === 0 ? 24 : end);
-                if (isCurrent) currentStatus = item.status;
+                const [startStr, endStr] = item.time.split(' - ');
+                const [startHr, startMin] = startStr.split(':').map(Number);
+                const [endHr, endMin] = endStr.split(':').map(Number);
+
+                let startTotal = startHr * 60 + startMin;
+                let endTotal = endHr * 60 + endMin;
+                if (endTotal <= startTotal && endStr !== "00:00") endTotal += 24 * 60;
+
+                if (currentTotalMinutes >= startTotal && currentTotalMinutes < endTotal) {
+                    currentStatus = item.status;
+                }
                 
                 li.innerHTML = `
                     <span class="time-slot">${item.time}</span>
