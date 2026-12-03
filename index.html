@@ -20,6 +20,9 @@
             --status-off-bg: rgba(185, 28, 28, 0.6);
             --status-off-text: #ffffff;
             --status-off-border: #ef4444;
+            --status-unknown-bg: rgba(120, 113, 108, 0.6);
+            --status-unknown-text: #ffffff;
+            --status-unknown-border: #a8a29e;
             --donate-bg: rgba(15, 23, 42, 0.8);
             --donate-border: #eab308;
             --donate-text: #fde047;
@@ -41,6 +44,9 @@
             --status-off-bg: rgba(244, 63, 94, 0.7);
             --status-off-text: #ffffff;
             --status-off-border: #e11d48;
+            --status-unknown-bg: rgba(168, 162, 158, 0.7);
+            --status-unknown-text: #ffffff;
+            --status-unknown-border: #78716c;
             --donate-bg: #ffffff;
             --donate-border: #d97706;
             --donate-text: #b45309;
@@ -81,13 +87,9 @@
             transition: transform 0.3s ease;
         }
 
-        .container:hover {
-            transform: perspective(1000px) rotateX(0deg);
-        }
+        .container:hover { transform: perspective(1000px) rotateX(0deg); }
 
-        [data-theme="light"] .container {
-            box-shadow: 0 20px 40px var(--shadow-color);
-        }
+        [data-theme="light"] .container { box-shadow: 0 20px 40px var(--shadow-color); }
 
         .header-controls {
             display: flex;
@@ -112,10 +114,7 @@
             background: rgba(255, 255, 255, 0.5);
         }
 
-        select option {
-            background: #0f172a;
-            color: #ffffff;
-        }
+        select option { background: #0f172a; color: #ffffff; }
 
         .slogan-box {
             text-align: center;
@@ -180,6 +179,7 @@
         }
         .status-box.on { background: var(--status-on-bg); color: var(--status-on-text); border-color: var(--status-on-border); text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .status-box.off { background: var(--status-off-bg); color: var(--status-off-text); border-color: var(--status-off-border); text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .status-box.unknown { background: var(--status-unknown-bg); color: var(--status-unknown-text); border-color: var(--status-unknown-border); animation: none; }
         .status-box.tomorrow-info { background: rgba(56, 189, 248, 0.3); color: var(--text-main); border-color: var(--accent-color); animation: none; font-size: 20px; }
 
         .schedule { list-style: none; padding: 0; margin: 0; }
@@ -194,6 +194,7 @@
         .status-slot { font-weight: 900; padding: 8px 16px; border-radius: 12px; font-size: 14px; border: 1px solid transparent; }
         .status-slot.on { background: var(--status-on-bg); color: var(--status-on-text); border-color: var(--status-on-border); }
         .status-slot.off { background: var(--status-off-bg); color: var(--status-off-text); border-color: var(--status-off-border); }
+        .status-slot.unknown { background: var(--status-unknown-bg); color: var(--status-unknown-text); border-color: var(--status-unknown-border); }
 
         .action-container { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
         .btn-update {
@@ -276,10 +277,13 @@
                 today: "Сьогодні",
                 tomorrow: "Завтра",
                 awaitingSchedule: "Очікується графік на завтра",
+                noData: "Дані недоступні. Спробуйте оновити.",
                 on: "Є світло",
                 off: "Немає світла",
+                unknown: "Невідомо",
                 currentOn: "Зараз світло є",
                 currentOff: "Зараз світла немає",
+                currentUnknown: "Статус невідомий",
                 updateBtn: "Оновити дані",
                 updating: "Оновлення...",
                 donateBtn: "💛 Копійка на Перемогу!",
@@ -293,10 +297,13 @@
                 today: "Today",
                 tomorrow: "Tomorrow",
                 awaitingSchedule: "Schedule for tomorrow is expected",
+                noData: "Data unavailable. Try refreshing.",
                 on: "Power is on",
                 off: "Power is off",
+                unknown: "Unknown",
                 currentOn: "Power is currently on",
                 currentOff: "Power is currently off",
+                currentUnknown: "Status unknown",
                 updateBtn: "Update Data",
                 updating: "Updating...",
                 donateBtn: "💛 A penny for Victory!",
@@ -310,10 +317,13 @@
                 today: "Dzisiaj",
                 tomorrow: "Jutro",
                 awaitingSchedule: "Oczekuję na harmonogram na jutro",
+                noData: "Dane niedostępne. Spróbuj odświeżyć.",
                 on: "Jest prąd",
                 off: "Brak prądu",
+                unknown: "Nieznane",
                 currentOn: "Teraz jest prąd",
                 currentOff: "Teraz nie ma prądu",
+                currentUnknown: "Status nieznany",
                 updateBtn: "Aktualizuj dane",
                 updating: "Aktualizacja...",
                 donateBtn: "💛 Grosz na Zwycięstwo!",
@@ -327,10 +337,13 @@
                 today: "Heute",
                 tomorrow: "Morgen",
                 awaitingSchedule: "Zeitplan für morgen wird erwartet",
+                noData: "Daten nicht verfügbar. Bitte aktualisieren.",
                 on: "Strom ist da",
                 off: "Kein Strom",
+                unknown: "Unbekannt",
                 currentOn: "Aktuell gibt es Strom",
                 currentOff: "Aktuell kein Strom",
+                currentUnknown: "Status unbekannt",
                 updateBtn: "Daten aktualisieren",
                 updating: "Aktualisierung...",
                 donateBtn: "💛 Ein Cent für den Sieg!",
@@ -344,10 +357,13 @@
                 today: "Aujourd'hui",
                 tomorrow: "Demain",
                 awaitingSchedule: "Calendrier pour demain attendu",
+                noData: "Données indisponibles. Essayez de rafraîchir.",
                 on: "Courant rétabli",
                 off: "Coupure de courant",
+                unknown: "Inconnu",
                 currentOn: "Il y a du courant",
                 currentOff: "Pas de courant actuellement",
+                currentUnknown: "Statut inconnu",
                 updateBtn: "Mettre à jour",
                 updating: "Mise à jour...",
                 donateBtn: "💛 Un centime pour la Victoire!",
@@ -361,10 +377,13 @@
                 today: "Hoy",
                 tomorrow: "Mañana",
                 awaitingSchedule: "Horario para mañana esperado",
+                noData: "Datos no disponibles. Intente actualizar.",
                 on: "Hay luz",
                 off: "Sin luz",
+                unknown: "Desconocido",
                 currentOn: "Ahora hay luz",
                 currentOff: "Ahora no hay luz",
+                currentUnknown: "Estado desconocido",
                 updateBtn: "Actualizar datos",
                 updating: "Actualizando...",
                 donateBtn: "💛 ¡Un centavo para la Victoria!",
@@ -378,10 +397,13 @@
                 today: "Oggi",
                 tomorrow: "Domani",
                 awaitingSchedule: "Orario per domani previsto",
+                noData: "Dati non disponibili. Prova ad aggiornare.",
                 on: "C'è corrente",
                 off: "Manca corrente",
+                unknown: "Sconosciuto",
                 currentOn: "Ora c'è corrente",
                 currentOff: "Ora manca la corrente",
+                currentUnknown: "Stato sconosciuto",
                 updateBtn: "Aggiorna dati",
                 updating: "Aggiornamento...",
                 donateBtn: "💛 Un centesimo per la Vittoria!",
@@ -389,12 +411,19 @@
             }
         };
 
+        const queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"];
+
         let currentLang = localStorage.getItem('selected_lang') || 'uk';
         if (!translations[currentLang]) currentLang = 'uk';
         let currentQueue = localStorage.getItem('selected_queue') || '1.1';
         let currentDay = 'today';
-        let scheduleData = { today: {}, tomorrow: {}, tomorrow_missing: false };
-        const queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"];
+        let scheduleData = { today: {}, tomorrow: {}, tomorrow_missing: true, data_available: false };
+
+        // Тема
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        }
 
         document.getElementById('lang-select').value = currentLang;
 
@@ -412,7 +441,7 @@
 
         async function fetchSchedule(forced = false) {
             const now = Date.now();
-            const lastFetch = localStorage.getItem('last_fetch_time');
+            const lastFetch = parseInt(localStorage.getItem('last_fetch_time') || '0', 10);
             const btn = document.getElementById('update-btn');
 
             if (!forced && lastFetch && (now - lastFetch < 15 * 60 * 1000)) {
@@ -422,11 +451,16 @@
 
             btn.innerText = translations[currentLang].updating;
             try {
-                const response = await fetch('schedule.json?t=' + Date.now());
+                const response = await fetch('schedule.json?t=' + Date.now(), { cache: 'no-store' });
                 if (response.ok) {
-                    scheduleData = await response.json();
-                    localStorage.setItem('sched_data_v3', JSON.stringify(scheduleData));
-                    localStorage.setItem('last_fetch_time', Date.now());
+                    const data = await response.json();
+                    if (data && data.today) {
+                        scheduleData = data;
+                        localStorage.setItem('sched_data_v4', JSON.stringify(scheduleData));
+                        localStorage.setItem('last_fetch_time', String(Date.now()));
+                    } else {
+                        loadFromCache();
+                    }
                 } else {
                     loadFromCache();
                 }
@@ -439,104 +473,8 @@
         }
 
         function loadFromCache() {
-            const cached = localStorage.getItem('sched_data_v3');
+            const cached = localStorage.getItem('sched_data_v4');
             if (cached) {
-                try { scheduleData = JSON.parse(cached); }
-                catch(e) { generateDefaultSchedule(); }
-            } else { generateDefaultSchedule(); }
-            updateContent();
-        }
-
-        function generateDefaultSchedule() {
-            const def = {};
-            queues.forEach(q => def[q] = [{ time: "00:00 - 24:00", status: "on" }]);
-            scheduleData = { today: def, tomorrow: def, tomorrow_missing: false };
-        }
-
-        function updateContent() {
-            const t = translations[currentLang];
-            document.documentElement.lang = currentLang;
-            document.getElementById('slogan-box').innerText = t.slogan;
-            document.getElementById('main-title').innerText = t.mainTitle;
-            document.getElementById('tab-today').innerText = t.today;
-            document.getElementById('tab-tomorrow').innerText = t.tomorrow;
-            document.getElementById('update-btn').innerText = t.updateBtn;
-            document.getElementById('donate-btn').innerText = t.donateBtn;
-            document.getElementById('lookup-link').innerText = t.lookupLink;
-
-            document.getElementById('tab-today').classList.toggle('active', currentDay === 'today');
-            document.getElementById('tab-tomorrow').classList.toggle('active', currentDay === 'tomorrow');
-
-            const targetDate = new Date();
-            if (currentDay === 'tomorrow') targetDate.setDate(targetDate.getDate() + 1);
-
-            document.getElementById('date-display').innerText = targetDate.toLocaleDateString(t.locale, {
-                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-            });
-            document.getElementById('subtitle').innerText = `${t.queuePrefix} ${currentQueue}`;
-
-            const listElement = document.getElementById('schedule-list');
-            listElement.innerHTML = '';
-            const now = new Date();
-            const currentTotalMinutes = now.getHours() * 60 + now.getMinutes();
-            let currentStatus = "on";
-
-            if (currentDay === 'tomorrow' && scheduleData.tomorrow_missing) {
-                const li = document.createElement('li');
-                li.style.justifyContent = 'center';
-                li.innerHTML = `<span class="time-slot" style="color: var(--slogan-color);">${t.awaitingSchedule}</span>`;
-                listElement.appendChild(li);
-                
-                const statusBox = document.getElementById('status-box');
-                statusBox.innerText = t.awaitingSchedule;
-                statusBox.className = 'status-box tomorrow-info';
-            } else {
-                const dayBlock = scheduleData[currentDay] || {};
-                const activeSchedule = dayBlock[currentQueue] || [{ time: "00:00 - 24:00", status: "on" }];
-
-                activeSchedule.forEach(item => {
-                    const li = document.createElement('li');
-                    const [startStr, endStr] = item.time.split(' - ');
-                    const [startHr, startMin] = startStr.split(':').map(Number);
-                    const [endHr, endMin] = endStr.split(':').map(Number);
-                    let startTotal = startHr * 60 + startMin;
-                    let endTotal = endHr * 60 + endMin;
-                    
-                    if (endTotal <= startTotal && endStr !== "00:00") endTotal += 24 * 60;
-                    
-                    if (currentDay === 'today' && currentTotalMinutes >= startTotal && currentTotalMinutes < endTotal) {
-                        currentStatus = item.status;
-                    }
-                    
-                    li.innerHTML = `
-                        <span class="time-slot">${item.time}</span>
-                        <span class="status-slot ${item.status}">${item.status === 'on' ? t.on : t.off}</span>
-                    `;
-                    listElement.appendChild(li);
-                });
-
-                const statusBox = document.getElementById('status-box');
-                if (currentDay === 'tomorrow') {
-                    statusBox.innerText = translations[currentLang].tomorrow;
-                    statusBox.className = 'status-box tomorrow-info';
-                } else {
-                    statusBox.innerText = currentStatus === 'on' ? t.currentOn : t.currentOff;
-                    statusBox.className = `status-box ${currentStatus}`;
-                }
-            }
-            renderQueueButtons();
-        }
-
-        function changeDay(day) { currentDay = day; updateContent(); }
-        function changeLanguage() { currentLang = document.getElementById('lang-select').value; localStorage.setItem('selected_lang', currentLang); updateContent(); }
-        function changeQueue(q) { currentQueue = q; localStorage.setItem('selected_queue', q); updateContent(); }
-        function toggleTheme() {
-            const html = document.documentElement;
-            const currentTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', currentTheme);
-        }
-
-        fetchSchedule(false);
-    </script>
-</body>
-</html>
+                try {
+                    const parsed = JSON.parse(cached);
+                    if (parsed && parsed.today) scheduleData = parsed
