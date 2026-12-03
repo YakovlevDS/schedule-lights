@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -234,12 +233,42 @@
             display: block;
         }
 
-        .slogan {
+        .slogan-container {
             text-align: center;
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text-secondary);
-            margin-top: 24px;
+            margin-top: 28px;
+        }
+
+        .slogan {
+            font-size: 20px;
+            font-weight: 900;
+            background: linear-gradient(90deg, #4ade80, #38bdf8, #f87171, #facc15);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+            animation: glow 3s ease-in-out infinite alternate;
+            display: inline-block;
+        }
+
+        @keyframes glow {
+            from { transform: scale(1); filter: hue-rotate(0deg); }
+            to { transform: scale(1.05); filter: hue-rotate(30deg); }
+        }
+
+        .coffee-btn {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 12px 24px;
+            background: #f59e0b;
+            color: #000;
+            border-radius: 16px;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+            transition: transform 0.2s ease;
+        }
+
+        .coffee-btn:hover {
+            transform: scale(1.05);
         }
     </style>
 </head>
@@ -254,12 +283,10 @@
             <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">🌓</button>
         </div>
 
-        <h1>Запоріжжя - Графік відключень</h1>
+        <h1 id="main-title">Запоріжжя - Графік відключень</h1>
         <h2 id="subtitle">Черга 1.1</h2>
 
-        <div class="queue-grid" id="queue-buttons">
-            <!-- Кнопки генеруються JS -->
-        </div>
+        <div class="queue-grid" id="queue-buttons"></div>
         
         <div class="date-display" id="date-display">Завантаження...</div>
         
@@ -270,40 +297,51 @@
         <div class="action-container">
             <button class="btn-update" id="update-btn" onclick="fetchSchedule(true)">Оновити дані</button>
             <div class="street-lookup">
-                <a href="https://script.google.com/macros/s/AKfycbwFgBo9W8JL_7FqghJ1hDiE-Fyxzs4GZJAq2xhTseOiv5ZnkusMKj0_g9R0DJKko19r/exec" target="_blank">🔍 Знайти чергу за адресою вулиці</a>
+                <a href="search.html" id="search-link">🔍 Знайти чергу за адресою вулиці</a>
             </div>
         </div>
 
-        <div class="slogan" id="slogan-text">Світло переможе! Слава Україні!</div>
+        <div class="slogan-container">
+            <div class="slogan" id="slogan-text">Світло переможе! Слава Україні!</div>
+            <div>
+                <a href="YOUR_MONOBANK_JAR_LINK_HERE" target="_blank" class="coffee-btn" id="coffee-btn">☕ Кава для розробника</a>
+            </div>
+        </div>
     </div>
 
     <script>
         const translations = {
             uk: {
+                mainTitle: "Запоріжжя - Графік відключень",
+                queuePrefix: "Черга",
                 on: "Є світло",
                 off: "Немає світла",
                 currentOn: "Зараз світло є",
                 currentOff: "Зараз світла немає",
                 slogan: "Світло переможе! Слава Україні!",
                 updateBtn: "Оновити дані",
-                updating: "Оновлення..."
+                updating: "Оновлення...",
+                searchLink: "🔍 Знайти чергу за адресою вулиці",
+                coffeeBtn: "☕ Кава для розробника"
             },
             en: {
+                mainTitle: "Zaporizhzhia - Outage Schedule",
+                queuePrefix: "Queue",
                 on: "Power is on",
                 off: "Power is off",
                 currentOn: "Power is currently on",
                 currentOff: "Power is currently off",
                 slogan: "Light will win! Glory to Ukraine!",
                 updateBtn: "Update Data",
-                updating: "Updating..."
+                updating: "Updating...",
+                searchLink: "🔍 Find queue by street address",
+                coffeeBtn: "☕ Coffee for the developer"
             }
         };
 
         let currentLang = 'uk';
         let currentQueue = '1.1';
-        let scheduleData = {
-            "1.1": [{time: "00:00 - 02:00", status: "off"}, {time: "11:30 - 16:30", status: "off"}, {time: "20:30 - 24:00", status: "off"}]
-        };
+        let scheduleData = {};
 
         const queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"];
         
@@ -368,27 +406,29 @@
                 const match = text.match(regex);
                 if (match) {
                     newSchedule[q] = parseIntervals(match[1]);
+                } else {
+                    newSchedule[q] = generateDefaultSchedule();
                 }
             });
 
-            if (Object.keys(newSchedule).length > 0) {
-                scheduleData = newSchedule;
-                localStorage.setItem('sched_data', JSON.stringify(scheduleData));
-            }
+            scheduleData = newSchedule;
+            localStorage.setItem('sched_data', JSON.stringify(scheduleData));
         }
 
         function parseIntervals(intervalsStr) {
-            const slots = intervalsStr.split(',').map(s => s.trim());
-            const activeSlots = [];
             const hoursOff = new Set();
+            const matches = intervalsStr.match(/(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})/g);
             
-            slots.forEach(slot => {
-                const parts = slot.split(' - ').map(t => parseInt(t.split(':')[0]));
-                let start = parts[0];
-                let end = parts[1] === 0 ? 24 : parts[1];
-                for(let i = start; i < end; i++) hoursOff.add(i);
-            });
+            if (matches) {
+                matches.forEach(m => {
+                    const parts = m.split('-').map(t => parseInt(t.trim().split(':')[0]));
+                    let start = parts[0];
+                    let end = parts[1] === 0 ? 24 : parts[1];
+                    for(let i = start; i < end; i++) hoursOff.add(i);
+                });
+            }
 
+            const activeSlots = [];
             for(let i = 0; i < 24; i++) {
                 const timeStr = `${String(i).padStart(2, '0')}:00 - ${String((i+1)%24).padStart(2, '0')}:00`;
                 activeSlots.push({
@@ -399,9 +439,20 @@
             return activeSlots;
         }
 
+        function generateDefaultSchedule() {
+            return Array.from({length: 24}, (_, i) => ({
+                time: `${String(i).padStart(2, '0')}:00 - ${String((i+1)%24).padStart(2, '0')}:00`,
+                status: "on"
+            }));
+        }
+
         function loadFromCache() {
             const cached = localStorage.getItem('sched_data');
-            if (cached) scheduleData = JSON.parse(cached);
+            if (cached) {
+                scheduleData = JSON.parse(cached);
+            } else {
+                queues.forEach(q => scheduleData[q] = generateDefaultSchedule());
+            }
             updateContent();
         }
 
@@ -412,9 +463,13 @@
 
         function updateContent() {
             const t = translations[currentLang];
+            document.getElementById('main-title').innerText = t.mainTitle;
             document.getElementById('date-display').innerText = getFormattedDate();
             document.getElementById('slogan-text').innerText = t.slogan;
-            document.getElementById('subtitle').innerText = `Черга ${currentQueue}`;
+            document.getElementById('subtitle').innerText = `${t.queuePrefix} ${currentQueue}`;
+            document.getElementById('update-btn').innerText = t.updateBtn;
+            document.getElementById('search-link').innerText = t.searchLink;
+            document.getElementById('coffee-btn').innerText = t.coffeeBtn;
 
             const listElement = document.getElementById('schedule-list');
             listElement.innerHTML = '';
@@ -422,11 +477,7 @@
             const currentHour = new Date().getHours();
             let currentStatus = "on";
 
-            const activeSchedule = scheduleData[currentQueue] || [
-                { time: "00:00 - 11:30", status: "on" },
-                { time: "11:30 - 16:30", status: "off" },
-                { time: "16:30 - 24:00", status: "on" }
-            ];
+            const activeSchedule = scheduleData[currentQueue] || generateDefaultSchedule();
 
             activeSchedule.forEach(item => {
                 const li = document.createElement('li');
