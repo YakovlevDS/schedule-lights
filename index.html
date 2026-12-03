@@ -7,7 +7,7 @@
     <style>
         :root {
             --bg-color: #0f172a;
-            --card-bg: rgba(15, 23, 42, 0.82);
+            --card-bg: rgba(15, 23, 42, 0.84);
             --card-border: rgba(255, 255, 255, 0.25);
             --text-main: #ffffff;
             --text-secondary: #e2e8f0;
@@ -18,6 +18,8 @@
             --status-off-bg: #b91c1c;
             --status-off-text: #ffffff;
             --status-off-border: #ef4444;
+            --donate-bg: #eab308;
+            --donate-text: #0f172a;
             --shadow-color: rgba(0, 0, 0, 0.75);
         }
 
@@ -34,6 +36,8 @@
             --status-off-bg: #dc2626;
             --status-off-text: #ffffff;
             --status-off-border: #991b1b;
+            --donate-bg: #f59e0b;
+            --donate-text: #000000;
             --shadow-color: rgba(0, 0, 0, 0.15);
         }
 
@@ -90,6 +94,11 @@
             background: rgba(255, 255, 255, 0.85);
         }
 
+        select option {
+            background: #0f172a;
+            color: #ffffff;
+        }
+
         h1 { text-align: center; margin: 0 0 8px 0; font-size: 28px; font-weight: 900; }
         h2 { text-align: center; color: var(--accent-color); margin: 0 0 20px 0; font-size: 20px; font-weight: 800; }
 
@@ -124,9 +133,19 @@
         .status-slot.off { background: var(--status-off-bg); color: var(--status-off-text); border-color: var(--status-off-border); }
 
         .action-container { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
-        .btn-update { background: var(--accent-color); color: #0f172a; border: none; padding: 16px; font-size: 18px; border-radius: 16px; font-weight: 900; cursor: pointer; }
-        .btn-copy { background: rgba(255, 255, 255, 0.15); color: var(--text-main); border: 2px solid var(--card-border); padding: 16px; font-size: 18px; border-radius: 16px; font-weight: 900; cursor: pointer; }
-        .street-lookup { text-align: center; padding: 16px; background: rgba(0, 0, 0, 0.3); border-radius: 16px; border: 2px solid var(--card-border); }
+        .btn-update {
+            background: var(--accent-color); color: #0f172a; border: none;
+            padding: 16px; font-size: 18px; border-radius: 16px; font-weight: 900; cursor: pointer;
+        }
+        .btn-donate {
+            display: block; text-align: center; text-decoration: none;
+            background: var(--donate-bg); color: var(--donate-text);
+            padding: 16px; font-size: 18px; border-radius: 16px; font-weight: 900;
+        }
+        .street-lookup {
+            text-align: center; padding: 16px; background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px; border: 2px solid var(--card-border);
+        }
         [data-theme="light"] .street-lookup { background: rgba(255, 255, 255, 0.9); }
         .street-lookup a { color: var(--accent-color); text-decoration: none; font-weight: 800; display: block; font-size: 16px; }
     </style>
@@ -136,7 +155,12 @@
         <div class="header-controls">
             <select id="lang-select" onchange="changeLanguage()">
                 <option value="uk">🇺🇦 UA</option>
-                <option value="en">🇺🇸 EN</option>
+                <option value="en">🇬🇧 EN</option>
+                <option value="pl">🇵🇱 PL</option>
+                <option value="de">🇩🇪 DE</option>
+                <option value="fr">🇫🇷 FR</option>
+                <option value="es">🇪🇸 ES</option>
+                <option value="it">🇮🇹 IT</option>
             </select>
             <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">🌓</button>
         </div>
@@ -151,149 +175,21 @@
 
         <div class="action-container">
             <button class="btn-update" id="update-btn" onclick="fetchSchedule(true)">Оновити дані</button>
-            <button class="btn-copy" id="copy-btn" onclick="copySchedule()">📋 Скопіювати графік</button>
+            <a href="https://send.monobank.ua/" target="_blank" class="btn-donate" id="donate-btn">💛 Підтримати проєкт (Донат)</a>
             <div class="street-lookup">
-                <a href="https://svitlo.live/" target="_blank">🌐 Svitlo.live - Графік відключень</a>
+                <a href="https://svitlo.live/" target="_blank" id="lookup-link">🌐 Svitlo.live - Перевірити чергу за адресою</a>
             </div>
         </div>
     </div>
 
     <script>
         const translations = {
-            uk: { mainTitle: "Запоріжжя - Графік відключень", queuePrefix: "Черга", on: "Є світло", off: "Немає світла", currentOn: "Зараз світло є", currentOff: "Зараз світла немає", updateBtn: "Оновити дані", updating: "Оновлення...", copyBtn: "📋 Скопіювати графік", copied: "✅ Скопійовано!" },
-            en: { mainTitle: "Zaporizhzhia - Outage Schedule", queuePrefix: "Queue", on: "Power is on", off: "Power is off", currentOn: "Power is currently on", currentOff: "Power is currently off", updateBtn: "Update Data", updating: "Updating...", copyBtn: "📋 Copy Schedule", copied: "✅ Copied!" }
-        };
-
-        let currentLang = 'uk';
-        let currentQueue = localStorage.getItem('selected_queue') || '1.1';
-        let scheduleData = {};
-        const queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"];
-
-        function renderQueueButtons() {
-            const container = document.getElementById('queue-buttons');
-            container.innerHTML = '';
-            queues.forEach(q => {
-                const btn = document.createElement('button');
-                btn.className = `queue-btn ${q === currentQueue ? 'active' : ''}`;
-                btn.innerText = q;
-                btn.onclick = () => changeQueue(q);
-                container.appendChild(btn);
-            });
-        }
-
-        async function fetchSchedule(forced = false) {
-            const now = Date.now();
-            const lastFetch = localStorage.getItem('last_fetch_time');
-            const btn = document.getElementById('update-btn');
-
-            if (!forced && lastFetch && (now - lastFetch < 15 * 60 * 1000)) {
-                loadFromCache();
-                return;
-            }
-
-            btn.innerText = translations[currentLang].updating;
-            try {
-                const response = await fetch('schedule.json?t=' + Date.now());
-                if (response.ok) {
-                    scheduleData = await response.json();
-                    localStorage.setItem('sched_data', JSON.stringify(scheduleData));
-                    localStorage.setItem('last_fetch_time', Date.now());
-                } else {
-                    loadFromCache();
-                }
-            } catch (err) {
-                console.warn("Помилка завантаження:", err);
-                loadFromCache();
-            }
-            btn.innerText = translations[currentLang].updateBtn;
-            updateContent();
-        }
-
-        function loadFromCache() {
-            const cached = localStorage.getItem('sched_data');
-            if (cached) {
-                scheduleData = JSON.parse(cached);
-            } else {
-                generateDefaultSchedule();
-            }
-            updateContent();
-        }
-
-        function generateDefaultSchedule() {
-            scheduleData = {};
-            queues.forEach(q => scheduleData[q] = [{ time: "00:00 - 24:00", status: "on" }]);
-        }
-
-        function updateContent() {
-            const t = translations[currentLang];
-            document.getElementById('main-title').innerText = t.mainTitle;
-            document.getElementById('copy-btn').innerText = t.copyBtn;
-            document.getElementById('date-display').innerText = new Date().toLocaleDateString(currentLang === 'uk' ? 'uk-UA' : 'en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-            document.getElementById('subtitle').innerText = `${t.queuePrefix} ${currentQueue}`;
-
-            const listElement = document.getElementById('schedule-list');
-            listElement.innerHTML = '';
-            const now = new Date();
-            const currentTotalMinutes = now.getHours() * 60 + now.getMinutes();
-            let currentStatus = "on";
-            const activeSchedule = scheduleData[currentQueue] || [{ time: "00:00 - 24:00", status: "on" }];
-
-            activeSchedule.forEach(item => {
-                const li = document.createElement('li');
-                const [startStr, endStr] = item.time.split(' - ');
-                const [startHr, startMin] = startStr.split(':').map(Number);
-                const [endHr, endMin] = endStr.split(':').map(Number);
-                let startTotal = startHr * 60 + startMin;
-                let endTotal = endHr * 60 + endMin;
-                if (endTotal <= startTotal && endStr !== "00:00") endTotal += 24 * 60;
-                if (currentTotalMinutes >= startTotal && currentTotalMinutes < endTotal) {
-                    currentStatus = item.status;
-                }
-                li.innerHTML = `
-                    <span class="time-slot">${item.time}</span>
-                    <span class="status-slot ${item.status}">${item.status === 'on' ? t.on : t.off}</span>
-                `;
-                listElement.appendChild(li);
-            });
-
-            const statusBox = document.getElementById('status-box');
-            statusBox.innerText = currentStatus === 'on' ? t.currentOn : t.currentOff;
-            statusBox.className = `status-box ${currentStatus}`;
-            renderQueueButtons();
-        }
-
-        function copySchedule() {
-            const t = translations[currentLang];
-            const activeSchedule = scheduleData[currentQueue] || [{ time: "00:00 - 24:00", status: "on" }];
-            let text = `${t.mainTitle} (${t.queuePrefix} ${currentQueue}):\n`;
-            activeSchedule.forEach(item => {
-                text += `${item.time} — ${item.status === 'on' ? '🟢 ' + t.on : '🔴 ' + t.off}\n`;
-            });
-            navigator.clipboard.writeText(text).then(() => {
-                const btn = document.getElementById('copy-btn');
-                btn.innerText = t.copied;
-                setTimeout(() => { btn.innerText = t.copyBtn; }, 2000);
-            });
-        }
-
-        function changeLanguage() {
-            currentLang = document.getElementById('lang-select').value;
-            updateContent();
-        }
-
-        function changeQueue(q) {
-            currentQueue = q;
-            localStorage.setItem('selected_queue', q);
-            updateContent();
-        }
-
-        function toggleTheme() {
-            const html = document.documentElement;
-            const newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', newTheme);
-        }
-
-        fetchSchedule(false);
-    </script>
-</body>
-</html>
+            uk: {
+                locale: 'uk-UA',
+                mainTitle: "Запоріжжя - Графік відключень",
+                queuePrefix: "Черга",
+                on: "Є світло",
+                off: "Немає світла",
+                currentOn: "Зараз світло є",
+                currentOff: "Зараз світла немає",
+                updateBtn: "Онови
