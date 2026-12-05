@@ -308,6 +308,27 @@
             updateContent();
         }
 
+        // Дата за київським часом (GitHub/скрапер рахують дні саме так)
+        function kyivISO(offsetDays = 0) {
+            const d = new Date(Date.now() + offsetDays * 86400000);
+            return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+        }
+
+        // Повертає графік за день або null, якщо дані відсутні/застарілі
+        function getDayData(day) {
+            if (!scheduleData) return null;
+            const dates = scheduleData.dates;
+            if (!dates) return scheduleData[day] || null;   // старий формат без дат
+            const want = kyivISO(day === 'tomorrow' ? 1 : 0);
+            if (dates.today === want) {
+                if (day === 'tomorrow' && scheduleData.tomorrow_missing) return null;
+                return scheduleData[day] || null;
+            }
+            // файл на добу застарів: його "завтра" — це вже наше "сьогодні"
+            if (dates.tomorrow === want && !scheduleData.tomorrow_missing) return scheduleData.tomorrow || null;
+            return null;
+        }
+
         function updateContent() {
             const t = translations[currentLang];
             document.documentElement.lang = currentLang;
@@ -322,11 +343,11 @@
             document.getElementById('tab-today').classList.toggle('active', currentDay === 'today');
             document.getElementById('tab-tomorrow').classList.toggle('active', currentDay === 'tomorrow');
 
-            const targetDate = new Date();
-            if (currentDay === 'tomorrow') targetDate.setDate(targetDate.getDate() + 1);
+            const [ty, tm, td] = kyivISO(currentDay === 'tomorrow' ? 1 : 0).split('-').map(Number);
+            const targetDate = new Date(Date.UTC(ty, tm - 1, td, 12));
 
             document.getElementById('date-display').innerText = targetDate.toLocaleDateString(t.locale, {
-                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'
             });
             document.getElementById('subtitle').innerText = `${t.queuePrefix} ${currentQueue}`;
 
@@ -334,7 +355,8 @@
             const statusBox = document.getElementById('status-box');
             listElement.innerHTML = '';
 
-            if (!scheduleData || !scheduleData[currentDay] || !scheduleData[currentDay][currentQueue]) {
+            const dayData = getDayData(currentDay);
+            if (!dayData || !dayData[currentQueue]) {
                 statusBox.innerText = t.fallbackStatus;
                 statusBox.className = 'status-box fallback';
                 const li = document.createElement('li');
@@ -345,7 +367,7 @@
                 return;
             }
 
-            const activeSchedule = scheduleData[currentDay][currentQueue];
+            const activeSchedule = dayData[currentQueue];
             
             if (activeSchedule.length === 1 && activeSchedule[0].status === "дані оновлюються") {
                 statusBox.innerText = t.fallbackStatus;
@@ -355,8 +377,8 @@
                 li.innerHTML = `<span class="time-slot" style="color: var(--text-secondary); text-shadow: 0 1px 2px rgba(0,0,0,0.5);">${t.fallbackText}</span>`;
                 listElement.appendChild(li);
             } else {
-                const now = new Date();
-                const currentTotalMinutes = now.getHours() * 60 + now.getMinutes();
+                const kp = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kyiv', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+                const currentTotalMinutes = (+kp.find(p => p.type === 'hour').value % 24) * 60 + +kp.find(p => p.type === 'minute').value;
                 let currentStatus = "on";
 
                 activeSchedule.forEach(item => {
