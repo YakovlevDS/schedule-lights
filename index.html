@@ -221,13 +221,13 @@
 
     <script>
         const translations = {
-            uk: { locale: 'uk-UA', slogan: "РУССКІЙ ВОЄННИЙ КОРАБЛЬ, ІДІ… !", mainTitle: "Запоріжжя - Графік відключень", queuePrefix: "Черга", today: "Сьогодні", tomorrow: "Завтра", on: "Є світло", off: "Немає світла", currentOn: "Зараз світло є", currentOff: "Зараз світла немає", updateBtn: "Оновити дані", updating: "Оновлення...", fallbackStatus: "Дані оновлюються", fallbackText: "Інформація тимчасово недоступна", donateBtn: "💛 Копійка на Перемогу!", lookupLink: "🔍 Пошук черги за вулицею" },
-            en: { locale: 'en-GB', slogan: "RUSSIAN WARSHIP, GO F*CK YOURSELF!", mainTitle: "Zaporizhzhia - Outage Schedule", queuePrefix: "Queue", today: "Today", tomorrow: "Tomorrow", on: "Power is on", off: "Power is off", currentOn: "Power is currently on", currentOff: "Power is currently off", updateBtn: "Update Data", updating: "Updating...", fallbackStatus: "Data updating", fallbackText: "Information temporarily unavailable", donateBtn: "💛 A penny for Victory!", lookupLink: "🔍 Street queue search" },
-            pl: { locale: 'pl-PL', slogan: "RUSKI OKRĘCIE WOJENNY, SPIERDALAJ!", mainTitle: "Zaporoże - Harmonogram wyłączeń", queuePrefix: "Kolejka", today: "Dzisiaj", tomorrow: "Jutro", on: "Jest prąd", off: "Brak prądu", currentOn: "Teraz jest prąd", currentOff: "Teraz nie ma prądu", updateBtn: "Aktualizuj dane", updating: "Aktualizacja...", fallbackStatus: "Dane w trakcie aktualizacji", fallbackText: "Informacje chwilowo niedostępne", donateBtn: "💛 Grosz na Zwycięstwo!", lookupLink: "🔍 Wyszukiwanie kolejki po ulicy" },
-            de: { locale: 'de-DE', slogan: "RUSSISCHES KRIEGSSCHIFF, F*CK DICH!", mainTitle: "Saporischschja - Stromausfallplan", queuePrefix: "Gruppe", today: "Heute", tomorrow: "Morgen", on: "Strom ist da", off: "Kein Strom", currentOn: "Aktuell gibt es Strom", currentOff: "Aktuell kein Strom", updateBtn: "Daten aktualisieren", updating: "Aktualisierung...", fallbackStatus: "Daten werden aktualisiert", fallbackText: "Informationen vorübergehend nicht verfügbar", donateBtn: "💛 Ein Cent für den Sieg!", lookupLink: "🔍 Straßensuche nach Gruppe" },
-            fr: { locale: 'fr-FR', slogan: "NAVIRE DE GUERRE RUSSE, VA TE F*UTRE !", mainTitle: "Zaporijjia - Calendrier des coupures", queuePrefix: "File", today: "Aujourd'hui", tomorrow: "Demain", on: "Courant rétabli", off: "Coupure de courant", currentOn: "Il y a du courant", currentOff: "Pas de courant actuellement", updateBtn: "Mettre à jour", updating: "Mise à jour...", fallbackStatus: "Mise à jour des données", fallbackText: "Informations temporairement indisponibles", donateBtn: "💛 Un centime pour la Victoire!", lookupLink: "🔍 Recherche par rue" },
-            es: { locale: 'es-ES', slogan: "¡BUQUE DE GUERRA RUSO, VETE A LA M*ERDA!", mainTitle: "Zaporiyia - Horario de cortes", queuePrefix: "Cola", today: "Hoy", tomorrow: "Mañana", on: "Hay luz", off: "Sin luz", currentOn: "Ahora hay luz", currentOff: "Ahora no hay luz", updateBtn: "Actualizar datos", updating: "Actualizando...", fallbackStatus: "Actualizando datos", fallbackText: "Información temporalmente no disponible", donateBtn: "💛 ¡Un centavo para la Victoria!", lookupLink: "🔍 Buscar cola por calle" },
-            it: { locale: 'it-IT', slogan: "NAVE DA GUERRA RUSSA, VAFF*NCULO!", mainTitle: "Zaporižžja - Orario interruzioni", queuePrefix: "Coda", today: "Oggi", tomorrow: "Domani", on: "C'è corrente", off: "Manca corrente", currentOn: "Ora c'è corrente", currentOff: "Ora manca la corrente", updateBtn: "Aggiorna dati", updating: "Aggiornamento...", fallbackStatus: "Aggiornamento dati", fallbackText: "Informazioni temporaneamente non disponibili", donateBtn: "💛 Un centesimo per la Vittoria!", lookupLink: "🔍 Cerca coda per via" }
+            uk: { locale: 'uk-UA', slogan: "РУССКІЙ ВОЄННИЙ КОРАБЛЬ, ІДІ… !", mainTitle: "Запоріжжя - Графік відключень", queuePrefix: "Черга", today: "Сьогодні", tomorrow: "Завтра", on: "Є світло", off: "Немає світла", currentOn: "Зараз світло є", currentOff: "Зараз світла немає", updateBtn: "Оновити дані", updating: "Оновлення...", fallbackStatus: "дані оновлюються", fallbackText: "дані оновлюються", donateBtn: "💛 Копійка на Перемогу!", lookupLink: "🔍 Пошук черги за вулицею" },
+            en: { locale: 'en-GB', slogan: "RUSSIAN WARSHIP, GO F*CK YOURSELF!", mainTitle: "Zaporizhzhia - Outage Schedule", queuePrefix: "Queue", today: "Today", tomorrow: "Tomorrow", on: "Power is on", off: "Power is off", currentOn: "Power is currently on", currentOff: "Power is currently off", updateBtn: "Update Data", updating: "Updating...", fallbackStatus: "Data updating", fallbackText: "Data updating", donateBtn: "💛 A penny for Victory!", lookupLink: "🔍 Street queue search" },
+            pl: { locale: 'pl-PL', slogan: "RUSKI OKRĘCIE WOJENNY, SPIERDALAJ!", mainTitle: "Zaporoże - Harmonogram wyłączeń", queuePrefix: "Kolejka", today: "Dzisiaj", tomorrow: "Jutro", on: "Jest prąd", off: "Brak prądu", currentOn: "Teraz jest prąd", currentOff: "Teraz nie ma prądu", updateBtn: "Aktualizuj dane", updating: "Aktualizacja...", fallbackStatus: "Dane w trakcie aktualizacji", fallbackText: "Dane w trakcie aktualizacji", donateBtn: "💛 Grosz na Zwycięstwo!", lookupLink: "🔍 Wyszukiwanie kolejki po ulicy" },
+            de: { locale: 'de-DE', slogan: "RUSSISCHES KRIEGSSCHIFF, F*CK DICH!", mainTitle: "Saporischschja - Stromausfallplan", queuePrefix: "Gruppe", today: "Heute", tomorrow: "Morgen", on: "Strom ist da", off: "Kein Strom", currentOn: "Aktuell gibt es Strom", currentOff: "Aktuell kein Strom", updateBtn: "Daten aktualisieren", updating: "Aktualisierung...", fallbackStatus: "Daten werden aktualisiert", fallbackText: "Daten werden aktualisiert", donateBtn: "💛 Ein Cent für den Sieg!", lookupLink: "🔍 Straßensuche nach Gruppe" },
+            fr: { locale: 'fr-FR', slogan: "NAVIRE DE GUERRE RUSSE, VA TE F*UTRE !", mainTitle: "Zaporijjia - Calendrier des coupures", queuePrefix: "File", today: "Aujourd'hui", tomorrow: "Demain", on: "Courant rétabli", off: "Coupure de courant", currentOn: "Il y a du courant", currentOff: "Pas de courant actuellement", updateBtn: "Mettre à jour", updating: "Mise à jour...", fallbackStatus: "Mise à jour des données", fallbackText: "Mise à jour des données", donateBtn: "💛 Un centime pour la Victoire!", lookupLink: "🔍 Recherche par rue" },
+            es: { locale: 'es-ES', slogan: "¡BUQUE DE GUERRA RUSO, VETE A LA M*ERDA!", mainTitle: "Zaporiyia - Horario de cortes", queuePrefix: "Cola", today: "Hoy", tomorrow: "Mañana", on: "Hay luz", off: "Sin luz", currentOn: "Ahora hay luz", currentOff: "Ahora no hay luz", updateBtn: "Actualizar datos", updating: "Actualizando...", fallbackStatus: "Actualizando datos", fallbackText: "Actualizando datos", donateBtn: "💛 ¡Un centavo para la Victoria!", lookupLink: "🔍 Buscar cola por calle" },
+            it: { locale: 'it-IT', slogan: "NAVE DA GUERRA RUSSA, VAFF*NCULO!", mainTitle: "Zaporižžja - Orario interruzioni", queuePrefix: "Coda", today: "Oggi", tomorrow: "Domani", on: "C'è corrente", off: "Manca corrente", currentOn: "Ora c'è corrente", currentOff: "Ora manca la corrente", updateBtn: "Aggiorna dati", updating: "Aggiornamento...", fallbackStatus: "Aggiornamento dati", fallbackText: "Aggiornamento dati", donateBtn: "💛 Un centesimo per la Vittoria!", lookupLink: "🔍 Cerca coda per via" }
         };
 
         let currentLang = localStorage.getItem('selected_lang') || 'uk';
@@ -346,18 +346,19 @@
             }
 
             const activeSchedule = scheduleData[currentDay][currentQueue];
-            const now = new Date();
-            const currentTotalMinutes = now.getHours() * 60 + now.getMinutes();
-            let currentStatus = "on";
-
-            if (currentDay === 'tomorrow' && scheduleData.tomorrow_missing) {
+            
+            if (activeSchedule.length === 1 && activeSchedule[0].status === "дані оновлюються") {
                 statusBox.innerText = t.fallbackStatus;
                 statusBox.className = 'status-box fallback';
                 const li = document.createElement('li');
                 li.style.justifyContent = 'center';
-                li.innerHTML = `<span class="time-slot" style="color: var(--slogan-color); text-shadow: 0 1px 2px rgba(0,0,0,0.5);">${t.fallbackText}</span>`;
+                li.innerHTML = `<span class="time-slot" style="color: var(--text-secondary); text-shadow: 0 1px 2px rgba(0,0,0,0.5);">${t.fallbackText}</span>`;
                 listElement.appendChild(li);
             } else {
+                const now = new Date();
+                const currentTotalMinutes = now.getHours() * 60 + now.getMinutes();
+                let currentStatus = "on";
+
                 activeSchedule.forEach(item => {
                     const li = document.createElement('li');
                     li.innerHTML = `
