@@ -1,4 +1,10 @@
-<style>
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Графік вимкнень світла</title>
+    <style>
         :root {
             --bg-color: #0f172a;
             --card-bg: rgba(15, 23, 42, 0.15);
@@ -6,273 +12,105 @@
             --text-main: #ffffff;
             --text-secondary: #f1f5f9;
             --accent-color: #38bdf8;
-            --slogan-color: #fde047;
-            --slogan-glow: rgba(250, 204, 21, 0.9);
             --status-on-bg: rgba(5, 150, 105, 0.35);
             --status-on-text: #ffffff;
-            --status-on-border: rgba(16, 185, 129, 0.6);
             --status-off-bg: rgba(225, 29, 72, 0.35);
             --status-off-text: #ffffff;
-            --status-off-border: rgba(244, 63, 94, 0.6);
-            --donate-bg: rgba(30, 41, 59, 0.4);
-            --donate-border: rgba(234, 179, 8, 0.6);
-            --donate-text: #fde047;
-            --shadow-color: rgba(0, 0, 0, 0.7);
         }
-
-        [data-theme="light"] {
-            --bg-color: #f8fafc;
-            --card-bg: rgba(255, 255, 255, 0.2);
-            --card-border: rgba(15, 23, 42, 0.12);
-            --text-main: #000000;
-            --text-secondary: #334155;
-            --accent-color: #0284c7;
-            --slogan-color: #991b1b;
-            --slogan-glow: rgba(220, 38, 38, 0.4);
-            --status-on-bg: rgba(16, 185, 129, 0.45);
-            --status-on-text: #ffffff;
-            --status-on-border: rgba(5, 96, 105, 0.6);
-            --status-off-bg: rgba(244, 63, 94, 0.45);
-            --status-off-text: #ffffff;
-            --status-off-border: rgba(225, 29, 72, 0.6);
-            --donate-bg: rgba(255, 255, 255, 0.4);
-            --donate-border: rgba(217, 119, 6, 0.6);
-            --donate-text: #b45309;
-            --shadow-color: rgba(0, 0, 0, 0.08);
-        }
-
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background-color: var(--bg-color);
+            font-family: 'Inter', system-ui, sans-serif;
+            margin: 0; padding: 20px; display: flex; justify-content: center;
+            align-items: center; min-height: 100vh; background-color: var(--bg-color);
             background-image: linear-gradient(rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.35)), url('bg.webp');
-            background-size: cover;
-            background-position: center 20%;
-            background-attachment: fixed;
-            color: var(--text-main);
-            overflow-x: hidden;
+            background-size: cover; color: var(--text-main);
         }
-
-        [data-theme="light"] body {
-            background-image: linear-gradient(rgba(240, 244, 248, 0.3), rgba(240, 244, 248, 0.3)), url('bg.webp');
-        }
-
         .container {
-            width: 100%;
-            max-width: 500px;
-            background: var(--card-bg);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            padding: 28px;
-            border-radius: 32px;
-            border: 1px solid var(--card-border);
-            box-shadow: 0 20px 50px var(--shadow-color), inset 0 0 15px rgba(255,255,255,0.05);
-            animation: floatCard 6s ease-in-out infinite alternate;
-            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            width: 100%; max-width: 500px; background: var(--card-bg);
+            backdrop-filter: blur(18px); padding: 28px; border-radius: 32px;
+            border: 1px solid var(--card-border); text-align: center;
         }
-
-        .container:hover {
-            transform: translateY(-5px) scale(1.01);
-            box-shadow: 0 30px 60px var(--shadow-color), 0 0 30px rgba(56, 189, 248, 0.2);
-            border-color: var(--accent-color);
-        }
-
-        @keyframes floatCard {
-            0% { transform: translateY(0px) rotate(0deg); }
-            100% { transform: translateY(-6px) rotate(0.5deg); }
-        }
-
-        .header-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            gap: 8px;
-        }
-
-        select, button {
-            padding: 10px 16px;
-            border-radius: 18px;
-            border: 1px solid var(--card-border);
-            background: rgba(0, 0, 0, 0.2);
-            color: var(--text-main);
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        [data-theme="light"] select, [data-theme="light"] button {
-            background: rgba(255, 255, 255, 0.35);
-        }
-
-        select:hover, button:hover {
-            border-color: var(--accent-color);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        }
-
-        button:active {
-            transform: translateY(1px);
-        }
-
-        select option {
-            background: #0f172a;
-            color: #ffffff;
-        }
-
-        .slogan-box {
-            text-align: center;
-            margin: 0 0 20px 0;
-            padding: 14px 16px;
-            border-radius: 22px;
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid var(--card-border);
-            color: var(--slogan-color);
-            font-size: 16px;
-            font-weight: 900;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            box-shadow: 0 0 20px var(--slogan-glow);
-            animation: pulseGlow 3s infinite alternate;
-            transition: transform 0.3s ease;
-        }
-
-        .slogan-box:hover {
-            transform: scale(1.03);
-        }
-
-        @keyframes pulseGlow {
-            0% { box-shadow: 0 0 15px rgba(250, 204, 21, 0.4); }
-            100% { box-shadow: 0 0 30px var(--slogan-glow); }
-        }
-
-        h1 { text-align: center; margin: 0 0 6px 0; font-size: 28px; font-weight: 900; text-shadow: 0 2px 4px rgba(0,0,0,0.6); }
-        h2 { text-align: center; color: var(--accent-color); margin: 0 0 16px 0; font-size: 18px; font-weight: 800; transition: color 0.3s ease; }
-
-        .day-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-        .day-btn {
-            padding: 14px; border-radius: 18px; background: rgba(0, 0, 0, 0.25);
-            border: 1px solid var(--card-border); color: var(--text-main);
-            font-weight: 800; font-size: 15px; cursor: pointer; transition: all 0.3s ease;
-        }
-        [data-theme="light"] .day-btn { background: rgba(255, 255, 255, 0.35); }
-        .day-btn.active {
-            background: var(--accent-color); color: #0f172a; border-color: var(--accent-color);
-            box-shadow: 0 0 20px var(--accent-color);
-            transform: translateY(-2px);
-        }
-        .day-btn:hover:not(.active) {
-            border-color: var(--accent-color);
-            background: rgba(0, 0, 0, 0.35);
-        }
-
-        .queue-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
-        .queue-btn {
-            padding: 14px 8px; text-align: center; background: rgba(0, 0, 0, 0.25);
-            border: 1px solid var(--card-border); border-radius: 16px;
-            color: var(--text-main); font-weight: 800; cursor: pointer; transition: all 0.3s ease;
-        }
-        [data-theme="light"] .queue-btn { background: rgba(255, 255, 255, 0.35); }
-        .queue-btn.active {
-            background: var(--accent-color); color: #0f172a; border-color: var(--accent-color);
-            box-shadow: 0 0 15px var(--accent-color);
-            transform: translateY(-2px);
-        }
-        .queue-btn:hover:not(.active) {
-            border-color: var(--accent-color);
-            background: rgba(0, 0, 0, 0.35);
-        }
-
-        .date-display { text-align: center; font-size: 16px; color: var(--text-secondary); margin-bottom: 12px; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
-
         .status-box {
-            text-align: center; font-size: 24px; font-weight: 900; margin-bottom: 20px;
-            padding: 24px; border-radius: 24px; border: 1px solid transparent;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            animation: statusPulse 2s infinite alternate;
-            transition: all 0.4s ease;
+            font-size: 24px; font-weight: 900; margin: 20px 0; padding: 24px;
+            border-radius: 24px; border: 1px solid transparent;
         }
-        @keyframes statusPulse {
-            0% { transform: scale(1); filter: brightness(1); }
-            100% { transform: scale(1.02); filter: brightness(1.08); }
-        }
-        .status-box.on { background: var(--status-on-bg); color: var(--status-on-text); border-color: var(--status-on-border); text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
-        .status-box.off { background: var(--status-off-bg); color: var(--status-off-text); border-color: var(--status-off-border); text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
-        .status-box.tomorrow-info { background: rgba(56, 189, 248, 0.4); color: var(--text-main); border-color: var(--accent-color); font-size: 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.5); animation: none; }
-
-        .schedule { list-style: none; padding: 0; margin: 0; }
+        .status-box.on { background: var(--status-on-bg); color: var(--status-on-text); }
+        .status-box.off { background: var(--status-off-bg); color: var(--status-off-text); }
+        .schedule { list-style: none; padding: 0; }
         .schedule li {
-            padding: 18px 20px; display: flex; justify-content: space-between; align-items: center;
-            background: rgba(0, 0, 0, 0.25); margin-bottom: 12px; border-radius: 20px; border: 1px solid var(--card-border);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            transition: transform 0.2s ease, background-color 0.3s ease;
-        }
-        .schedule li:hover {
-            transform: translateX(5px);
-            background: rgba(0, 0, 0, 0.35);
-            border-color: var(--accent-color);
-        }
-        [data-theme="light"] .schedule li { background: rgba(255, 255, 255, 0.35); }
-
-        .time-slot { font-weight: 800; font-size: 16px; color: var(--text-main); text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
-        .status-slot { font-weight: 900; padding: 8px 16px; border-radius: 14px; font-size: 14px; border: 1px solid transparent; transition: transform 0.2s ease; }
-        .status-slot:hover { transform: scale(1.05); }
-        .status-slot.on { background: var(--status-on-bg); color: var(--status-on-text); border-color: var(--status-on-border); }
-        .status-slot.off { background: var(--status-off-bg); color: var(--status-off-text); border-color: var(--status-off-border); }
-
-        .action-container { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
-        .btn-update {
-            background: var(--accent-color); color: #0f172a; border: none;
-            padding: 18px; font-size: 18px; border-radius: 20px; font-weight: 900; cursor: pointer;
-            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            position: relative;
-            overflow: hidden;
-        }
-        .btn-update:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 15px 35px rgba(56, 189, 248, 0.6);
-        }
-        .btn-update:active { transform: translateY(1px); }
-
-        .btn-donate {
-            display: block; text-align: center; text-decoration: none;
-            background: var(--donate-bg); color: var(--donate-text);
-            padding: 20px; font-size: 18px; border-radius: 20px; font-weight: 900;
-            border: 2px solid var(--donate-border);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            animation: goldPulse 2.5s infinite alternate;
-        }
-        @keyframes goldPulse {
-            0% { border-color: var(--donate-border); box-shadow: 0 5px 15px rgba(234, 179, 8, 0.3); }
-            50% { border-color: #ffffff; box-shadow: 0 15px 35px rgba(234, 179, 8, 0.7); }
-            100% { border-color: var(--donate-border); box-shadow: 0 5px 15px rgba(234, 179, 8, 0.3); }
-        }
-        .btn-donate:hover {
-            transform: translateY(-3px) scale(1.02);
-            filter: brightness(1.2);
-        }
-        .btn-donate:active { transform: translateY(1px); }
-
-        .street-lookup {
-            text-align: center; padding: 16px; background: rgba(0, 0, 0, 0.25);
+            padding: 18px 20px; display: flex; justify-content: space-between;
+            align-items: center; background: rgba(0, 0, 0, 0.25); margin-bottom: 12px;
             border-radius: 20px; border: 1px solid var(--card-border);
-            transition: all 0.3s ease;
         }
-        .street-lookup:hover {
-            transform: translateY(-2px);
-            background: rgba(0, 0, 0, 0.35);
-            border-color: var(--accent-color);
+        .status-slot { font-weight: 900; padding: 8px 16px; border-radius: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Графік вимкнень</h1>
+    <div id="date-display" class="date-display">Завантаження...</div>
+    <div id="main-status" class="status-box off">Визначення статусу...</div>
+    
+    <ul id="schedule-list" class="schedule">
+        <!-- Динамічний список черг -->
+    </ul>
+</div>
+
+<script>
+async function loadSchedule() {
+    const listElement = document.getElementById('schedule-list');
+    const mainStatus = document.getElementById('main-status');
+    const dateDisplay = document.getElementById('date-display');
+    
+    try {
+        const response = await fetch('schedule.json?t=' + new Date().getTime());
+        if (!response.ok) throw new Error('Network response was not ok');
+        const data = await response.json();
+
+        if (!data || Object.keys(data).length === 0) {
+            renderFallback(listElement, mainStatus, dateDisplay);
+            return;
         }
-        [data-theme="light"] .street-lookup { background: rgba(255, 255, 255, 0.35); }
-        .street-lookup a { color: var(--accent-color); text-decoration: none; font-weight: 800; display: block; font-size: 15px; text-shadow: 0 1px 3px rgba(0,0,0,0.6); transition: color 0.3s ease; }
-        .street-lookup:hover a { color: #fdfbf7; }
-</style>
+
+        renderSchedule(data, listElement, mainStatus, dateDisplay);
+    } catch (error) {
+        console.error('Error loading schedule:', error);
+        renderFallback(listElement, mainStatus, dateDisplay);
+    }
+}
+
+function renderFallback(listEl, statusEl, dateEl) {
+    dateEl.innerText = "Дані оновлюються";
+    mainStatus.innerText = "Дані оновлюються";
+    mainStatus.className = "status-box off";
+    listEl.innerHTML = '';
+}
+
+function renderSchedule(data, listEl, statusEl, dateEl) {
+    dateEl.innerText = "Актуальний графік";
+    // Логіка відображення для першої черги/сьогоднішніх даних
+    const todayData = data.today || {};
+    listEl.innerHTML = '';
+    
+    let currentStatus = "off";
+    for (const [queue, slots] of Object.entries(todayData)) {
+        const li = document.createElement('li');
+        const statusText = slots[0]?.status === 'on' ? 'Увімкнено' : 'Вимкнено';
+        const statusClass = slots[0]?.status === 'on' ? 'on' : 'off';
+        
+        li.innerHTML = `
+            <span class="time-slot">Черга ${queue}</span>
+            <span class="status-slot ${statusClass}">${statusText}</span>
+        `;
+        listEl.appendChild(li);
+        if (queue === "1.1") currentStatus = slots[0]?.status || "off";
+    }
+    
+    mainStatus.innerText = currentStatus === 'on' ? 'Світло є' : 'Світла немає';
+    mainStatus.className = `status-box ${currentStatus}`;
+}
+
+loadSchedule();
+</script>
+</body>
+</html>
