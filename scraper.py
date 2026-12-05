@@ -229,9 +229,14 @@ def load_previous():
 
 
 def blocks_to_days(blocks):
-    """Блоки -> {date: queues}; при дублях дат побеждает первый блок."""
+    """Блоки -> {date: queues}; при дублях дат побеждает первый блок.
+    Неполный блок (меньше 12 очередей) пропускаем: иначе недостающие очереди
+    превратились бы в ложное "свет есть весь день"."""
     days = {}
     for b in blocks:
+        if len(b["queues"]) < len(QUEUES):
+            print(f"[parse] блок {b['date']} неполный ({len(b['queues'])}/12), пропускаю")
+            continue
         if b["date"] and b["date"] not in days:
             days[b["date"]] = full_queues(b["queues"])
     return days
@@ -339,6 +344,8 @@ def source_telegram(today):
     days = {}
     for post_day, text in reversed(posts):          # новые сообщения важнее старых
         for b in parse_blocks(text, today):
+            if len(b["queues"]) < len(QUEUES):      # неполный пост — не берём
+                continue
             d = b["date"] or post_day               # нет даты в тексте — день публикации
             if d and d not in days:
                 days[d] = full_queues(b["queues"])
@@ -374,14 +381,17 @@ def build(now=None, sources=None):
         if d in found:
             continue
         for key in ("today", "tomorrow"):
-            if prev_dates.get(key) == str(d) and prev.get(key):
-                found[d] = (prev[key], "previous")
-                break
+            if prev_dates.get(key) != str(d) or not prev.get(key):
+                continue
+            if key == "tomorrow" and prev.get("tomorrow_missing"):
+                continue                    # там була заглушка, а не справжній графік
+            found[d] = (prev[key], "previous")
+            break
 
     if today not in found and tomorrow not in found:
         return None
 
-    pick = lambda d: found[d][0] if d in found else full_queues({})
+    pick = lambda d: found[d][0] if d in found else None
     print("[build] итог:", {str(d): found[d][1] for d in found})
     return {
         "today": pick(today),
