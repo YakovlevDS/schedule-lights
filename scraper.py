@@ -13,12 +13,13 @@ def parse_schedule():
     try:
         response = requests.get(url, headers=headers, timeout=15)
         response.raise_for_status()
+        text = response.text
     except Exception as e:
         print(f"Помилка з'єднання: {e}")
         return
 
-    soup = BeautifulSoup(response.text, 'html.parser')
-    text = soup.get_text(separator=' ')
+    soup = BeautifulSoup(text, 'html.parser')
+    clean_text = soup.get_text(separator=' ')
 
     current_day = datetime.now().strftime("%-d") 
     months = {
@@ -28,29 +29,34 @@ def parse_schedule():
     }
     current_month = months[datetime.now().month]
 
-    pattern = re.compile(rf"{current_day}\s+{current_month}.*?ГПВ.*?(?:Години відсутності.*?Черги|Години відсутності.*?1\.1:)(.*?)(?=\n\s*\n|\Z)", re.S | re.I)
-    match = pattern.search(text)
+    pattern = re.compile(rf"{current_day}\s+{current_month}.*?Години відсутності.*?Черги.*?(?=\Z)", re.S | re.I)
+    match = pattern.search(clean_text)
 
-    schedule = {}
     queues = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]
+    schedule = {}
 
     if match:
-        block = match.group(1)
+        block = match.group(0)
         for q in queues:
-            q_pattern = re.compile(rf"{re.escape(q)}:\s*([\d\s,:–-]+)")
+            q_pattern = re.compile(rf"{re.escape(q)}[:\s]+([\d\s,:–-]+(?:(?=\d\.\d:)|$))", re.S | re.I)
             q_match = q_pattern.search(block)
             slots = []
             if q_match:
-                ranges = q_match.group(1).replace('–', '-').split(',')
+                slots_str = q_match.group(1).replace('–', '-')
+                ranges = [r.strip() for r in slots_str.split(',') if r.strip()]
                 for r in ranges:
                     if '-' in r:
-                        parts = r.strip().split('-')
-                        slots.append({"time": f"{parts[0].strip()} - {parts[1].strip()}", "status": "off"})
-            schedule[q] = slots if slots else [{"time": "00:00 - 24:00", "status": "on"}]
+                        parts = r.split('-')
+                        if len(parts) == 2:
+                            slots.append({
+                                "time": f"{parts[0].strip()} - {parts[1].strip()}",
+                                "status": "off"
+                            })
+            schedule[q] = slots if len(slots) > 0 else [{"time": "дані оновлюються", "status": "дані оновлюються"}]
     else:
-        print("Не вдалося знайти блок з датою, встановлено значення за замовчуванням.")
+        print("Блок розкладу не знайдено.")
         for q in queues:
-            schedule[q] = [{"time": "00:00 - 24:00", "status": "on"}]
+            schedule[q] = [{"time": "дані оновлюються", "status": "дані оновлюються"}]
 
     output = {
         "today": schedule,
