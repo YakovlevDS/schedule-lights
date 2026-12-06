@@ -104,19 +104,46 @@ def pick_year(day, month, year_str, today):
     return best.year if best else today.year
 
 
-def find_date(window, today):
-    """Последняя дата, упомянутая в тексте перед блоком очередей."""
-    found = None
+# Дата, которая относится к времени публикации/обновления, а не к самому графику:
+# "оновлено 06.12", "станом на 06.12", "опубліковано 06.12"
+STAMP_BEFORE_RE = re.compile(
+    r"(оновлен\w*|станом\s+на|опубліковано|змін\w*|актуальн\w*|від)\s*[:\-]?\s*(?:о\s+\d{1,2}:\d{2}\s*)?$",
+    re.IGNORECASE,
+)
+# Относительные указания: "на завтра", "на сьогодні"
+RELATIVE_RE = re.compile(r"(?<!\w)на\s+(завтра|сьогодні)(?!\w)", re.IGNORECASE)
+
+
+def find_date(window, today, base=None):
+    """Дата, на которую составлен график, из текста перед блоком очередей.
+
+    Приоритет: дата графика ("на 7 грудня", "на завтра") важнее даты обновления
+    ("оновлено 06.12") — раньше брали просто последнюю дату, из-за чего пост
+    с графиком на завтра получал сегодняшнюю дату и терялся.
+    base — день публикации поста (для "на завтра"); по умолчанию today.
+    """
+    base = base or today
+    targets, stamps = [], []          # (позиция, дата)
     for m in DATE_RE.finditer(window):
         try:
             if m.group(2):
                 day, month, ys = int(m.group(1)), MONTHS[m.group(2).lower()], m.group(3)
             else:
                 day, month, ys = int(m.group(4)), int(m.group(5)), m.group(6)
-            found = date(pick_year(day, month, ys, today), month, day)
+            d = date(pick_year(day, month, ys, today), month, day)
         except (ValueError, KeyError):
             continue
-    return found
+        tail = window[max(0, m.start() - 40):m.start()]
+        (stamps if STAMP_BEFORE_RE.search(tail) else targets).append((m.start(), d))
+    for m in RELATIVE_RE.finditer(window):
+        d = base + timedelta(days=1) if m.group(1).lower() == "завтра" else base
+        targets.append((m.start(), d))
+
+    if targets:
+        return max(targets)[1]        # последнее по тексту указание на дату графика
+    if stamps:
+        return max(stamps)[1]         # хоть что-то, если других дат нет
+    return None
 
 
 def to_min(h, m):
@@ -169,7 +196,7 @@ def intervals_from_off(off):
     return result
 
 
-def parse_blocks(flat_text, today):
+def parse_blocks(flat_text, today, base=None):
     """Находит все блоки '1.1 ... 6.2' и определяет дату каждого."""
     labels = list(LABEL_RE.finditer(flat_text))
 
@@ -198,7 +225,7 @@ def parse_blocks(flat_text, today):
                 seg = seg[:t.start()]
             queues[m.group(1)] = extract_intervals(seg[:400])
         window = flat_text[max(prev_end, g[0].start() - 600):g[0].start()]
-        blocks.append({"date": find_date(window, today), "queues": queues})
+        blocks.append({"date": find_date(window, today, base), "queues": queues})
         prev_end = g[-1].end()
     return blocks
 
@@ -343,7 +370,7 @@ def source_telegram(today):
 
     days = {}
     for post_day, text in reversed(posts):          # новые сообщения важнее старых
-        for b in parse_blocks(text, today):
+        for b in parse_blocks(text, today, base=post_day):
             if len(b["queues"]) < len(QUEUES):      # неполный пост — не берём
                 continue
             d = b["date"] or post_day               # нет даты в тексте — день публикации
