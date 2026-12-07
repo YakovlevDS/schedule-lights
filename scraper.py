@@ -307,6 +307,8 @@ def parse_json_source(payload):
 
 
 def source_json(today):
+    tomorrow = today + timedelta(days=1)
+    merged = {}
     for url in JSON_SOURCES:
         txt = fetch(url, retries=2)
         if not txt:
@@ -317,10 +319,12 @@ def source_json(today):
             print(f"[json] {url}: не разобрать: {e}")
             continue
         print(f"[json] {url}: даты {sorted(str(d) for d in days)}")
-        if any(d >= today for d in days):   # устаревший файл не берём
-            return days
-        print("[json] файл устарел, пробую следующий источник")
-    return {}
+        for d, q in days.items():
+            if d >= today and d not in merged:
+                merged[d] = q
+        if today in merged and tomorrow in merged:
+            break
+    return merged
 
 
 # ───────────────────────── источник 2: сайт zoe.com.ua ─────────────────────────
