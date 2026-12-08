@@ -1,0 +1,146 @@
+diff --git a/.github/workflows/update-schedule.yml b/.github/workflows/update-schedule.yml
+index c48d76b..1533ce7 100644
+--- a/.github/workflows/update-schedule.yml
++++ b/.github/workflows/update-schedule.yml
+@@ -2,7 +2,8 @@ name: Update Outage Schedule
+ 
+ on:
+   schedule:
+-    - cron: '*/30 * * * *'   # каждые 30 минут (GitHub может запускать с задержкой)
++    # минуты 7/22/37/52, а не 0/30: на «круглых» минутах GitHub чаще пропускает запуски
++    - cron: '7,22,37,52 * * * *'
+   workflow_dispatch:         # ручной запуск из вкладки Actions
+ 
+ permissions:
+diff --git a/index.html b/index.html
+index 2841b5a..7b0a61f 100644
+--- a/index.html
++++ b/index.html
+@@ -342,12 +342,100 @@
+             });
+         }
+ 
++
++        // ── Живі дані напряму з джерел (cron на GitHub спрацьовує рідко, графік на завтра з'являється ввечері) ──
++        const LIVE_SOURCES = [
++            'https://raw.githubusercontent.com/milkmann/gpv-zoe-zaporizhzhia/main/data/Zaporizhzhiaoblenergo.json',
++            'https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Zaporizhzhiaoblenergo.json'
++        ];
++        const LIVE_QUEUES = ['1.1','1.2','2.1','2.2','3.1','3.2','4.1','4.2','5.1','5.2','6.1','6.2'];
++        const LIVE_CELL_OFF = { no: [0, 60], maybe: [0, 60], first: [0, 30], mfirst: [0, 30], second: [30, 60], msecond: [30, 60] };
++
++        function liveFmt(m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
++
++        function liveIntervals(off) {
++            if (!off.length) return [{ time: '00:00 - 24:00', status: 'on' }];
++            off.sort((a, b) => a[0] - b[0]);
++            const merged = [off[0].slice()];
++            for (const [s, e] of off.slice(1)) {
++                const last = merged[merged.length - 1];
++                if (s <= last[1]) last[1] = Math.max(last[1], e); else merged.push([s, e]);
++            }
++            const res = []; let cur = 0;
++            for (const [s, e] of merged) {
++                if (s > cur) res.push({ time: liveFmt(cur) + ' - ' + liveFmt(s), status: 'on' });
++                res.push({ time: liveFmt(s) + ' - ' + liveFmt(e), status: 'off' });
++                cur = e;
++            }
++            if (cur < 1440) res.push({ time: liveFmt(cur) + ' - 24:00', status: 'on' });
++            return res;
++        }
++
++        function parseLive(payload) {
++            const days = {};
++            const data = (payload && payload.fact && payload.fact.data) || {};
++            for (const ts of Object.keys(data)) {
++                const iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Number(ts) * 1000));
++                const groups = data[ts];
++                const queues = {}; let found = 0;
++                for (const q of LIVE_QUEUES) {
++                    const cells = groups['GPV' + q];
++                    if (cells) found++;
++                    const off = [];
++                    for (const [h, v] of Object.entries(cells || {})) {
++                        const hour = parseInt(h, 10);
++                        const r = LIVE_CELL_OFF[String(v).toLowerCase()];
++                        if (isNaN(hour) || !r) continue;
++                        off.push([(hour - 1) * 60 + r[0], (hour - 1) * 60 + r[1]]);
++                    }
++                    queues[q] = cells ? liveIntervals(off) : [{ time: '00:00 - 24:00', status: 'on' }];
++                }
++                if (found >= 6) days[iso] = queues;
++            }
++            return days;
++        }
++
++        async function fetchLive() {
++            for (const url of LIVE_SOURCES) {
++                try {
++                    const r = await fetch(url + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
++                    if (!r.ok) continue;
++                    const days = parseLive(await r.json());
++                    if (Object.keys(days).length) return days;
++                } catch (e) { console.warn('live source:', e); }
++            }
++            return null;
++        }
++
++        // Доповнює дані з schedule.json, якщо там немає «завтра» або файл застарів
++        async function fillFromLive(data) {
++            const wantT = kyivISO(0), wantTm = kyivISO(1);
++            const fresh = data && data.dates && data.dates.today === wantT;
++            if (fresh && data.tomorrow && !data.tomorrow_missing) return data;
++            const live = await fetchLive();
++            if (!live) return data;
++            let today = live[wantT] || null;
++            if (!today && data && data.dates) {
++                if (data.dates.today === wantT) today = data.today || null;
++                else if (data.dates.tomorrow === wantT && !data.tomorrow_missing) today = data.tomorrow || null;
++            }
++            const tomorrow = live[wantTm] || null;
++            if (!today && !tomorrow) return data;
++            return { today, tomorrow, tomorrow_missing: !tomorrow, dates: { today: wantT, tomorrow: wantTm } };
++        }
++
++        function cachedTomorrowMissing() {
++            try { const c = JSON.parse(localStorage.getItem('sched_data_v3')); return !c || c.tomorrow_missing || !c.tomorrow; }
++            catch (e) { return true; }
++        }
++
+         async function fetchSchedule(forced = false) {
+             const now = Date.now();
+             const lastFetch = localStorage.getItem('last_fetch_time');
+             const btn = document.getElementById('update-btn');
+ 
+-            if (!forced && lastFetch && (now - lastFetch < 15 * 60 * 1000)) {
++            const throttle = cachedTomorrowMissing() ? 3 * 60 * 1000 : 15 * 60 * 1000;
++            if (!forced && lastFetch && (now - lastFetch < throttle)) {
+                 loadFromCache();
+                 return;
+             }
+@@ -358,7 +446,7 @@
+                 if (response.ok) {
+                     const data = await response.json();
+                     if (data && (data.today || data.tomorrow)) {
+-                        scheduleData = data;
++                        scheduleData = await fillFromLive(data);
+                         localStorage.setItem('sched_data_v3', JSON.stringify(scheduleData));
+                         localStorage.setItem('last_fetch_time', Date.now());
+                     } else {
+@@ -366,10 +454,16 @@
+                     }
+                 } else {
+                     loadFromCache();
++                    const f = await fillFromLive(scheduleData);
++                    if (f) { scheduleData = f; localStorage.setItem('sched_data_v3', JSON.stringify(f)); }
+                 }
+             } catch (err) {
+                 console.warn("Помилка:", err);
+                 loadFromCache();
++                try {
++                    const f = await fillFromLive(scheduleData);
++                    if (f) { scheduleData = f; localStorage.setItem('sched_data_v3', JSON.stringify(f)); }
++                } catch (e2) { /* лишаємо кеш */ }
+             }
+             btn.innerText = translations[currentLang].updateBtn;
+             updateContent();

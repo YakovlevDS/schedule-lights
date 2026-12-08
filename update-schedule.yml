@@ -1,0 +1,49 @@
+name: Update Outage Schedule
+
+on:
+  schedule:
+    # минуты 7/22/37/52, а не 0/30: на «круглых» минутах GitHub чаще пропускает запуски
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:         # ручной запуск из вкладки Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-schedule
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Run scraper
+        run: python scraper.py
+
+      - name: Upload debug page on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-page
+          path: debug_page.html
+          if-no-files-found: ignore
+
+      - name: Commit and push schedule.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add schedule.json
+          git diff --staged --quiet || git commit -m "Update schedule.json"
+          git pull --rebase
+          git push
